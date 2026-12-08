@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="jota.css">
 <style>
 /* COLLECTION: split head (text left, photo right), wrapping filter chips, product grid */
-.sec{padding:clamp(56px,6vw,90px) 0}
+.sec{padding:var(--sy) 0}
 .phero{padding-bottom:clamp(36px,4vw,56px)}
 .phero .ph{aspect-ratio:16/10}
 .crumbs{font-size:13px;color:var(--mute);margin-bottom:18px}
@@ -33,11 +33,11 @@
 .chips a[aria-current]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
 .sortw{display:flex;align-items:center;gap:16px;flex:none;font-size:13px;color:var(--mute)}
 .sortw select{font:500 12px "Jost",sans-serif;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:22px;background:var(--cream);height:40px;padding:0 34px 0 16px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d2238' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:14px;cursor:pointer}
-.gridsec{padding:40px 0 90px}
+.gridsec{padding:40px 0 var(--sy)}
 .none{padding:80px 0}
 .fitcta{background:var(--deep);color:var(--cream)}
-.fitcta .in{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
-.fitcta img{width:260px;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%;border-radius:12px}
+.fitcta .in{display:grid;grid-template-columns:230px 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}  /* same columns as the filter + grid above, so the text lines up with the products */
+.fitcta img{width:230px;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%;border-radius:12px}
 .fitcta p{color:#c7d9dc;margin:10px 0 24px}
 .seo .in{display:grid;gap:16px}.seo .in p{max-width:68ch}
 .seo h2{font-size:clamp(24px,2.4vw,32px);font-weight:350;line-height:1.15}  /* same H2 style as the page (audit #34) */
@@ -81,7 +81,7 @@
 .filt .fh{display:none}
 .rbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:22px}
 .rbar .fbtn{display:none}
-.shopg .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:44px 22px}
+.shopg .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:44px var(--gap)}
 .pgrid .promo{display:flex;flex-direction:column}
 .pgrid .promo .ph{aspect-ratio:4/5;border-radius:12px;overflow:hidden}
 .pgrid .promo .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -100,7 +100,7 @@
   .filt .fh b{font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
   .filt .done{display:flex;margin-top:16px;min-height:50px;height:50px}
   .rbar .fbtn{display:inline-flex;min-height:40px;padding:0 18px}
-  .shopg .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:30px 14px}
+  .shopg .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:32px var(--gap)}
   .gridsec{padding-top:20px}
 }
 @media (min-width:641px) and (max-width:1100px){.shopg .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}  /* tablet 3 across (audit #35) */

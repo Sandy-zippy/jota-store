@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="jota.css">
 <style>
-.sec{padding:clamp(72px,8vw,120px) 0}
+.sec{padding:var(--sy) 0}
 .sky{background:var(--cream);border-top:1px solid var(--line)}.sand{background:var(--cream);border-top:1px solid var(--line)}
 .sec.sky,.sec.sand{padding-top:clamp(48px,5vw,72px)}  /* same colour as the band above: keep the joined gap under 200px */
 .wfig,.split figure{max-width:880px}
@@ -18,7 +18,7 @@
 .why{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px);align-items:center}  /* photo left, heading and text right, centred together (audit #58) */
 .why p.big{font-size:clamp(20px,1.8vw,28px);font-weight:500;line-height:1.45;color:var(--ink)}
 .why p.big+p{margin-top:18px;color:var(--ink-2);font-size:17px}
-.pil{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pil{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .pil .im{aspect-ratio:4/5;overflow:hidden;background:#fff;border:1px solid var(--line);display:grid;grid-template-rows:minmax(0,1fr);place-items:center;margin-bottom:20px;border-radius:var(--r)}
 .pil .im img{width:100%;height:100%;min-height:0;object-fit:cover}
 .pil .im img.cut{width:84%;height:auto;object-fit:contain;filter:drop-shadow(0 18px 16px rgba(0,0,0,.18))}
@@ -38,7 +38,7 @@
 .nums li{padding:28px 0 0}
 .nums b{display:block;font-size:clamp(48px,6vw,88px);font-weight:400;line-height:1;letter-spacing:-.02em;color:var(--deep)}
 .nums span{display:block;margin-top:10px;font-size:15px;color:var(--ink-2);max-width:24ch}
-.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:t}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);counter-reset:t}
 .tl li{border-top:3px solid var(--deep);padding-top:18px}
 .tl .tim{aspect-ratio:3/2;border-radius:var(--r);background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:16px}
 .tl .tim img{width:86%;height:86%;object-fit:contain;mix-blend-mode:multiply}
@@ -58,7 +58,7 @@
   .phero .ph{aspect-ratio:16/10;max-height:none;margin:0}
   .why,.split{grid-template-columns:1fr}
   .nums,.tl{grid-template-columns:1fr 1fr;row-gap:28px}
-  .pil{gap:12px}.pil h3{font-size:14px;letter-spacing:.08em}
+  .pil{gap:var(--gap)}.pil h3{font-size:14px;letter-spacing:.08em}
   .tl .tim{aspect-ratio:2/1}
   .srow{gap:10px}.srow b{font-size:12px}
 }

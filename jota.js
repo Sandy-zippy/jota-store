@@ -92,7 +92,7 @@ function shell(active,over){
   const megaCols=mcol('Collections',[['shop.html?c=new','New frames'],['shop.html?c=best','Best sellers'],['shop.html?c=offers','Second pair 50% off'],['shop.html','All '+FR.length+' frames'],['gift.html','Gift cards']])+mcol('Frame colour',Object.entries(COLOURS).map(([k,c])=>['shop.html?col='+k,c[0]]))+mcol('Lenses',Object.entries(LENS).map(([k,t])=>['shop.html?lens='+k,t]))+mcol('Help me choose',[['fit.html','Find your shape'],['help.html#returns','30-day exchanges'],['help.html#shipping','Shipping'],['story.html','Our story']]);
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="hdr${over?' over':''}" id="hdr"><div class="in">
-<div style="display:flex;align-items:center;gap:6px"><button class="ic burger" type="button" data-open="menu" aria-label="Open menu">${I.menu}</button><ul class="nav main">${navL.map(li).join('')}</ul></div>
+<div style="display:flex;align-items:center;gap:6px"><button class="ic burger" type="button" data-open="menu" aria-label="Open menu">${I.menu}</button><button class="ic msic" type="button" data-open="search" aria-label="Search">${I.search}</button><ul class="nav main">${navL.map(li).join('')}</ul></div>
 <a class="brand" href="index.html" aria-label="Jota, home"><img src="img/brand/jota-logo-kelp.svg" alt="Jota" width="160" height="22"></a>
 <div class="tools"><ul class="nav">${navR.map(li).join('')}</ul><button class="sbox" type="button" data-open="search">${I.search}<span>Search frames</span></button><button class="ic sic" type="button" data-open="search" aria-label="Search">${I.search}</button><a class="ic acct" href="account.html" aria-label="Account">${I.user}</a><a class="ic" href="shop.html?c=saved" aria-label="Saved frames">${I.heart}<span class="count fc" hidden></span></a><button class="ic" type="button" data-open="cart" aria-label="Cart">${I.cart}<span class="count cc" hidden></span></button></div>
 </div>
@@ -153,7 +153,7 @@ function boot(active,over){
   hdr.addEventListener('mouseleave',()=>{mt=setTimeout(()=>setM(false),180)});
   mega.addEventListener('mouseenter',()=>clearTimeout(mt));
   // header state over hero
-  if(over){const s=()=>hdr.classList.toggle('stuck',scrollY>40);addEventListener('scroll',s,{passive:true});s()}
+  {const s=()=>hdr.classList.toggle('stuck',scrollY>40);addEventListener('scroll',s,{passive:true});s()}
   document.addEventListener('click',e=>{const t=e.target.closest('[data-add],[data-open],[data-close],[data-q]');if(!t)return;
     if(t.dataset.add){e.preventDefault();Cart.add(t.dataset.add)}else if(t.dataset.open){open(t.dataset.open)}else if(t.hasAttribute('data-close')){closeAll();lastF&&lastF.focus()}else if(t.dataset.q){Cart.q(t.dataset.q,+t.dataset.d)}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});

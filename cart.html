@@ -51,7 +51,7 @@
 /* upsell */
 .up{background:var(--cream);border-top:1px solid var(--line);padding:80px 0 100px}
 .hgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-@media (min-width:641px) and (max-width:1023px){.hgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px}.hgrid .pc h3{font-size:12px;letter-spacing:.06em}}  /* tablet: 4 across, compact cards (2 across made 4 screens of cards) */
+@media (min-width:641px) and (max-width:1023px){.hgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:28px var(--gap)}.hgrid .pc h3{font-size:12px;letter-spacing:.06em}}  /* tablet: 4 across, compact cards (2 across made 4 screens of cards) */
 /* empty */
 .cempty{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:30px 0 100px}
 .cempty img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
@@ -71,7 +71,7 @@
   .cempty img{order:-1}
 }
 @media (max-width:700px){.cgrid{grid-template-columns:1fr}.sum{position:static}}
-@media (max-width:640px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}}
+@media (max-width:640px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px var(--gap)}}
 </style>
 </head>
 <body>

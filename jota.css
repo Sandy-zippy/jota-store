@@ -9,6 +9,7 @@
   --stone:#FFFFFF;--cream:#F8F8F3;--beige:#FFFFFF;--coffee:#193D40;--ochre:#FFFFFF;--sage:#193D40;
   --ink:#193D40;--ink-2:#3B5A5C;--mute:#5A7173;--line:#D1DBE4;--photo:#FFFFFF;--teal:#193D40;--sun:#F8F8F3;--r:16px;
   --wrap:1320px;--pad:max(4.5vw,18px);
+  --sy:clamp(64px,7vw,104px);--gap:16px;  /* one section rhythm + one grid gap on every page (Sandy 8 Dec 22:02Z: sections here and there) */
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -88,7 +89,7 @@ h1,h2,h3,h4,p{margin:0}
 .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .count{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ink);color:var(--cream);font-size:11px;white-space:nowrap;line-height:1;font-weight:500;display:grid;place-items:center}
 .count[hidden]{display:none}
-.burger{display:none}
+.burger{display:none}.msic{display:none}
 /* Mega menu */
 .mega{position:absolute;left:0;right:0;top:100%;background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .35s var(--ease),visibility 0s .25s}
 .mega.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .35s var(--ease)}
@@ -172,7 +173,7 @@ body.p-search .search{transform:none;visibility:visible;transition:transform .45
 .empty p{color:var(--mute)}
 
 /* Product card (used in grids; image area designed per context by modifier) */
-.pgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 24px}
+.pgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px var(--gap)}
 /* No card fill, no lift: packshots multiply straight onto the page, like Ray-Ban (blind judge 7 Dec: grey boxes, templated grid) */
 .pc{position:relative;display:flex;flex-direction:column}
 .pc .imw{display:contents}
@@ -254,17 +255,22 @@ body.p-signup .pop{display:grid}
 }
 
 /* Reveal on scroll */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+/* press + hover feedback (Sandy 8 Dec 22:02Z: subtle e-com effects) */
+.btn,button{transition:transform .15s var(--ease),background-color .2s,border-color .2s,color .2s}
+.btn:active,button:active{transform:scale(.97)}
+.hdr.stuck{box-shadow:0 1px 12px rgba(25,61,64,.06)}
 .rv.shown{opacity:1;transform:none}
 
 @media (max-width:1100px){
   .nav.main,.tools .nav{display:none}
   .burger{display:grid}
-  .hdr .in{height:60px;grid-template-columns:auto 1fr auto}
+  .hdr .in{height:60px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}  /* equal side columns so JOTA sits on the true centre (Sandy 8 Dec 22:02Z) */
   .brand{justify-self:center}
   .brand img{height:26px}
-  .tools{gap:2px}
-  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}
+  .tools{gap:0}
+  :root{--gap:12px}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px var(--gap)}
   .pc h3,.pc .price{font-size:12px}
   .pc .meta{flex-direction:column;align-items:flex-start;gap:2px}.pc h3{white-space:nowrap;letter-spacing:.06em}  /* names never wrap, so rows stay even (judge r17) */
   .foot .top{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px}
@@ -275,7 +281,7 @@ body.p-signup .pop{display:grid}
   .search .res{grid-template-columns:repeat(3,1fr)}
 }
 @media (min-width:641px) and (max-width:1100px){
-  .pgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .pgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px var(--gap)}
 }
 @media all{  /* drawer suggestions as short rows at every width, so name, price and Add line up: judge 7 Dec */
   .upsell .mini>*{min-width:0}
@@ -330,7 +336,7 @@ body.p-signup .pop{display:grid}
 .search .res img{aspect-ratio:4/5;object-position:50% 30%}
 @media (max-width:1300px){.sbox{width:44px;padding:0;justify-content:center;border:0;background:none}.sbox span{display:none}}
 @media (max-width:1100px){
-  .sbox{display:none}.sic{display:grid}.acct{display:none}
+  .sbox{display:none}.sic{display:none}.msic{display:grid}.acct{display:none}  /* phone/tablet: menu + search left, saved + cart right, so JOTA sits dead centre */
   .pc .fl{margin-top:10px;font-size:12px;letter-spacing:.1em}
   .pc .shape{min-height:3.1em}  /* long colour names wrap to 2 lines: every card keeps 2 lines so rows stay even (audit 8 Dec #7) */
   .mega{display:none}

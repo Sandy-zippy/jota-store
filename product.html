@@ -25,6 +25,15 @@
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .45s var(--ease)}
 .stage img.pk{object-fit:contain;padding:8%}
 .stage img.on{opacity:1}
+/* no white boxes while photos load: warm placeholder, photo fades in (Sandy 8 Dec 22:02Z: white blurry screen on product click) */
+.thumbs button{background:var(--cream)}.thumbs button img{opacity:0;transition:opacity .35s var(--ease)}.thumbs button img.ld{opacity:1}
+.thumbs button.pk{background:#fff}
+.stage{background:var(--cream);touch-action:pan-y}
+/* scroll through photos: arrows, keys, swipe */
+.stage .nx{position:absolute;top:50%;z-index:2;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:rgba(248,248,243,.92);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .25s,transform .15s var(--ease);box-shadow:0 2px 10px rgba(25,61,64,.12)}
+.stage .nx.p{left:14px}.stage .nx.n{right:14px}
+.stage:hover .nx,.stage .nx:focus-visible{opacity:1}
+@media (hover:none){.stage .nx{opacity:1;width:38px;height:38px;margin-top:-19px}}
 /* buy box */
 .buy{position:sticky;top:92px}
 .buy .eyebrow{display:flex;gap:10px;align-items:center;margin-bottom:12px}
@@ -67,7 +76,7 @@
 .acc dd{margin:0}
 .acc ul{margin:0;padding-left:18px}
 /* on-face split */
-.onface{background:var(--cream);border-top:1px solid var(--line);padding:clamp(70px,7vw,110px) 0}
+.onface{background:var(--cream);border-top:1px solid var(--line);padding:var(--sy) 0}
 .onface .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px);align-items:center}
 .onface .p{margin:0;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden}
 .onface .p img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -76,7 +85,7 @@
 .onface .t .lede{margin-bottom:30px}
 .onface .t .cut{width:min(100%,340px);margin-bottom:28px;filter:drop-shadow(0 16px 14px rgba(0,0,0,.18))}
 /* pairs well + recently viewed */
-.sec{padding:clamp(70px,7vw,110px) 0}
+.sec{padding:var(--sy) 0}
 .hgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .pair{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:13px;margin-bottom:38px;display:flex;align-items:center;gap:12px}
 /* fit strip */
@@ -115,7 +124,7 @@
   .sticky.show{display:flex}
   .foot{padding-bottom:70px}
 }
-@media (max-width:640px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.stage{aspect-ratio:4/5}}  /* phone: square stage so the worn photo is not a 210px strip (judge r18) */
+@media (max-width:640px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px var(--gap)}.stage{aspect-ratio:4/5}}  /* phone: square stage so the worn photo is not a 210px strip (judge r18) */
 #eb .sw{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--sw);border:1px solid var(--line);margin:0 6px 0 2px;vertical-align:-1px}
 .favb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;min-height:50px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font:500 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .favb svg{width:18px;height:18px;fill:none;stroke:var(--kelp);stroke-width:1.6}
@@ -131,13 +140,13 @@
 .ups2 li s{color:var(--mute);margin-right:6px}
 .ups2 button{height:40px;padding:0 18px;border-radius:999px;border:1.5px solid var(--kelp);background:none;color:var(--kelp);font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .ups2 button:hover{background:var(--kelp);color:var(--seashell)}
-.revs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.revs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .revs li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:grid;gap:10px;align-content:start}
 .revs .st{color:var(--kelp);letter-spacing:.12em}
 .revs b{font-size:15px;font-weight:500}
 .revs p{color:var(--ink-2);font-size:15px}
 .revs small{font-size:12px;color:var(--mute);letter-spacing:.06em}
-.why4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.why4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
 .why4 li{border-top:1px solid var(--line);padding-top:16px}
 .why4 b{display:block;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
 .why4 span{font-size:14px;color:var(--ink-2)}
@@ -236,10 +245,16 @@ $('#desc').textContent=f.d;
 // gallery: on face, wider person shot, front, angle (person first, Sandy 8 Dec)
 // full rows only: 4 or 8 photos, extra people only when there are enough to fill the second row
 const V=[{src:`img/${f.face}.webp`,a:`Person wearing the ${f.name}`},...(id==='017'?[]:[{src:`img/${f.life}.webp`,a:`Out on the coast in the ${f.name}`}]),...((M,n)=>M.length>=n?M.slice(0,n):[])(MORE[id]||[],id==='017'?5:4).map(m=>({src:`img/${m}.webp`,a:`Another person wearing the ${f.name}`})),{src:`img/f/${id}.webp`,a:`${f.name} front view`,pk:1},{src:`img/s/${id}.webp`,a:`${f.name} angled view`,pk:1}];
-$('#stage').innerHTML=V.map((v,i)=>`<img class="${v.pk?'pk':''}${i?'':' on'}" src="${v.src}" alt="${v.a}"${i?' loading="lazy"':''}>`).join('');
+// every photo loads up front (no lazy blank on click); the shown photo only swaps once the next one is decoded
+const AR='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg>';
+$('#stage').innerHTML=V.map((v,i)=>`<img class="${v.pk?'pk':''}${i?'':' on'}" src="${v.src}" alt="${v.a}"${i?'':' fetchpriority="high"'}>`).join('')+`<button type="button" class="nx p" aria-label="Previous photo"><span style="transform:scaleX(-1);display:grid">${AR}</span></button><button type="button" class="nx n" aria-label="Next photo">${AR}</button>`;
 $('#thumbs').innerHTML=V.map((v,i)=>`<button type="button" class="${v.pk?'pk':''}" aria-pressed="${!i}" aria-label="Show photo ${i+1} of ${V.length}" data-v="${i}"><img src="${v.src}" alt=""></button>`).join('');
-const show=i=>{$$('#stage img').forEach((m,k)=>m.classList.toggle('on',k===i));$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===i))};
+$$('#thumbs img').forEach(m=>{const d=()=>m.classList.add('ld');m.complete?d():m.addEventListener('load',d)});
+let cur=0;const show=async i=>{i=(i+V.length)%V.length;cur=i;const m=$$('#stage img')[i];try{await m.decode()}catch(e){}if(cur!==i)return;$$('#stage img').forEach((x,k)=>x.classList.toggle('on',k===i));$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===i))};
 $$('[data-v]').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.v)));
+$('#stage .nx.p').addEventListener('click',()=>show(cur-1));$('#stage .nx.n').addEventListener('click',()=>show(cur+1));
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+{let x0=null;const st=$('#stage');st.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});st.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1))},{passive:true})}
 // siblings
 $('#sibn').textContent=S.name;$('#sibc').textContent='See all '+S.ids.length;$('#sibc').href='shop.html?shape='+f.shape;
 // this frame plus its shape mates, full rows of 5 only (audit #43); fewer than 5 = one row sized to fit
