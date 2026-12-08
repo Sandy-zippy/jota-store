@@ -15,7 +15,9 @@
 .phero .ph{aspect-ratio:16/10}
 .crumbs{font-size:13px;color:var(--mute);margin-bottom:18px}
 .crumbs a:hover{color:var(--ink)}
-.chead{padding-top:28px;padding-bottom:28px}.chead .ccta{margin-top:18px}.chead .lede{margin-top:10px;max-width:60ch}
+.chead{padding-top:28px;padding-bottom:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px clamp(28px,4vw,64px);align-items:center}.chead .stiles{grid-column:1/-1}
+.cban{margin:0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--photo)}.cban img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}  /* a person in the shape, like a Kits collection banner (Sandy 8 Dec 17:45Z) */
+@media (max-width:700px){.chead{grid-template-columns:1fr}}.chead .ccta{margin-top:18px}.chead .lede{margin-top:10px;max-width:60ch}
 .pgrid .tile{display:flex;flex-direction:column}  /* same footprint as a frame tile, no box (judge r23) */
 .pgrid .tile img{width:100%;aspect-ratio:1.45;object-fit:cover;object-position:50% 30%}
 .pgrid .tile div{padding:14px 0 0;display:grid;gap:4px;justify-items:start}
@@ -106,7 +108,7 @@
 </head>
 <body>
 <main id="main">
-<section><div class="wrap chead"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span id="crumb">Sunglasses</span></nav><h1 class="d2" id="ch1"></h1><p class="lede" id="cl"></p><a class="btn ghost ccta" href="fit.html">Shop by face shape</a><ul class="stiles" id="stiles"></ul></div></section>
+<section><div class="wrap chead"><div class="ct"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span id="crumb">Sunglasses</span></nav><h1 class="d2" id="ch1"></h1><p class="lede" id="cl"></p><a class="btn ghost ccta" href="fit.html">Shop by face shape</a></div><figure class="cban"><img id="cban" src="img/p/l023.webp" alt=""></figure><ul class="stiles" id="stiles"></ul></div></section>
 <section class="gridsec"><div class="wrap shopg">
 <aside class="filt" id="filt" aria-label="Filters"></aside>
 <div data-listing><div class="rbar"><button class="btn ghost fbtn" type="button" id="fbtn">Filters</button><span class="small" id="cnt"></span><div class="sortw"><label for="sort">Sort by</label><select id="sort"><option value="feat">Featured</option><option value="new">Newest</option><option value="az">Name A to Z</option></select></div></div><ul class="pgrid" id="grid"></ul></div>
@@ -128,6 +130,7 @@ const base=c==='best'?{t:'Best sellers',l:'The eight frames we would hand a frie
  :F.col.size===1?{t:COLOURS[[...F.col][0]][0]+' frames',l:'Every frame in this colour, across all five shapes.',ids:FR.map(f=>f.id)}
  :{t:'All sunglasses',l:FR.length+' classic frames in five shapes, all $49.',ids:FR.map(f=>f.id)};
 document.title=base.t+' | Jota Eyewear';
+{const B={aviator:['p/l09','Man on a ferry deck wearing the Lions Gate aviator'],square:['p/l022','Woman at a cafe table wearing the Yaletown square frame'],bold:['p/l021','Woman browsing records wearing the Main bold frame'],round:['p/l08','Man sitting on the beach wearing the English Bay round frame'],geometric:['p/l024','Man skateboarding on the seawall wearing the Sunset geometric frame']}[shape]||['p/l023','Man reading by the marina wearing the Coal Harbour frame'];$('#cban').src='img/'+B[0]+'.webp';$('#cban').alt=B[1]}
 $('#crumb').textContent=base.t;$('#ch1').textContent=base.t;$('#cl').textContent=base.l;
 const seo={aviator:'Aviators are the original sunglass shape: teardrop lenses, a fine metal frame and a double bridge. Ours come in classic dark lenses and soft tints.',square:'Square frames bring clean, straight lines that sharpen softer features. A safe pick for everyday wear.',bold:'Bold frames have thick fronts and real presence. Made for anyone who wants their sunglasses to be seen.',round:'Round frames soften strong features with gentle curves, from classic circles to cat-eye edges.',geometric:'Geometric frames mix hexagon lenses and angled metal for a modern take on the classic shape.'};
 $('#stiles').innerHTML=Object.entries(SHAPES).map(([k,s])=>`<li><a href="shop.html?shape=${k}"${k===shape?' aria-current="page"':''}><img src="img/s/${s.tile}.webp" alt=""><b>${s.name}</b></a></li>`).join('');
