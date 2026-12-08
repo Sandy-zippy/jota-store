@@ -3,12 +3,21 @@
 const SHAPES={
   aviator:{name:'Aviator',c:'#FFFFFF',tile:'013',face:'01',line:'Teardrop lenses on fine metal frames.',ids:['01','02','06','07','09','010','011','012','013','014','018']},
   square:{name:'Square',c:'#FFFFFF',tile:'03',face:'03',line:'Straight lines and clean edges.',ids:['03','015','020','022','023']},
-  bold:{name:'Bold',c:'#FFFFFF',tile:'04',face:'',line:'Thick fronts with presence.',ids:['04','05','021']},
-  round:{name:'Round',c:'#FFFFFF',tile:'08',face:'',line:'Soft circles and cat-eye curves.',ids:['08','017','019']},
-  geometric:{name:'Geometric',c:'#FFFFFF',tile:'016',face:'',line:'Hexagons and angled metal.',ids:['016','024','025','026']}
+  bold:{name:'Bold',c:'#FFFFFF',tile:'04',face:'04',line:'Thick fronts with presence.',ids:['04','05','021']},
+  round:{name:'Round',c:'#FFFFFF',tile:'08',face:'08',line:'Soft circles and cat-eye curves.',ids:['08','017','019']},
+  geometric:{name:'Geometric',c:'#FFFFFF',tile:'016',face:'016',line:'Hexagons and angled metal.',ids:['016','024','025','026']}
 };
 // On-face photos: ONLY the candid ChatGPT shots (Sandy 8 Dec: "no one looks into the camera like that"). Old posed AI shots are banned (gate).
-const FACE={'06':'ig/s1','01':'ig/s2','012':'ig/s3','07':'ig/s4','011':'ig/s5','03':'ig/s6','02':'ig/s7','013':'ig/s8'};
+const IG={'06':'ig/s1','01':'ig/s2','012':'ig/s3','07':'ig/s4','011':'ig/s5','03':'ig/s6','02':'ig/s7','013':'ig/s8'};
+// Every frame on a person (Sandy 8 Dec): p/f<id> = close candid on-face shot made from that frame's packshot (ChatGPT, gate checks the file exists).
+// Second person shot: the wider ig photo where one exists, else p/l<id>.
+const FACE=Object.fromEntries(Object.values(SHAPES).flatMap(s=>s.ids).map(id=>[id,'p/f'+id]));
+const LIFE=Object.fromEntries(Object.keys(FACE).map(id=>[id,IG[id]||'p/l'+id]));
+// Colour families for the menu and the shop filters
+const COLOURS={black:['Black','#1C1C1C'],gold:['Gold and rose gold','#C99A8C'],metal:['Gunmetal and silver','#8A8F93']};
+const fcol=f=>/^(rose|gold|black and gold|black and rose)/i.test(f.cw)?'gold':/^(gunmetal|silver|black and silver)/i.test(f.cw)?'metal':'black';
+const LENS={smoke:'Smoke',tint:'Violet, blue and brown'};
+const lcol=f=>/smoke/i.test(f.cw.split('/')[1])?'smoke':'tint';
 const NEW=['024','025','026','022','023','021','020','019'];
 const BEST=['03','010','016','04','017','025','05','013'];
 const PRICE=49,FREE=150;
@@ -47,7 +56,7 @@ const NAMES={
 '026':['Ambleside','Rose gold / Smoke','Rose gold hexagon, smoke lenses.','A rose gold hexagon frame with smoke lenses. Our geometric shape in its most wearable colour.']
 };
 
-const FR=Object.entries(SHAPES).flatMap(([k,s])=>s.ids.map(id=>({id,shape:k,name:NAMES[id][0],cw:NAMES[id][1],t:NAMES[id][2],d:NAMES[id][3],price:PRICE,face:FACE[id]})))
+const FR=Object.entries(SHAPES).flatMap(([k,s])=>s.ids.map(id=>({id,shape:k,name:NAMES[id][0],cw:NAMES[id][1],t:NAMES[id][2],d:NAMES[id][3],price:PRICE,face:FACE[id],life:LIFE[id]})))
   .sort((a,b)=>parseInt(a.id,10)-parseInt(b.id,10)||a.id.length-b.id.length);
 const GIFTS=[25,50,100,150].map(v=>({id:'g'+v,name:'Gift card $'+v,price:v,img:'img/gift.webp',sub:'Digital gift card'}));
 const fr=id=>FR.find(f=>f.id===id)||GIFTS.find(g=>g.id===id);
@@ -56,6 +65,7 @@ const money=n=>'$'+n.toFixed(2);
 const I={
   cart:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
   search:'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>',
+  user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
   menu:'<svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>',
   x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   arrow:'<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
@@ -66,30 +76,32 @@ const I={
 // frame colour dot from the colour name (each frame has one colourway)
 function swc(cw){const k=cw.split('/')[0].toLowerCase();return /^rose/.test(k)?'#C99A8C':/^gunmetal/.test(k)?'#55595C':/^silver/.test(k)?'#C3C7CB':/^gold/.test(k)?'#B8975A':'#1C1C1C'}
 function card(f,o={}){
-  const flag=o.flag||(NEW.includes(f.id)?'New':BEST.includes(f.id)?'Best seller':'');
-  const W=o.worn&&f.face, pa=W?f.face:`f/${f.id}`, pb=W?`f/${f.id}`:(f.face||'s/'+f.id);  // worn: person first, packshot on hover
-  return `<li class="pc${W?' worn':''}"><div class="imw"><a class="im" href="product.html?id=${f.id}" aria-label="${f.name}, ${SHAPES[f.shape].name} sunglasses, ${money(f.price)}"><img class="a" src="img/${pa}.webp" alt="${W?`Person wearing the ${f.name}`:''}" loading="lazy" width="900" height="533"><img class="b" src="img/${pb}.webp" alt="" loading="lazy" width="900" height="533">${flag?`<span class="flag tag"><i></i>${flag}</span>`:''}</a><button class="fav" type="button" data-fav="${f.id}" aria-label="Save ${f.name}" aria-pressed="false">${I.heart}</button></div><div class="meta"><h3><a href="product.html?id=${f.id}">${f.name}</a></h3><span class="price">${money(f.price)}</span></div><p class="shape"><i class="sw" style="--sw:${swc(f.cw)}" aria-hidden="true"></i>${f.cw}</p></li>`;
+  // Person first, packshot on hover (Sandy 8 Dec). Badge sits in the text row, never on the photo.
+  const flag=o.flag!==undefined?o.flag:(NEW.includes(f.id)?'New':BEST.includes(f.id)?'Best seller':'');
+  return `<li class="pc"><div class="imw"><a class="im" href="product.html?id=${f.id}" aria-label="${f.name}, ${SHAPES[f.shape].name} sunglasses, ${money(f.price)}"><img class="a" src="img/${f.face}.webp" alt="Person wearing the ${f.name}" loading="lazy" width="880" height="1100"><img class="b" src="img/f/${f.id}.webp" alt="" loading="lazy" width="900" height="533"></a><button class="fav" type="button" data-fav="${f.id}" aria-label="Save ${f.name}" aria-pressed="false">${I.heart}</button></div><p class="fl">${flag||'&nbsp;'}</p><div class="meta"><h3><a href="product.html?id=${f.id}">${f.name}</a></h3><span class="price">${money(f.price)}</span></div><p class="shape"><i class="sw" style="--sw:${swc(f.cw)}" aria-hidden="true"></i>${f.cw}</p></li>`;
 }
 // Offers shown in five places before the scroll, like Kits (audit 8 Dec): bar, promo strip, hero, trust strip, pop-up.
 const OFFERS=[['Second pair 50% off','shop.html'],['Every frame $49','shop.html'],['Free shipping over $150','help.html#shipping']];
 function shell(active,over){
-  const navL=[['shop.html','Sunglasses','mega'],['shop.html?c=new','New'],['shop.html?c=best','Best sellers'],['fit.html','Find your shape']];
-  const navR=[['story.html','Our story'],['help.html','Help']];
+  const navL=[['shop.html','Sunglasses','mega'],['shop.html?c=new','New'],['shop.html?c=best','Best sellers'],['shop.html?c=offers','Offers']];
+  const navR=[];  // fit guide and story live in the mega menu, phone menu and footer: the right side keeps search, account, saved, cart (Kits)
   const li=([h,t,m])=>m?`<li><button type="button" aria-expanded="false" aria-controls="mega" data-mega${active===t?' aria-current="page"':''}>${t}</button></li>`:`<li><a href="${h}"${active===t?' aria-current="page"':''}>${t}</a></li>`;
-  const shapesMega=Object.entries(SHAPES).map(([k,s])=>`<a class="sh" href="shop.html?shape=${k}"><span><img src="img/f/${s.tile}.webp" alt="" loading="lazy"></span><b>${s.name}</b><small>${s.ids.length} frames</small></a>`).join('');
+  const shapesMega=Object.entries(SHAPES).map(([k,s])=>`<a class="sh" href="shop.html?shape=${k}"><span><img src="img/${FACE[s.face||s.tile]}.webp" alt="" loading="lazy"></span><b>${s.name}</b><small>${s.ids.length} frames</small></a>`).join('');
+  const mcol=(h,l)=>`<div class="mcol"><h4>${h}</h4><ul>${l.map(([u,t])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`;
+  const megaCols=mcol('Collections',[['shop.html?c=new','New frames'],['shop.html?c=best','Best sellers'],['shop.html?c=offers','Second pair 50% off'],['shop.html','All '+FR.length+' frames'],['gift.html','Gift cards']])+mcol('Frame colour',Object.entries(COLOURS).map(([k,c])=>['shop.html?col='+k,c[0]]))+mcol('Lenses',Object.entries(LENS).map(([k,t])=>['shop.html?lens='+k,t]))+mcol('Help me choose',[['fit.html','Find your shape'],['help.html#returns','30-day exchanges'],['help.html#shipping','Shipping'],['story.html','Our story']]);
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="hdr${over?' over':''}" id="hdr"><div class="in">
 <div style="display:flex;align-items:center;gap:6px"><button class="ic burger" type="button" data-open="menu" aria-label="Open menu">${I.menu}</button><ul class="nav main">${navL.map(li).join('')}</ul></div>
 <a class="brand" href="index.html" aria-label="Jota, home"><img src="img/brand/jota-logo-kelp.svg" alt="Jota" width="160" height="22"></a>
-<div class="tools"><ul class="nav">${navR.map(li).join('')}</ul><button class="ic" type="button" data-open="search" aria-label="Search">${I.search}</button><a class="ic" href="shop.html?c=saved" aria-label="Saved frames">${I.heart}<span class="count fc" hidden></span></a><button class="ic" type="button" data-open="cart" aria-label="Cart">${I.cart}<span class="count cc" hidden></span></button></div>
+<div class="tools"><ul class="nav">${navR.map(li).join('')}</ul><button class="sbox" type="button" data-open="search">${I.search}<span>Search frames</span></button><button class="ic sic" type="button" data-open="search" aria-label="Search">${I.search}</button><a class="ic acct" href="account.html" aria-label="Account">${I.user}</a><a class="ic" href="shop.html?c=saved" aria-label="Saved frames">${I.heart}<span class="count fc" hidden></span></a><button class="ic" type="button" data-open="cart" aria-label="Cart">${I.cart}<span class="count cc" hidden></span></button></div>
 </div>
-<div class="mega" id="mega"><div class="in wrap">${shapesMega}<a class="feat" href="shop.html"><img src="img/ig/s6.webp" alt="" loading="lazy"><p>Shop all ${FR.length} frames</p></a></div></div>
+<div class="mega" id="mega"><div class="in wrap"><div class="mshapes"><h4>Shop by shape</h4><div>${shapesMega}</div></div>${megaCols}</div></div>
 </header>
-<div class="pstrip"><div class="in wrap">${[['$49','Every frame, one price','shop.html'],['50% off','Your second pair','shop.html'],['30 days','To swap a frame that is not right','help.html#returns']].map(([b,t,h])=>`<a href="${h}"><b>${b}</b> ${t}</a>`).join('')}</div></div>`;
+<div class="pstrip"><div class="in wrap">${[['$49','Every frame, one price','shop.html'],['50% off','Your second pair','shop.html?c=offers'],['30 days','To swap a frame that is not right','help.html#returns']].map(([b,t,h])=>`<a href="${h}"><b>${b}</b> ${t}</a>`).join('')}</div></div>`;
 }
 function panels(){
   return `<div class="scrim" data-close></div>
-<aside class="panel left" id="menu" aria-label="Menu"><div class="ph"><b>Menu</b><button class="ic" type="button" data-close aria-label="Close menu">${I.x}</button></div><div class="body"><div class="tiles">${Object.entries(SHAPES).map(([k,s])=>`<a href="shop.html?shape=${k}"><img src="img/f/${s.tile}.webp" alt="" loading="lazy">${s.name}</a>`).join('')}<a class="all" href="shop.html">Shop all</a></div><ul><li><a href="shop.html?c=new">New</a></li><li><a href="shop.html?c=best">Best sellers</a></li><li><a href="fit.html">Find your shape</a></li><li><a href="gift.html">Gift card</a></li><li><a href="story.html">Our story</a></li><li><a href="help.html">Help</a></li></ul></div></aside>
+<aside class="panel left" id="menu" aria-label="Menu"><div class="ph"><b>Menu</b><button class="ic" type="button" data-close aria-label="Close menu">${I.x}</button></div><div class="body"><div class="tiles">${Object.entries(SHAPES).map(([k,s])=>`<a href="shop.html?shape=${k}"><img src="img/s/${s.tile}.webp" alt="" loading="lazy">${s.name}</a>`).join('')}<a class="all" href="shop.html">Shop all</a></div><ul><li><a href="shop.html?c=new">New</a></li><li><a href="shop.html?c=best">Best sellers</a></li><li><a href="shop.html?c=offers">Offers</a></li>${Object.entries(COLOURS).map(([k,c])=>`<li><a href="shop.html?col=${k}">${c[0]} frames</a></li>`).join('')}<li><a href="account.html">Account</a></li><li><a href="fit.html">Find your shape</a></li><li><a href="gift.html">Gift card</a></li><li><a href="story.html">Our story</a></li><li><a href="help.html">Help</a></li></ul></div></aside>
 <div class="search" id="search" role="dialog" aria-label="Search"><div class="wrap"><form role="search" onsubmit="return false"><label class="sr" for="q">Search frames</label>${I.search.replace('<svg','<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"')}<input id="q" type="search" placeholder="Search by name, shape or colour" autocomplete="off"><button class="ic" type="button" data-close aria-label="Close search">${I.x}</button></form><div class="chips">${Object.entries(SHAPES).map(([k,s])=>`<a class="btn ghost" style="min-height:40px;padding:0 18px" href="shop.html?shape=${k}">${s.name}</a>`).join('')}</div><div class="res" id="res"></div></div></div>
 <aside class="panel right" id="cart" aria-label="Cart"><div class="ph"><b>Your cart</b><button class="ic" type="button" data-close aria-label="Close cart">${I.x}</button></div><div id="cartbody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></aside>
 <div class="pop" id="signup" role="dialog" aria-modal="true" aria-labelledby="poph"><div class="box"><img src="img/ig/s4.webp" alt=""><div class="t"><button class="ic x" type="button" data-close aria-label="Close">${I.x}</button><p class="eyebrow">Join the Jota list</p><h2 id="poph" class="d2">10% off your first pair</h2><p>New frames and offers, about twice a month.</p><form onsubmit="this.innerHTML='<p class=d3>Check your inbox. Your 10% code is on its way.</p>';return false"><label class="sr" for="pe">Email</label><input id="pe" type="email" required placeholder="Email address"><button class="btn block" type="submit">Get my 10%</button></form><button class="nt" type="button" data-close>No thanks</button></div></div></div>`;
@@ -143,8 +155,8 @@ function boot(active,over){
   document.addEventListener('click',e=>{const t=e.target.closest('[data-add],[data-open],[data-close],[data-q]');if(!t)return;
     if(t.dataset.add){e.preventDefault();Cart.add(t.dataset.add)}else if(t.dataset.open){open(t.dataset.open)}else if(t.hasAttribute('data-close')){closeAll();lastF&&lastF.focus()}else if(t.dataset.q){Cart.q(t.dataset.q,+t.dataset.d)}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
-  $('#q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase().replace(/^no\.?\s*/,'');const r=v?FR.filter(f=>f.id.includes(v)||SHAPES[f.shape].name.toLowerCase().includes(v)).slice(0,6):[];
-    $('#res').innerHTML=v&&!r.length?'<p class="small">No frames match. Try a shape: aviator, square, bold, round or geometric.</p>':r.map(f=>`<a href="product.html?id=${f.id}"><img src="img/f/${f.id}.webp" alt="">${f.name} · ${SHAPES[f.shape].name}</a>`).join('')});
+  $('#q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase().replace(/^no\.?\s*/,'');const r=v?FR.filter(f=>[f.id,f.name,f.cw,SHAPES[f.shape].name,COLOURS[fcol(f)][0]].join(' ').toLowerCase().includes(v)).slice(0,6):[];
+    $('#res').innerHTML=v&&!r.length?'<p class="small">No frames match. Try a name like Gastown, a colour like rose gold, or a shape like aviator.</p>':r.map(f=>`<a href="product.html?id=${f.id}"><img src="img/${f.face}.webp" alt="">${f.name} · ${SHAPES[f.shape].name}</a>`).join('')});
   drawCart();reveal();drawFav();
   // offer bar rotates every 4 s
   const os=$$('.obar .o');let oi=0;if(os.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{os[oi].classList.toggle('on',false);oi=(oi+1)%os.length;os[oi].classList.add('on')},4000);

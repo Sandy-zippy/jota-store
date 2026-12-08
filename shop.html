@@ -64,45 +64,94 @@
 .stiles img{width:100%;aspect-ratio:2;object-fit:contain}
 .stiles b{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 @media (max-width:640px){.stiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.stiles a{padding:6px 4px 8px}.stiles b{font-size:9px;letter-spacing:.04em}}
+
+/* Kits shop structure (audit 8 Dec): filter column left, count + sort on top, 3 across */
+.shopg{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start}
+.filt{position:sticky;top:96px;display:grid;gap:6px}
+.filt fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:0 0 18px}
+.filt legend{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:18px 0 12px}
+.filt label{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-2);padding:5px 0;cursor:pointer}
+.filt label small{margin-left:auto;color:var(--mute);font-size:12px}
+.filt input{width:18px;height:18px;accent-color:var(--kelp);margin:0}
+.filt .sw{width:12px;height:12px;border-radius:50%;background:var(--sw);border:1px solid var(--line)}
+.filt .clr{justify-self:start;background:none;border:0;padding:12px 0 0;font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--ink)}
+.filt .done{display:none}
+.rbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:22px}
+.rbar .fbtn{display:none}
+.shopg .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:44px 22px}
+.pgrid .promo{display:flex;flex-direction:column}
+.pgrid .promo .ph{aspect-ratio:4/5;border-radius:12px;overflow:hidden}
+.pgrid .promo .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.pgrid .promo div:last-child{padding-top:14px;display:grid;gap:6px;justify-items:start}
+.pgrid .promo h3{font-size:14px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.pgrid .promo p{font-size:13px;color:var(--mute)}
+@media (max-width:1100px){
+  .shopg{grid-template-columns:1fr}
+  .filt{position:fixed;inset:0 auto 0 0;width:min(360px,88vw);z-index:95;background:var(--cream);padding:8px 22px 22px;overflow:auto;transform:translateX(-100%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  body.p-filt .filt{transform:none;visibility:visible;transition:transform .4s var(--ease)}
+  body.p-filt .scrim{opacity:1;visibility:visible}
+  .filt .done{display:flex;margin-top:16px}
+  .rbar .fbtn{display:inline-flex;min-height:40px;padding:0 18px}
+  .shopg .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:30px 14px}
+}
 </style>
 </head>
 <body>
 <main id="main">
 <section><div class="wrap chead"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span id="crumb">Sunglasses</span></nav><h1 class="d2" id="ch1"></h1><p class="lede" id="cl"></p><a class="btn ghost ccta" href="fit.html">Shop by face shape</a><ul class="stiles" id="stiles"></ul></div></section>
-<div class="fbar"><div class="wrap in"><nav class="chips" id="chips" aria-label="Filter by shape"></nav><div class="sortw"><span id="cnt"></span><label class="sr" for="sort">Sort</label><select id="sort"><option value="feat">Featured</option><option value="new">Newest</option><option value="az">Name A to Z</option></select></div></div></div>
-<section class="gridsec"><div class="wrap" data-listing><ul class="pgrid" id="grid"></ul></div></section>
+<section class="gridsec"><div class="wrap shopg">
+<aside class="filt" id="filt" aria-label="Filters"></aside>
+<div data-listing><div class="rbar"><button class="btn ghost fbtn" type="button" id="fbtn">Filters</button><span class="small" id="cnt"></span><div class="sortw"><label for="sort">Sort by</label><select id="sort"><option value="feat">Featured</option><option value="new">Newest</option><option value="az">Name A to Z</option></select></div></div><ul class="pgrid" id="grid"></ul></div>
+</div></section>
 <section class="fitcta"><div class="wrap in"><img src="img/t/08.webp" alt="" loading="lazy"><div><h2 class="d3">Not sure which shape suits you?</h2><p>Match your face shape to a frame in under a minute.</p><a class="btn light" href="fit.html">Find your fit</a></div></div></section>
 <section class="sec seo"><div class="wrap in"><h2 id="seoh"></h2><div><p id="seo1"></p><p>Orders over $150 ship free, and you have 30 days to exchange a frame.</p><div class="others" id="others"></div></div></div></section>
 </main>
 <div id="ftr"></div>
 <script src="jota.js"></script>
 <script>
-const q=new URLSearchParams(location.search),shape=SHAPES[q.get('shape')]?q.get('shape'):null,c=q.get('c');
-const IMG={aviator:['m010-6AEB','58% 30%','Wearing the Seawall'],square:['m03-t1a','50% 30%','Wearing the Gastown'],bold:['m04-2B3B','52% 30%','Wearing the Point Grey'],round:['m08-1598','46% 30%','Wearing the English Bay'],geometric:['m016-C721','56% 30%','Wearing the Okanagan']};
-const view=shape?{t:SHAPES[shape].name+' sunglasses',l:SHAPES[shape].line+' '+SHAPES[shape].ids.length+' frames. Each named for a place on the coast.',ids:SHAPES[shape].ids,img:IMG[shape]}
- :c==='best'?{t:'Eight to start with',l:'The eight frames we would hand a friend first, from every shape.',ids:BEST,img:['m05-D034','50% 30%','Wearing the Kingsway']}
- :c==='saved'?{t:'Saved frames',l:'Frames you saved with the heart. They stay on this device.',ids:Fav.get().filter(x=>fr(x)),img:null}
- :c==='new'?{t:'The latest frames',l:'Our newest frames, from rose gold hexagons to slim squares.',ids:NEW,img:['m025-BC46','48% 30%','Wearing the Jericho']}
- :{t:'All sunglasses',l:FR.length+' classic frames in five shapes.',ids:FR.map(f=>f.id),img:null};
-document.title=view.t+' | Jota Eyewear';
-$('#crumb').textContent=view.t;$('#ch1').textContent=view.t;$('#cl').textContent=view.l;
-const cur=shape?'shape='+shape:c?'c='+c:'';
-$('#chips').innerHTML=[['','All'],...Object.entries(SHAPES).map(([k,s])=>['shape='+k,s.name,s.c])].map(([h,t,col])=>`<a href="shop.html${h?'?'+h:''}"${h===cur?' aria-current="page"':''}>${col?`<i style="--c:${col}"></i>`:''}${t}</a>`).join('');
+const q=new URLSearchParams(location.search),c=q.get('c');
+const F={shape:new Set(q.getAll('shape').filter(k=>SHAPES[k])),col:new Set(q.getAll('col').filter(k=>COLOURS[k])),lens:new Set(q.getAll('lens').filter(k=>LENS[k]))};
+const shape=F.shape.size===1?[...F.shape][0]:null;
+const base=c==='best'?{t:'Best sellers',l:'The eight frames we would hand a friend first, from every shape.',ids:BEST}
+ :c==='saved'?{t:'Saved frames',l:'Frames you saved with the heart. They stay on this device.',ids:Fav.get().filter(x=>fr(x))}
+ :c==='new'?{t:'New frames',l:'Our newest frames, from rose gold hexagons to slim squares.',ids:NEW}
+ :c==='offers'?{t:'Second pair 50% off',l:'Pick any two frames and the second one is half price. It comes off in the cart, no code needed.',ids:FR.map(f=>f.id)}
+ :shape?{t:SHAPES[shape].name+' sunglasses',l:SHAPES[shape].line+' '+SHAPES[shape].ids.length+' frames, each named for a place on the coast.',ids:FR.map(f=>f.id)}
+ :F.col.size===1?{t:COLOURS[[...F.col][0]][0]+' frames',l:'Every frame in this colour, across all five shapes.',ids:FR.map(f=>f.id)}
+ :{t:'All sunglasses',l:FR.length+' classic frames in five shapes, all $49.',ids:FR.map(f=>f.id)};
+document.title=base.t+' | Jota Eyewear';
+$('#crumb').textContent=base.t;$('#ch1').textContent=base.t;$('#cl').textContent=base.l;
 const seo={aviator:'Aviators are the original sunglass shape: teardrop lenses, a fine metal frame and a double bridge. Ours come in classic dark lenses and soft tints.',square:'Square frames bring clean, straight lines that sharpen softer features. A safe pick for everyday wear.',bold:'Bold frames have thick fronts and real presence. Made for anyone who wants their sunglasses to be seen.',round:'Round frames soften strong features with gentle curves, from classic circles to cat-eye edges.',geometric:'Geometric frames mix hexagon lenses and angled metal for a modern take on the classic shape.'};
 $('#stiles').innerHTML=Object.entries(SHAPES).map(([k,s])=>`<li><a href="shop.html?shape=${k}"${k===shape?' aria-current="page"':''}><img src="img/s/${s.tile}.webp" alt=""><b>${s.name}</b></a></li>`).join('');
 $('#seoh').textContent=shape?'About our '+SHAPES[shape].name.toLowerCase()+' sunglasses':'Shop Jota sunglasses';
 $('#seo1').textContent=shape?seo[shape]:'Jota Eyewear is a BC company. Five classic shapes, aviator, square, bold, round and geometric, with every frame named for a place on the coast.';
 $('#others').innerHTML=Object.entries(SHAPES).filter(([k])=>k!==shape).map(([k,s])=>`<a href="shop.html?shape=${k}">${s.name} sunglasses</a>`).join('');
+const test={shape:f=>f.shape,col:fcol,lens:lcol};
+const pass=(f,skip)=>Object.keys(F).every(k=>k===skip||!F[k].size||F[k].has(test[k](f)));
+function filt(){
+ const pool=base.ids.map(fr);
+ const grp=(k,leg,opts)=>`<fieldset><legend>${leg}</legend>${opts.map(([v,t,sw])=>{const n=pool.filter(f=>pass(f,k)&&test[k](f)===v).length;return `<label><input type="checkbox" data-k="${k}" value="${v}"${F[k].has(v)?' checked':''}>${sw?`<i class="sw" style="--sw:${sw}"></i>`:''}${t}<small>${n}</small></label>`}).join('')}</fieldset>`;
+ $('#filt').innerHTML=`<div class="ph" style="display:none"></div>`+grp('shape','Shape',Object.entries(SHAPES).map(([k,s])=>[k,s.name]))+grp('col','Frame colour',Object.entries(COLOURS).map(([k,v])=>[k,v[0],v[1]]))+grp('lens','Lenses',Object.entries(LENS))+`<button class="clr" type="button" id="clr">Clear all</button><button class="btn block done" type="button" data-close>Show frames</button>`;
+}
+$('#filt').addEventListener('change',e=>{const i=e.target;if(!i.dataset.k)return;i.checked?F[i.dataset.k].add(i.value):F[i.dataset.k].delete(i.value);draw()});
+$('#filt').addEventListener('click',e=>{if(e.target.id==='clr'){Object.values(F).forEach(x=>x.clear());draw()}});
+$('#fbtn').addEventListener('click',()=>{closeAll();document.body.classList.add('p-filt')});
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))document.body.classList.remove('p-filt')});
+const TILES=[['Second pair 50% off','Add any two frames. The second is half price in the cart.','shop.html?c=offers','Shop the offer','ig/s5','Friends on the beach, one wearing the Tofino aviator'],['Give a gift card','From $25 to $150, sent by email.','gift.html','Gift card','ig/s2','Man with a coffee wearing the Granville aviator'],['Easy exchanges','Not the right pair? Swap it within 30 days.','help.html#returns','How it works','ig/s8','Woman on a dock in Deep Cove wearing the Cypress aviator'],['Find your fit','Two questions, four frames to start with.','fit.html','Take the quiz','ig/s7','Woman on a BC Ferries deck wearing the Lonsdale aviator']];
+const tile=t=>`<li class="promo"><a class="ph" href="${t[2]}"><img src="img/${t[4]}.webp" alt="${t[5]}" loading="lazy"></a><div><h3>${t[0]}</h3><p>${t[1]}</p><a class="link" href="${t[2]}">${t[3]}</a></div></li>`;
 function draw(){
- let ids=[...view.ids];const s=$('#sort').value;
+ filt();
+ let ids=base.ids.filter(id=>pass(fr(id)));const s=$('#sort').value;
  if(s==='new')ids.sort((a,b)=>(NEW.indexOf(a)+1||99)-(NEW.indexOf(b)+1||99));
  if(s==='az')ids.sort((a,b)=>fr(a).name.localeCompare(fr(b).name));
  const cards=ids.map(id=>card(fr(id)));
- // ponytail: pad the last row with store tiles so every row is full
- const TILES=[['Give a gift card','From $25 to $150, sent by email.','gift.html','Gift card','ig/s2','Man with a coffee wearing the Granville aviator'],['Easy exchanges','Not the right pair? Swap it within 30 days.','help.html#returns','How it works','ig/s8','Woman on a dock in Deep Cove wearing the Cypress aviator'],['Why place names?','Every frame is named for a spot on the coast.','story.html','Our story','ig/s5','Friends on the beach, one wearing the Tofino aviator']];
- if(cards.length)TILES.slice(0,(4-cards.length%4)%4).forEach(t=>cards.push(`<li class="tile"><img src="img/${t[4]}.webp" alt="${t[5]}" loading="lazy"><div><h3>${t[0]}</h3><p>${t[1]}</p><a class="link" href="${t[2]}">${t[3]}</a></div></li>`));
- $('#grid').innerHTML=cards.join('')||(c==='saved'?'<li class="none">No saved frames yet. Tap the heart on any frame to keep it here.</li>':'<li class="none">No frames here yet.</li>');drawFav();
- $('#cnt').textContent=ids.length+' frames';
+ // promo tile inside the grid (Kits), then pad the last row of 3 with store tiles
+ if(cards.length>=5&&c!=='offers')cards.splice(4,0,tile(TILES[0]));
+ const used=cards.length>ids.length?1:0;
+ // pad to a multiple of 6 so rows are full at 3 across (desktop) and 2 across (phone)
+ if(cards.length)TILES.slice(used).slice(0,(6-cards.length%6)%6).forEach(t=>cards.push(tile(t)));
+ $('#grid').innerHTML=cards.join('')||(c==='saved'&&!base.ids.length?'<li class="none">No saved frames yet. Tap the heart on any frame to keep it here.</li>':'<li class="none">No frames match these filters. <button class="link" type="button" onclick="Object.values(F).forEach(x=>x.clear());draw()">Clear filters</button></li>');drawFav();
+ $('#cnt').textContent=ids.length+(ids.length===1?' frame':' frames');
 }
 $('#sort').addEventListener('change',draw);
 boot('Sunglasses',false);draw();

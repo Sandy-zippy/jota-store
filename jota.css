@@ -289,3 +289,46 @@ body.p-signup .pop{display:grid}
   .cfoot{position:static}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}.rv{opacity:1;transform:none}}
+
+/* Sandy 8 Dec 15:43: every frame on a person. Cards: candid person photo first, packshot on white on hover.
+   Badge sits in the text row (no text on photos), quick add under the price, like Kits. */
+.pc .im{aspect-ratio:4/5;background:#fff;border-radius:12px}
+.pc .im .a{object-fit:cover;object-position:50% 30%;mix-blend-mode:normal}
+.pc .im .b{object-fit:contain;padding:8%;background:#fff;mix-blend-mode:normal}
+.pc .fl{order:1;margin-top:12px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);line-height:1.4}
+.pc .meta{margin-top:4px;order:2}
+.pc .shape{order:3}
+.pc .qa{order:4;margin-top:12px;align-self:flex-start;height:40px;padding:0 20px;border-radius:999px;border:1.5px solid var(--kelp);background:transparent;color:var(--kelp);font:500 11px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.pc .qa:hover{background:var(--kelp);color:var(--seashell)}
+.pc .fav{top:10px;right:10px;width:38px;height:38px}
+/* header: search field, account */
+.sbox{display:flex;align-items:center;gap:10px;height:40px;width:200px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--mute);font:400 13px Jost,sans-serif;cursor:text}
+.sbox svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
+.sic{display:none}
+.tools{gap:14px}
+.tools .nav{gap:24px}
+/* mega menu with subsections */
+.mega .in{grid-template-columns:2.4fr repeat(4,1fr);gap:36px;align-items:start}
+.mega h4{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+.mega .mshapes>div{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.mega a.sh span{aspect-ratio:4/5;border-radius:10px;box-shadow:none;background:#fff}
+.mega a.sh img{object-position:50% 30%}
+.mega .mcol ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mega .mcol a{font-size:14px;color:var(--ink-2)}
+.mega .mcol a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+/* promo strip: Kelp band under the header, every item a link */
+.pstrip{background:var(--kelp);border-bottom:0}
+.pstrip a{color:var(--seashell);font-size:13px;letter-spacing:.02em}
+.pstrip a:hover{text-decoration:underline;text-underline-offset:3px}
+.pstrip b{color:var(--seashell);font-weight:500}
+.pstrip a+a{border-left:1px solid rgba(248,248,243,.22)}
+/* footer wordmark quieter */
+.foot .big{opacity:.16;max-width:880px;margin:8px auto 30px}
+.search .res img{aspect-ratio:4/5;object-position:50% 30%}
+@media (max-width:1300px){.sbox{width:44px;padding:0;justify-content:center;border:0;background:none}.sbox span{display:none}}
+@media (max-width:1100px){
+  .sbox{display:none}.sic{display:grid}.acct{display:none}
+  .pc .fl{margin-top:10px;font-size:12px;letter-spacing:.1em}
+  .mega{display:none}
+}
+@media (max-width:640px){.pc .fav{top:6px;right:6px;width:32px;height:32px;background:rgba(255,255,255,.9)}}
