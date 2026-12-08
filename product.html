@@ -16,6 +16,7 @@
 /* gallery (Kits PDP): vertical thumb rail left, big stage. Person shots first, then packshots on white. No drag-to-turn (Sandy: the 3D thing looks fake). */
 .gal{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;position:sticky;top:92px;align-items:start}
 .thumbs{display:grid;gap:10px}
+@media (min-width:1101px){.gal:has(.thumbs > :nth-child(5)){grid-template-columns:64px minmax(0,1fr)}}  /* 8 photos: slimmer rail so it ends with the stage */
 .thumbs button{border:1.5px solid transparent;border-radius:10px;padding:0;background:#fff;cursor:pointer;aspect-ratio:4/5;overflow:hidden;transition:border-color .2s}
 .thumbs button img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .thumbs button.pk img{object-fit:contain;padding:6px}
@@ -233,7 +234,8 @@ $('#nm').textContent=f.name;$('#pr').textContent=money(f.price);
 const D={aviator:'A classic teardrop aviator with a double bridge and dark lenses. The shape that never leaves.',square:'Clean, straight lines in a square frame. Easy to wear, every day.',bold:'A thick, confident front that makes a statement without trying.',round:'Soft round lenses that balance strong features.',geometric:'Hexagon lenses on angled metal. Classic shape, modern edge.'};
 $('#desc').textContent=f.d;
 // gallery: on face, wider person shot, front, angle (person first, Sandy 8 Dec)
-const V=[{src:`img/${f.face}.webp`,a:`Person wearing the ${f.name}`},...(id==='017'?[]:[{src:`img/${f.life}.webp`,a:`Out on the coast in the ${f.name}`}]),{src:`img/f/${id}.webp`,a:`${f.name} front view`,pk:1},{src:`img/s/${id}.webp`,a:`${f.name} angled view`,pk:1}];
+// full rows only: 4 or 8 photos, extra people only when there are enough to fill the second row
+const V=[{src:`img/${f.face}.webp`,a:`Person wearing the ${f.name}`},...(id==='017'?[]:[{src:`img/${f.life}.webp`,a:`Out on the coast in the ${f.name}`}]),...((M,n)=>M.length>=n?M.slice(0,n):[])(MORE[id]||[],id==='017'?5:4).map(m=>({src:`img/${m}.webp`,a:`Another person wearing the ${f.name}`})),{src:`img/f/${id}.webp`,a:`${f.name} front view`,pk:1},{src:`img/s/${id}.webp`,a:`${f.name} angled view`,pk:1}];
 $('#stage').innerHTML=V.map((v,i)=>`<img class="${v.pk?'pk':''}${i?'':' on'}" src="${v.src}" alt="${v.a}"${i?' loading="lazy"':''}>`).join('');
 $('#thumbs').innerHTML=V.map((v,i)=>`<button type="button" class="${v.pk?'pk':''}" aria-pressed="${!i}" aria-label="Show photo ${i+1} of ${V.length}" data-v="${i}"><img src="${v.src}" alt=""></button>`).join('');
 const show=i=>{$$('#stage img').forEach((m,k)=>m.classList.toggle('on',k===i));$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===i))};
