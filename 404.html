@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="zs-gate" content="web"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | Jota Eyewear</title>
+<link rel="icon" href="img/favicon.png">
+
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="jota.css">
+<style>
+/* 404 */
+.nf .ph{background:var(--photo);display:grid;place-items:center}
+.nf .ph img{width:78%;height:auto;object-fit:contain;filter:drop-shadow(0 22px 20px rgba(0,0,0,.2))}
+.nf .row{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main id="main"><section class="nf"><div class="wrap phero">
+  <div class="t"><h1 class="d1">Lost your glasses?</h1><p class="lede">This page does not exist. Try a shape instead.</p><div class="row" id="row"></div></div>
+  <figure><div class="ph"><img src="img/t/03.webp" alt="Jota sunglasses"></div></figure>
+</div></section></main>
+<div id="ftr"></div>
+<script src="jota.js"></script>
+<script>
+$('#row').innerHTML=`<a class="btn" href="shop.html">Shop all</a>`+Object.entries(SHAPES).map(([k,s])=>`<a class="btn ghost" href="shop.html?shape=${k}">${s.name}</a>`).join('');
+boot('',false);
+</script>
+</body>
+</html>

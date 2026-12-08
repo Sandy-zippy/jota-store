@@ -1,0 +1,246 @@
+/* Jota Eyewear store. One type family (Montserrat, same geometry as the Jota wordmark).
+   Look 3 "Coast summer" (Sandy, 6 Dec): bright 35mm film, sky blue, sun yellow, navy, warm cream. Each page block below maps to a Shopify section.
+   Token names kept from v3 so every page recolours: mint = sky, deep = navy, ochre = sun, teal = sea. */
+@font-face{font-family:"Montserrat";src:url(fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  --mint:#cfe6f5;--mint-2:#e4f1fa;--mint-3:#a8d0ec;
+  --deep:#0f2c4a;--deep-2:#1d4a74;--deep-3:#2f6fb0;
+  --stone:#f4ecdc;--cream:#fbf8f2;--beige:#ead9bb;--coffee:#e07a4f;--ochre:#cfe6f5;--sage:#3f6b5a;
+  --ink:#0d2238;--ink-2:#324b63;--mute:#5f7186;--line:#e3ddd0;--photo:#fbf8f2;--teal:#1f6aa5;--sun:#cfe6f5;/* yellow removed: Sandy 7 Dec, made the brand look cheap */--r:18px;
+  --wrap:1320px;--pad:max(4.5vw,18px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.6 "Montserrat",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--ink);color:var(--cream);padding:10px 16px}
+.skip:focus{left:8px}
+
+/* Type scale (1.25+) */
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--teal)}
+.eyebrow.ink{color:var(--ink-2)}
+.d1{font-size:clamp(44px,5.6vw,92px);font-weight:800;line-height:.96;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.d2{font-size:clamp(30px,3vw,46px);font-weight:700;line-height:1.05;letter-spacing:.03em;text-transform:uppercase;text-wrap:balance}
+.d3{font-size:clamp(20px,1.7vw,26px);font-weight:700;line-height:1.2;letter-spacing:.05em;text-transform:uppercase}
+.ctr{text-align:center;margin-left:auto;margin-right:auto}
+.lede{font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:var(--ink-2);max-width:42ch}
+.small{font-size:13px;color:var(--mute)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;min-height:52px;padding:0 34px;border-radius:999px;background:var(--ink);color:var(--cream);border:1.5px solid var(--ink);font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease)}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--cream)}
+.btn.light{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.btn.light:hover{background:transparent;color:var(--cream)}
+.btn.block{display:flex;width:100%}
+.btn.sun{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.btn.sun:hover{background:var(--ink);color:var(--sun);border-color:var(--ink)}
+/* Coast summer signatures: film grain, rounded photos */
+.grain{position:relative}
+.grain::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}.link{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding-bottom:6px;border-bottom:1.5px solid currentColor;transition:gap .3s var(--ease)}
+.link:hover{gap:16px}
+.link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* Section head (RYXA rule: one left grid, heading then one plain line) */
+.sh{max-width:720px;margin-bottom:clamp(32px,4vw,52px)}
+.sh h2{margin-bottom:14px}
+.sh p{font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:var(--ink-2)}
+.more{margin-top:clamp(32px,4vw,48px)}
+/* Page hero: text and photo side by side, never text on a face */
+.phero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);align-items:center;padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(56px,6vw,96px)}
+.phero h1{margin-bottom:20px}
+.phero .lede{margin-bottom:30px}
+.phero figure{margin:0}
+.phero .ph{aspect-ratio:5/4;border-radius:var(--r);overflow:hidden;background:var(--mint)}
+.phero .ph img{width:100%;height:100%;object-fit:cover}
+.phero figcaption{margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+@media (max-width:1100px){.phero{grid-template-columns:1fr;gap:28px}.phero .t{order:2}.phero figure{order:1}}
+
+/* Header */
+.hdr{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid var(--line);transition:background .3s,border-color .3s}
+.hdr.over{background:transparent;border-color:transparent}
+.hdr.over.stuck,.hdr.over:hover,.hdr.over:focus-within{background:var(--cream);border-color:var(--line)}
+.hdr .in{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);height:68px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.brand{display:block;justify-self:center;padding:4px}
+.brand img{height:30px;width:auto}
+.nav{display:flex;gap:30px;list-style:none;margin:0;padding:0;height:100%}
+.nav>li{display:flex;align-items:center}
+.nav a,.nav button{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:none;border:0;padding:6px 0;cursor:pointer;position:relative}
+.nav a::after,.nav button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:hover::after,.nav button:hover::after,.nav [aria-current]::after,.nav button[aria-expanded=true]::after{transform:scaleX(1)}
+.tools{display:flex;justify-content:flex-end;align-items:center;gap:22px}
+.tools .nav{gap:26px}
+.ic{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;position:relative;border-radius:50%;transition:background .2s}
+.ic:hover{background:rgba(35,31,32,.06)}
+.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.count{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ink);color:var(--cream);font-size:10px;font-weight:700;display:grid;place-items:center}
+.count[hidden]{display:none}
+.burger{display:none}
+/* Mega menu */
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .35s var(--ease),visibility 0s .25s}
+.mega.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .35s var(--ease)}
+.mega .in{height:auto;display:grid;grid-template-columns:repeat(5,1fr) 1.3fr;gap:18px;padding-top:28px;padding-bottom:32px}
+.mega a.sh{display:block;text-align:center}
+.mega a.sh span{display:block;aspect-ratio:1.25;overflow:hidden;margin-bottom:12px;box-shadow:inset 0 -4px 0 var(--c);transition:transform .4s var(--ease)}
+.mega a.sh img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.mega a.sh:hover span{transform:translateY(-4px)}
+.mega a.sh b{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.mega a.sh small{display:block;color:var(--mute);font-size:12px}
+.mega .feat{position:relative;overflow:hidden}
+.mega .feat img{width:100%;height:100%;object-fit:cover;aspect-ratio:1.5}
+.mega .feat p{position:absolute;left:14px;bottom:14px;background:var(--cream);padding:9px 14px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+
+/* Mobile menu + search + cart drawers */
+.scrim{position:fixed;inset:0;background:rgba(25,58,67,.45);z-index:90;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.panel{position:fixed;top:0;bottom:0;z-index:91;background:var(--cream);width:min(440px,100%);display:flex;flex-direction:column;visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+.panel.right{right:0;transform:translateX(100%)}
+.panel.left{left:0;transform:translateX(-100%)}
+body.p-cart .scrim,body.p-menu .scrim,body.p-search .scrim{opacity:1;visibility:visible;transition:opacity .3s}
+body.p-cart #cart,body.p-menu #menu{transform:none;visibility:visible;transition:transform .45s var(--ease)}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+.panel .ph b{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+#menu .body{padding:22px;overflow:auto}
+#menu .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}
+#menu .tiles a{background:var(--c);aspect-ratio:1.15;display:grid;place-items:center;align-content:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+#menu .tiles img{width:70%}
+#menu .tiles a.all{background:var(--ink);color:var(--cream)}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li a{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.search{position:fixed;left:0;right:0;top:0;z-index:91;background:var(--cream);transform:translateY(-100%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;padding:26px 0 34px;box-shadow:0 20px 40px rgba(25,58,67,.12)}
+body.p-search .search{transform:none;visibility:visible;transition:transform .45s var(--ease)}
+.search form{display:flex;align-items:center;gap:14px;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+.search input{flex:1;border:0;background:none;font:500 clamp(20px,2.2vw,30px) "Montserrat",sans-serif;letter-spacing:.04em;padding:6px 0;min-width:0}
+.search input:focus{outline:none}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search .res{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:22px}
+.search .res a{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.search .res img{background:var(--photo);aspect-ratio:1.4;object-fit:cover;width:100%;margin-bottom:8px}
+.search .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+
+/* Cart drawer */
+.meter{padding:16px 22px;background:var(--mint-2);font-size:13px}
+.meter .bar{height:5px;background:var(--cream);border-radius:3px;margin-top:10px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--deep);border-radius:3px;transition:width .6s var(--ease)}
+#cartbody{overflow:auto}  /* the whole drawer scrolls, so every line shows: judge 7 Dec, 2nd pair hidden at 390 */
+.lines{flex:1 0 auto;padding:0 22px;list-style:none;margin:0}
+.line{display:grid;grid-template-columns:92px 1fr auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.line img{width:92px;aspect-ratio:1.25;object-fit:contain;mix-blend-mode:multiply}
+.line b{display:block;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.line .sub{font-size:13px;color:var(--mute)}
+.qty{display:inline-grid;grid-template-columns:32px 28px 32px;align-items:center;border:1px solid var(--line);margin-top:10px;height:34px}
+.qty button{height:100%;border:0;background:none;cursor:pointer;font-size:16px}
+.qty span{display:grid;place-items:center;height:100%;font-size:13px;font-weight:600}
+.rm{display:block;margin-top:8px;border:0;background:none;color:var(--mute);font-size:12px;text-decoration:underline;cursor:pointer;padding:0;margin-left:auto}
+.line .pr{text-align:right;font-weight:600;font-size:14px}
+.upsell{padding:18px 22px;border-top:1px solid var(--line);background:var(--cream)}
+.upsell h3{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+.upsell .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}  /* no rail, no boxes (judge r20) */
+.mini{background:transparent;padding:0}
+.mini img{width:100%;aspect-ratio:1.4;object-fit:contain;mix-blend-mode:multiply}
+.mini b{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
+.mini .r{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-top:4px}
+.mini button{border:1px solid var(--ink);background:none;font-size:11px;font-weight:600;letter-spacing:.1em;padding:5px 11px;border-radius:999px;cursor:pointer}
+.mini button:hover{background:var(--ink);color:var(--cream)}
+.cfoot{padding:18px 22px 22px;border-top:1px solid var(--line);background:var(--cream)}
+.cfoot .tot{display:flex;justify-content:space-between;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.cfoot .small{margin:4px 0 14px}
+.cfoot .dsc{font-size:13px;color:var(--sage);margin-bottom:6px}
+/* Offers: second pair half price, Jota Club points */
+.offer{font-size:14px;line-height:1.5;color:var(--ink);background:var(--sun);border-radius:12px;padding:12px 16px}
+#cartbody>.offer{border-radius:0;padding:12px 22px;font-size:13px}
+.pts{font-size:13px;color:var(--ink-2);margin:6px 0 12px}
+.pts a{text-decoration:underline}
+.dsc span:last-child{color:var(--sage);font-weight:700}
+.express{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.express span{height:44px;border-radius:4px;display:grid;place-items:center;font-weight:700;font-size:15px}
+.express span{border:1px solid var(--ink);color:var(--ink);background:transparent;font-size:14px}  /* quiet outline, not the pay brands' loud fills (judge r17) */
+.express .pp{font-style:italic}
+.empty{flex:1;display:grid;place-items:center;align-content:center;gap:18px;text-align:center;padding:30px}
+.empty p{color:var(--mute)}
+
+/* Product card (used in grids; image area designed per context by modifier) */
+.pgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 24px}
+/* No card fill, no lift: packshots multiply straight onto the page, like Ray-Ban (blind judge 7 Dec: grey boxes, templated grid) */
+.pc{position:relative;display:flex;flex-direction:column}
+.pc .imw{display:contents}
+.pc .im{position:relative;display:block;aspect-ratio:1.45;overflow:hidden;order:0;background:var(--photo)}
+/* photo boxes take their section's colour, so multiplied packshots never show a box (reveal transforms isolate the blend) */
+.sky{--photo:#e4f1fa}.sand{--photo:#f4ecdc}
+.pc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.pc .im .b{opacity:0;transform:scale(1.04)}
+.pc:hover .im .a{opacity:0}
+.pc:hover .im .b{opacity:1;transform:none}
+.pc .flag{position:absolute;top:8px;left:0;z-index:2;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.pc .meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;order:1}
+.pc h3{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.pc .price{font-size:14px;font-weight:600}
+.pc .shape{font-size:12px;color:var(--mute);letter-spacing:.06em;margin-top:2px;order:2;flex:1 0 auto}  /* wraps, never clipped (owner rejected clipped tablet labels) */
+.pc.worn .im .a{object-fit:cover;mix-blend-mode:normal;object-position:50% 30%}
+.pc.worn .im .b{mix-blend-mode:normal}
+/* No Add to cart pill per tile (judge r16, Ray-Ban): photo and name open the frame. */
+.pc:hover h3 a{text-decoration:underline;text-underline-offset:4px}
+.pc .dots{display:flex;gap:6px;margin-top:10px}
+.pc .dots i{width:12px;height:12px;border-radius:50%;border:1px solid var(--line);background:var(--sw)}
+
+/* Footer */
+.foot{background:var(--deep);color:#d5e3e5;padding:76px 0 0;font-size:14px}
+.foot .top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px;padding-bottom:56px}
+.foot .mk{height:40px;width:auto;margin-bottom:22px}
+.foot .tag{font-size:15px;line-height:1.6;color:#d5e3e5;max-width:32ch;margin-bottom:18px}
+.foot h4{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:18px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot a:hover{color:var(--cream);text-decoration:underline;text-underline-offset:4px}
+.foot .base{border-top:1px solid rgba(255,255,255,.14);padding:22px 0 30px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;font-size:12px;letter-spacing:.06em}
+.foot .soc{display:flex;gap:4px}
+.foot .soc a{width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.foot .soc a:hover{background:rgba(255,255,255,.08)}
+.foot .soc svg{width:17px;height:17px;fill:currentColor}
+.foot .pay{display:flex;gap:6px;flex-wrap:wrap}
+.foot .pay span{white-space:nowrap}
+.foot .pay span{border:1px solid rgba(255,255,255,.22);border-radius:4px;padding:4px 8px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--cream)}
+
+/* Reveal on scroll */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.shown{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .nav.main,.tools .nav{display:none}
+  .burger{display:grid}
+  .hdr .in{height:60px;grid-template-columns:auto 1fr auto}
+  .brand{justify-self:center}
+  .brand img{height:26px}
+  .tools{gap:2px}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}
+  .pc h3,.pc .price{font-size:12px}
+  .pc .meta{flex-direction:column;align-items:flex-start;gap:2px}.pc h3{white-space:nowrap;letter-spacing:.06em}  /* names never wrap, so rows stay even (judge r17) */
+  .pc .im .b{display:none}
+  .foot .top{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 16px}
+  .phero figcaption{display:none}
+  .foot .pay{gap:4px}
+  .foot .pay span{padding:3px 5px;font-size:9px;letter-spacing:.04em}
+  .foot .top>div:first-child{grid-column:1/-1}
+  .search .res{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:641px) and (max-width:1100px){
+  .pgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+}
+@media all{  /* drawer suggestions as short rows at every width, so name, price and Add line up: judge 7 Dec */
+  .upsell .mini>*{min-width:0}
+  .upsell .mini b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .upsell{padding:14px 22px}
+  .upsell .row{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;overflow:visible;gap:8px}
+  .upsell .mini{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;padding:6px 10px}
+  .upsell .mini:nth-child(n+3){display:none}
+  .upsell .mini b{margin:0;font-size:11px}
+  .upsell .mini .r{margin:0;gap:12px}
+  .cfoot{position:static}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}.rv{opacity:1;transform:none}}

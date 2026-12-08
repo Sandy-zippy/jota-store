@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="zs-gate" content="web"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help: shipping, exchanges, payments, contact | Jota Eyewear</title>
+<meta name="description" content="Shipping, 30-day exchanges, payments and contact for Jota Eyewear.">
+<link rel="icon" href="img/favicon.png">
+
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="jota.css">
+<style>
+/* HELP: utility page, quick to scan */
+.phero .ph{aspect-ratio:16/10}
+.phero{padding-bottom:clamp(32px,3vw,44px)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tiles a{background:var(--cream);border-radius:var(--r);padding:24px;display:grid;gap:12px;border:1px solid var(--line);transition:border-color .2s,transform .3s var(--ease)}
+.tiles a:hover{border-color:var(--ink);transform:translateY(-3px)}
+.tiles svg{width:28px;height:28px;fill:none;stroke:var(--teal);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tiles a{color:var(--ink)}
+.tiles b{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.tiles span{font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
+.hbody{padding:clamp(64px,7vw,100px) 0 90px}
+.hgrid{display:grid;grid-template-columns:240px 1fr;gap:clamp(30px,5vw,90px);align-items:start}
+.toc{position:sticky;top:96px;display:grid;gap:4px}
+.toc a{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:10px 0;border-bottom:1px solid var(--line);color:var(--mute);transition:color .2s}
+.toc a:hover,.toc a.on{color:var(--ink)}
+.blk{scroll-margin-top:110px;padding-bottom:64px;margin-bottom:64px;border-bottom:1px solid var(--line)}
+.blk:last-child{border:0;margin:0;padding:0}
+.blk h2{margin-bottom:22px}
+.blk p{color:var(--ink-2);max-width:62ch}
+.blk p+p{margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
+.facts div{background:var(--mint-2);padding:20px;border-radius:14px}
+.facts b{display:block;font-size:22px;font-weight:600;letter-spacing:.02em;margin-bottom:4px}
+.facts span{font-size:13px;color:var(--ink-2)}
+.how{list-style:none;padding:0;margin:24px 0 0;counter-reset:h;display:grid;gap:12px;max-width:640px}
+.how li{counter-increment:h;display:grid;grid-template-columns:44px 1fr;align-items:start;gap:12px;color:var(--ink-2)}
+.how li::before{content:counter(h);width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:13px;font-weight:600}
+.paylist{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.paylist span{border:1px solid var(--line);padding:10px 16px;font-size:12px;font-weight:700;letter-spacing:.1em}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:14px;font-weight:600;letter-spacing:.04em}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat;transition:transform .3s var(--ease)}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc .b{padding:0 0 22px;color:var(--ink-2)}
+/* contact */
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;max-width:720px}
+.cform label{display:grid;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.cform input,.cform select,.cform textarea{font:15px "Montserrat",sans-serif;border:1px solid var(--line);background:var(--cream);padding:14px;letter-spacing:0;text-transform:none;font-weight:400;border-radius:12px}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--ink)}
+.cform .full{grid-column:1/-1}
+.cform select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23231f20' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:14px;cursor:pointer}
+.cform textarea{min-height:150px;resize:vertical}
+.cform .err{color:#b3261e;font-size:12px;letter-spacing:.02em;text-transform:none;font-weight:500;min-height:1em}
+.sent{background:var(--mint);border-radius:var(--r);padding:28px;max-width:720px;margin-top:26px}
+.sent b{display:block;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.mailme{display:inline-flex;gap:10px;align-items:center;font-weight:600;margin-top:18px;border-bottom:1.5px solid var(--ink);padding-bottom:4px}
+@media (max-width:1100px){
+  .tiles{grid-template-columns:1fr 1fr}
+  .hgrid{grid-template-columns:1fr}
+  .toc{display:none}
+  .hbody{padding-top:64px}
+  .facts{grid-template-columns:1fr}
+  .cform{grid-template-columns:1fr}
+}
+@media (min-width:901px) and (max-width:1100px){.phero{grid-template-columns:1fr 1fr}.phero .t{order:0}.phero figure{order:1}}
+</style>
+</head>
+<body>
+<main id="main">
+<section><div class="wrap"><div class="phero"><div class="t"><h1 class="d1">How can we help?</h1><p class="lede">Shipping, exchanges and payments, all on one page. Still stuck? Send us a message.</p><a class="btn" href="#contact">Contact us</a></div><figure><div class="ph grain"><img src="img/cs/help-l.webp" alt="Woman with a coffee on a beach blanket wearing Jota sunglasses"></div></figure></div>
+<div class="tiles">
+  <a href="#shipping"><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><b>Shipping</b><span>Free over $150</span></a>
+  <a href="#returns"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg><b>Exchanges</b><span>Within 30 days</span></a>
+  <a href="#payments"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><b>Payments</b><span>Cards, Shop Pay, PayPal</span></a>
+  <a href="#contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><b>Contact</b><span>Message us any time</span></a>
+</div></div></section>
+
+<section class="hbody"><div class="wrap hgrid">
+  <nav class="toc" aria-label="On this page"><a href="#shipping">Shipping</a><a href="#returns">Exchanges</a><a href="#payments">Payments</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
+  <div>
+    <div class="blk" id="shipping"><h2 class="d2">Shipping</h2>
+      <div class="facts"><div><b>$150</b><span>Orders over this ship free</span></div><div><b>At checkout</b><span>Shipping cost shown before you pay on smaller orders</span></div><div><b>Updates</b><span>We email you when your order ships</span></div></div>
+      <p>Shipping is free on every order over $150. For smaller orders, the shipping cost is calculated at checkout from your address, so you see it before you pay.</p>
+    </div>
+    <div class="blk" id="returns"><h2 class="d2">Exchanges</h2>
+      <p>Not the right pair? Exchange it within 30 days.</p>
+      <ol class="how"><li>Send us a message below with your order number and the frame you want instead.</li><li>We reply with how to send your pair back.</li><li>Once it arrives, we ship your new pair.</li></ol>
+    </div>
+    <div class="blk" id="payments"><h2 class="d2">Payments</h2>
+      <p>Checkout is secure. We accept:</p>
+      <div class="paylist"><span>VISA</span><span>MASTERCARD</span><span>AMERICAN EXPRESS</span><span>SHOP PAY</span><span>PAYPAL</span></div>
+      <p style="margin-top:18px">Gift cards can be used at checkout too. <a href="gift.html" style="text-decoration:underline">Buy a gift card</a>.</p>
+    </div>
+    <div class="blk" id="faq"><h2 class="d2">Before you order</h2>
+      <div class="acc">
+        <details><summary>How do I choose the right shape?</summary><div class="b">Use our <a href="fit.html" style="text-decoration:underline">fit guide</a>. Two questions and it suggests frames for your face shape and style.</div></details>
+        <details><summary>How much do Jota sunglasses cost?</summary><div class="b">Every frame is $49.</div></details>
+        <details><summary>Can I change my order after placing it?</summary><div class="b">Send us a message as soon as you can with your order number and we will do our best before it ships.</div></details>
+        <details><summary>How do I look after my sunglasses?</summary><div class="b">Clean the lenses with a soft microfibre cloth and keep your pair in its case when you are not wearing it.</div></details>
+        <details><summary>Where are you based?</summary><div class="b">Jota Eyewear is a BC company. Use the contact form on this page any time.</div></details>
+      </div>
+    </div>
+    <div class="blk" id="contact"><h2 class="d2">Contact us</h2>
+      <p>Send us a message below and we will reply by email.</p>
+      <form class="cform" id="cf" novalidate>
+        <label>Name<input name="n" required autocomplete="name"><span class="err"></span></label>
+        <label>Email<input name="e" type="email" required autocomplete="email"><span class="err"></span></label>
+        <label>Order number (optional)<input name="o" inputmode="numeric"><span class="err"></span></label>
+        <label>Topic<select name="t"><option>A question about a frame</option><option>My order</option><option>An exchange</option><option>Something else</option></select><span class="err"></span></label>
+        <label class="full">Message<textarea name="m" required></textarea><span class="err"></span></label>
+        <div class="full"><button class="btn" type="submit">Send message</button></div>
+      </form>
+    </div>
+  </div>
+</div></section>
+</main>
+<div id="ftr"></div>
+<script src="jota.js"></script>
+<script>
+boot('Help',false);
+$('#cf').addEventListener('submit',e=>{e.preventDefault();let ok=true;$$('[required]',e.target).forEach(i=>{const bad=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value));i.nextElementSibling.textContent=bad?(i.type==='email'&&i.value?'Enter a valid email':'Required'):'';if(bad)ok=false});
+ if(ok)e.target.outerHTML='<div class="sent" role="status"><b>Message sent</b>Thanks. We will reply to your email.</div>'});
+const tl=$$('.toc a'),io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)tl.forEach(a=>a.classList.toggle('on',a.hash==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});$$('.blk').forEach(b=>io.observe(b));
+</script>
+</body>
+</html>

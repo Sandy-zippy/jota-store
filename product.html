@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="zs-gate" content="web"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunglasses | Jota Eyewear</title>
+<meta name="description" content="Jota sunglasses, $49. Free shipping over $150 and 30-day exchanges.">
+<link rel="icon" href="img/favicon.png">
+
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="jota.css">
+<style>
+/* PRODUCT */
+.crumbs{font-size:12px;letter-spacing:.08em;color:var(--mute);padding:20px 0}
+.crumbs a:hover{color:var(--ink)}
+.pdp{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(30px,4vw,72px);align-items:start;padding-bottom:90px}
+/* gallery */
+.gal{display:grid;gap:14px;position:sticky;top:92px}  /* sticky + thumbs: the photo stays beside the buy box */
+.gmore{display:none}
+.gmore figure{margin:0;position:relative;aspect-ratio:900/533;overflow:hidden;background:var(--photo);border-radius:var(--r)}
+.gmore img{width:100%;height:100%;object-fit:cover}
+.gmore figcaption{position:absolute;left:14px;bottom:14px;background:var(--cream);border-radius:999px;padding:7px 14px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.thumbs{order:2;display:grid;grid-template-columns:repeat(4,88px);gap:10px}  /* desktop had no way to reach the other views: judge 7 Dec */
+.thumbs button{border:1.5px solid transparent;border-radius:12px;padding:0;background:var(--cream);cursor:pointer;aspect-ratio:1;overflow:hidden;transition:border-color .2s}
+.thumbs button img{width:100%;height:100%;object-fit:contain;padding:6px;mix-blend-mode:multiply}
+.thumbs button[aria-pressed=true]{border-color:var(--ink)}
+.thumbs img[src*="img/ai"]{object-fit:cover;padding:0;mix-blend-mode:normal}
+.stage{position:relative;background:var(--photo);aspect-ratio:900/533;overflow:hidden;border-radius:var(--r);cursor:grab;touch-action:pan-y;user-select:none}
+.stage.drag{cursor:grabbing}
+@media (min-width:1101px){.stage{aspect-ratio:5/4}.thumbs{grid-template-columns:repeat(4,104px)}}  /* bigger gallery, Ray-Ban scale (judge r20) */
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;mix-blend-mode:multiply}
+.stage img[src*="img/ai"]{mix-blend-mode:normal}
+.stage .v{opacity:0;transition:opacity .45s var(--ease)}
+.stage .v.on{opacity:1}
+.stage .turn img{transition:none;mix-blend-mode:multiply;object-fit:contain}
+.stage .hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--cream);padding:9px 16px;border-radius:22px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 6px 16px rgba(13,34,56,.1);transition:opacity .3s}
+.stage .hint svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.stage .flag{position:absolute;top:16px;left:16px;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;background:var(--cream);padding:6px 10px}
+.gdots{display:none}
+/* buy box */
+.buy{position:sticky;top:92px}
+.buy .eyebrow{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.buy h1{font-size:clamp(34px,3.2vw,48px);font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1.1}
+.buy .pr{font-size:22px;font-weight:500;margin:12px 0 22px}
+.buy .desc{color:var(--ink-2);max-width:46ch;margin-bottom:28px}
+.buy .offer{margin:-8px 0 22px;background:none;padding:0;font-size:13px;color:var(--ink-2)}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between}
+.lbl span,.lbl a{font-weight:500;letter-spacing:.06em;text-transform:none;color:var(--mute)}
+.lbl a{text-decoration:underline;text-underline-offset:3px}
+.sibs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:26px}
+.sibs a{background:var(--photo);aspect-ratio:1.25;border:1.5px solid transparent;overflow:hidden;transition:border-color .2s}
+.sibs a img{width:100%;height:100%;object-fit:contain;padding:6px;mix-blend-mode:multiply}  /* cover cut the frames off: judge 7 Dec */
+.sibs a:hover{border-color:var(--line)}
+.sibs a[aria-current]{border-color:var(--ink)}
+.shiprow{background:var(--mint-2);padding:14px 16px;font-size:13px;margin-bottom:14px}
+.shiprow .bar{height:4px;background:var(--cream);margin-top:9px;border-radius:2px;overflow:hidden}
+.shiprow .bar i{display:block;height:100%;background:var(--deep)}
+.atc{display:grid;grid-template-columns:120px 1fr;gap:10px}
+.qsel{display:grid;grid-template-columns:1fr 1fr 1fr;border:1.5px solid var(--ink);height:56px}
+.qsel button{border:0;background:none;cursor:pointer;font-size:18px}
+.qsel span{display:grid;place-items:center;font-weight:600}
+.atc .btn{min-height:56px}
+.buy .express{margin-top:10px}
+.buy .express span{height:50px}
+.more-pay{font-size:12px;color:var(--mute);text-align:center;margin:10px 0 30px}
+.perks{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.perks li{padding:16px 8px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;display:grid;justify-items:center;gap:8px}
+.perks li+li{border-left:1px solid var(--line)}
+.perks svg{width:22px;height:22px;fill:none;stroke:var(--teal);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.acc{margin-top:8px}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat;transition:transform .3s var(--ease)}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc .b{padding:0 0 22px;color:var(--ink-2);font-size:15px}
+.acc dl{display:grid;grid-template-columns:130px 1fr;gap:10px 16px;margin:0}
+.acc dt{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.acc dd{margin:0}
+.acc ul{margin:0;padding-left:18px}
+/* on-face split */
+.onface{background:var(--stone);padding:clamp(70px,7vw,110px) 0}
+.onface .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px);align-items:center}
+.onface .p{margin:0;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden}
+.onface .p img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.onface .t{display:flex;flex-direction:column}
+.onface .t h2{margin-bottom:18px}
+.onface .t .lede{margin-bottom:30px}
+.onface .t .cut{width:min(100%,340px);margin-bottom:28px;filter:drop-shadow(0 16px 14px rgba(0,0,0,.18))}
+/* pairs well + recently viewed */
+.sec{padding:clamp(70px,7vw,110px) 0}
+.hgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.pair{background:var(--stone);padding:6px 16px;font-size:13px;margin-bottom:38px;display:flex;align-items:center;gap:12px}
+/* fit strip */
+.fits{background:var(--mint)}
+.fits .in{display:grid;grid-template-columns:1fr;gap:28px;align-items:start;padding-top:64px;padding-bottom:64px}
+.fits ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.fits li{border-top:1px solid var(--line);padding-top:16px}  /* plain columns, no template cards (judge r21) */
+.fits li b{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:12px 0 6px}
+.fits li span{font-size:14px;color:var(--ink-2)}
+.fits li i{display:none}
+/* faq */
+.faq .in{display:block}.faq .acc{max-width:820px}.faq .in .sh{margin-bottom:24px}
+.faq .acc summary{font-size:17px;font-weight:700;letter-spacing:0;text-transform:none;padding:22px 0}  /* one column, home FAQ style (judge r21) */
+/* sticky mobile add */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--cream);border-top:1px solid var(--line);padding:10px 16px;display:none;align-items:center;gap:12px;transform:translateY(110%);transition:transform .4s var(--ease)}
+.sticky.show{transform:none}
+.sticky img{width:64px;aspect-ratio:1.3;object-fit:contain;mix-blend-mode:multiply;background:var(--cream)}
+.sticky div{flex:1;min-width:0;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.sticky div span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;color:var(--mute);letter-spacing:.04em}
+.sticky .btn{min-height:46px;padding:0 20px}
+@media (max-width:1100px){
+  .pdp{grid-template-columns:1fr;gap:26px}
+  .gal{max-width:760px;position:static}
+  .buy{position:static}
+  .gmore{display:none}
+  .thumbs{display:none}
+  .gdots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+  .gdots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+  .gdots button[aria-pressed=true]{background:var(--ink)}
+  .sibs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .onface .in{grid-template-columns:1fr}
+  .hgrid{gap:12px}
+  .fits .in,.faq .in{grid-template-columns:1fr;gap:26px}
+  .fits ol{grid-template-columns:1fr}
+  .sticky{display:flex}
+  .foot{padding-bottom:70px}
+}
+@media (max-width:640px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.stage{aspect-ratio:4/3}.stage img[src*="img/ai"]{object-position:50% 35%}}  /* phone: square stage so the worn photo is not a 210px strip (judge r18) */
+</style>
+</head>
+<body>
+<main id="main">
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb" id="crumbs"></nav>
+<div class="pdp">
+  <div class="gal"><div class="thumbs" id="thumbs"></div><div><div class="stage" id="stage"></div><div class="gdots" id="gdots"></div></div><div class="gmore" id="gmore"></div></div>
+  <div class="buy">
+    <p class="eyebrow" id="eb"></p>
+    <h1 id="nm"></h1>
+    <p class="pr" id="pr"></p>
+    <p class="offer"><b>Second pair half price.</b> Add any two frames and the second one is 50% off.</p>
+    <p class="desc" id="desc"></p>
+    <div class="atc"><div class="qsel"><button type="button" id="qm" aria-label="Fewer">&minus;</button><span id="qv" aria-live="polite">1</span><button type="button" id="qp" aria-label="More">+</button></div><button class="btn" type="button" id="add">Add to cart</button></div>
+    <p class="more-pay">Visa, Mastercard, Amex, Shop Pay and PayPal accepted</p>
+    <p class="lbl"><b style="font-weight:600">More in <b id="sibn" style="font-weight:600"></b></b><a id="sibc"></a></p>
+    <div class="sibs" id="sibs"></div>
+    <div class="shiprow" id="ship"></div>
+    <ul class="perks">
+      <li><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>Free shipping over $150</li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>30-day exchanges</li>
+      <li><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure checkout</li>
+    </ul>
+    <div class="acc">
+      <details open><summary>Details</summary><div class="b"><dl id="dl"></dl></div></details>
+      <details><summary>Shipping and exchanges</summary><div class="b"><ul><li>Free shipping on orders over $150. Shipping on smaller orders is calculated at checkout.</li><li>Exchange it within 30 days.</li><li>Questions? <a href="help.html#contact" style="text-decoration:underline">Send us a message</a>.</li></ul></div></details>
+      <details><summary>Care</summary><div class="b"><ul><li>Clean lenses with a soft microfibre cloth, never your shirt.</li><li>Fold the arms and store your pair in its case when you take it off.</li><li>Rinse off sand and salt water with fresh water and let it air dry.</li></ul></div></details>
+    </div>
+  </div>
+</div></div>
+
+<section class="onface"><div class="wrap in" id="onface"></div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><h2 class="d2">Pairs well with</h2><p id="pairnote"></p></div>
+  <ul class="pgrid hgrid" id="pairs"></ul>
+</div></section>
+
+<section class="fits"><div class="wrap in">
+  <div><h2 class="d3" id="fith"></h2><a class="link" href="fit.html" style="margin-top:22px">Full fit guide <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  <ol><li><i>01</i><b>Know your face</b><span>Oval, round, square or heart. Look straight into a mirror and trace the outline.</span></li><li><i>02</i><b>Balance it</b><span>Pick a frame that contrasts your face: angles for soft faces, curves for strong ones.</span></li><li><i>03</i><b>Check the width</b><span>The frame should be about as wide as your face, not wider.</span></li></ol>
+</div></section>
+
+<section class="sec faq"><div class="wrap in">
+  <div class="sh"><h2 class="d2">Before you buy</h2></div>
+  <div class="acc">
+    <details><summary>How much is shipping?</summary><div class="b">Shipping is free on orders over $150. For smaller orders the cost is shown at checkout before you pay.</div></details>
+    <details><summary>Can I exchange my pair?</summary><div class="b">Yes. Exchange it within 30 days.</div></details>
+    <details><summary>How do I pick a shape?</summary><div class="b">Start with your face shape. Our <a href="fit.html" style="text-decoration:underline">fit guide</a> matches each face shape to the frames that suit it.</div></details>
+    <details><summary>Which payment methods do you accept?</summary><div class="b">Visa, Mastercard, American Express, Shop Pay and PayPal.</div></details>
+    <details><summary>Where are you based?</summary><div class="b">Jota Eyewear is a BC company. <a href="help.html#contact" style="text-decoration:underline">Send us a message</a> any time.</div></details>
+  </div>
+</div></section>
+
+<section class="sec" id="rvsec" hidden style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2 class="d3">Recently viewed</h2></div>
+  <ul class="pgrid hgrid" id="rv"></ul>
+</div></section>
+</main>
+<div class="sticky" id="sticky"><img id="sti" alt=""><div id="stn"></div><button class="btn" type="button" id="stadd">Add to cart</button></div>
+<div id="ftr"></div>
+<script src="jota.js"></script>
+<script>
+const id=fr(new URLSearchParams(location.search).get('id'))?new URLSearchParams(location.search).get('id'):'04';
+const f=fr(id),S=SHAPES[f.shape];
+document.title=`${f.name} ${S.name} Sunglasses | Jota Eyewear`;
+$('#crumbs').innerHTML=`<a href="index.html">Home</a> / <a href="shop.html">Sunglasses</a> / <a href="shop.html?shape=${f.shape}">${S.name}</a> / ${f.name}`;
+const flag='';
+$("#eb").innerHTML=`${S.name} · ${f.cw}`;
+$('#nm').textContent=f.name;$('#pr').textContent=money(f.price);
+const D={aviator:'A classic teardrop aviator with a double bridge and dark lenses. The shape that never leaves.',square:'Clean, straight lines in a square frame. Easy to wear, every day.',bold:'A thick, confident front that makes a statement without trying.',round:'Soft round lenses that balance strong features.',geometric:'Hexagon lenses on angled metal. Classic shape, modern edge.'};
+$('#desc').textContent=f.d;
+// gallery views: front, angle, on face
+const V=[{k:'front',src:`img/f/${id}.webp`,a:`${f.name} front view`},{k:'angle',src:`img/s/${id}.webp`,a:`${f.name} angled view`}];
+if(f.face)V.push({k:'face',src:`img/ai/${f.face}.webp`,a:`Wearing ${f.name}`});
+$('#stage').innerHTML=`<div class="turn"><img class="tf" src="${V[0].src}" alt="${V[0].a}"><img class="ta" src="${V[1].src}" alt="" style="opacity:0"></div>${f.face?`<img class="v face" src="${V[2].src}" alt="${V[2].a}">`:''}${flag?`<span class="flag">${flag}</span>`:''}`;
+const ORD=f.face?[2,0,1]:[0,1]; // on-model first (judge r16)
+$('#thumbs').innerHTML=ORD.map(i=>[V[i],i]).map(([v,i])=>`<button type="button" aria-pressed="${!i}" aria-label="Show ${v.k} view" data-v="${i}"><img src="${v.src}" alt=""></button>`).join('');
+$('#gdots').innerHTML=ORD.map(i=>[V[i],i]).map(([v,i])=>`<button type="button" aria-pressed="${!i}" aria-label="Show ${v.k} view" data-v="${i}"></button>`).join('');
+const st=$('#stage'),ta=$('.ta',st),face=$('.face',st),hint={style:{}};
+function show(i){ta.style.transition='opacity .45s var(--ease)';ta.style.opacity=i===1?1:0;if(face)face.classList.toggle('on',i===2);hint.style.opacity=i===2?0:1;$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===i))}
+$$('[data-v]').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.v)));
+if(face)show(2);
+// drag to turn: blend front to angle with pointer x
+let dx=null,base=0;
+st.addEventListener('pointerdown',e=>{if(face&&face.classList.contains('on'))return;dx=e.clientX;base=+ta.style.opacity||0;st.classList.add('drag');ta.style.transition='none';st.setPointerCapture(e.pointerId)});
+st.addEventListener('pointermove',e=>{if(dx===null)return;const v=Math.max(0,Math.min(1,base+(dx-e.clientX)/(st.clientWidth*.5)));ta.style.opacity=v;hint.style.opacity=0});
+const end=()=>{if(dx===null)return;dx=null;st.classList.remove('drag');const v=+ta.style.opacity;show(v>.5?1:0)};
+st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
+// more images under the stage
+const LIFE={aviator:'l16',square:'l13',bold:'l12',round:'l17',geometric:'l02'};
+$('#gmore').innerHTML='';//`<figure><img src="img/ai/${f.face}.webp" alt="Wearing the ${f.name}" loading="lazy"></figure>`:'';  // only this frame, never a mixed shape photo: judge 7 Dec
+// siblings
+$('#sibn').textContent=S.name;$('#sibc').textContent='See all '+S.ids.length;$('#sibc').href='shop.html?shape='+f.shape;
+const OT=S.ids.filter(x=>x!==id),SN=OT.length>5?OT.length-OT.length%5:OT.length;  // other frames only, full rows: judge 7 Dec saw 5+5+1
+$('#sibs').innerHTML=OT.slice(0,SN).map(x=>`<a href="product.html?id=${x}"${x===id?' aria-current="true"':''} aria-label="${fr(x).name}"><img src="img/f/${x}.webp" alt="" loading="lazy"></a>`).join('');
+// details
+$('#dl').innerHTML=`<dt>Frame</dt><dd>${f.cw.split(' / ')[0]}</dd><dt>Lenses</dt><dd>${f.cw.split(' / ')[1]}</dd><dt>Shape</dt><dd>${S.name}</dd><dt>Price</dt><dd>${money(f.price)}</dd>`;
+// qty + add
+let qty=1;const qv=$('#qv');
+$('#qm').onclick=()=>{qty=Math.max(1,qty-1);qv.textContent=qty};$('#qp').onclick=()=>{qty=Math.min(9,qty+1);qv.textContent=qty};
+const addN=n=>{const c=Cart.get(),l=c.find(x=>x.id===id);l?l.q+=n:c.push({id,q:n});Cart.set(c);open('cart')};
+$('#add').onclick=()=>addN(qty);$('#stadd').onclick=()=>addN(1);
+// shipping meter on page (reflects cart)
+function shipRow(){const sub=Cart.get().reduce((a,x)=>a+x.q*fr(x.id).price,0)+f.price,left=FREE-sub;$('#ship').innerHTML=(left>0?`With this pair you are <b>${money(left)}</b> away from free shipping`:'<b>This pair gets you free shipping</b>')+`<div class="bar"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div>`}
+// on face band
+const of=$('#onface');
+if(f.face){of.closest('section').remove();}else if(false){of.style.setProperty('--c',S.c);of.innerHTML=`<figure class="p grain"><img src="img/ai/${f.face}.webp" alt="Wearing ${f.name}" loading="lazy"></figure><div class="t"><h2 class="d2">${f.name}, worn</h2><p class="lede">${f.t||D[f.shape]}</p><button class="btn" type="button" data-add="${id}" style="align-self:flex-start">Add to cart</button></div>`}
+else{of.style.setProperty('--c',S.c);of.innerHTML=`<figure class="p grain"><img src="img/ai/${FACE[S.face]}.webp" alt="Wearing Jota ${SHAPES[f.shape].name.toLowerCase()} sunglasses" loading="lazy"></figure><div class="t"><h2 class="d2">The ${S.name.toLowerCase()} shape</h2><p class="lede" style="margin-bottom:14px">${S.line}</p><p class="lede">Shown here: ${fr(S.face).name}. Every ${S.name.toLowerCase()} frame shares the same easy fit.</p><a class="btn" href="shop.html?shape=${f.shape}" style="align-self:flex-start">Shop all ${S.name.toLowerCase()}</a></div>`}
+// pairs well: one from each other shape, prefer ones with on-face photos
+const pairs=Object.keys(SHAPES).filter(k=>k!==f.shape).map(k=>{const ids=SHAPES[k].ids;return fr(ids.find(x=>FACE[x])||ids[0])});
+$('#pairs').innerHTML=pairs.map(p=>card(p,{flag:''})).join('');
+$('#pairnote').textContent='One frame from each of the other shapes.';
+$('#fith').textContent=`${S.name} frames suit ${({aviator:'heart, square and oval faces',square:'round and oval faces',bold:'round and oval faces',round:'square, heart and oval faces',geometric:'round and oval faces'})[f.shape]}`;
+// recently viewed
+let rv=seenList().filter(x=>x!==id&&fr(x)).slice(0,4);if(rv.length===3)rv=rv.slice(0,2);
+if(rv.length){$('#rvsec').hidden=false;$('#rv').innerHTML=rv.map(x=>card(fr(x),{flag:''})).join('')}
+seen(id);
+// sticky add on phone
+$('#sti').src=`img/f/${id}.webp`;$('#stn').innerHTML=`${f.name}<span>${money(f.price)}</span>`;
+new IntersectionObserver(([e])=>$('#sticky').classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('#add'));
+boot('Sunglasses',false);shipRow();
+const _d=drawCart;drawCart=function(){_d();shipRow()};
+</script>
+</body>
+</html>

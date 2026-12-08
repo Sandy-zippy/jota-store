@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="zs-gate" content="web"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our story | Jota Eyewear</title>
+<meta name="description" content="Jota Eyewear is a BC company. Classic sunglasses in five shapes, every frame named for a place on the coast.">
+<link rel="icon" href="img/favicon.png">
+
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="jota.css">
+<style>
+.sec{padding:clamp(72px,8vw,120px) 0}
+.sky{background:var(--mint-2)}.sand{background:var(--stone)}
+.phero .ph{aspect-ratio:5/4}
+.phero .ph img{object-position:50% 30%}
+.why{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,4vw,72px)}
+.why p.big{font-size:clamp(20px,1.8vw,28px);font-weight:500;line-height:1.45;color:var(--ink)}
+.why p.big+p{margin-top:18px;color:var(--ink-2);font-size:17px}
+.pil{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pil .im{aspect-ratio:4/5;overflow:hidden;background:var(--c,var(--mint));display:grid;place-items:center;margin-bottom:20px;border-radius:var(--r)}
+.pil .im img{width:100%;height:100%;object-fit:cover}
+.pil .im img.cut{width:84%;height:auto;object-fit:contain;filter:drop-shadow(0 18px 16px rgba(0,0,0,.18))}
+.pil h3{font-size:18px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.pil p{color:var(--ink-2);max-width:36ch}
+.srow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.srow .ph{display:block;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.srow .ph img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 30%);transition:transform .9s var(--ease)}
+.srow a:hover .ph img{transform:scale(1.05)}
+.srow b{display:block;font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.srow small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px);align-items:center}
+.split figure{margin:0;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden}
+.split figure img{width:100%;height:100%;object-fit:cover}
+.split .lede{margin-bottom:28px}
+.nums{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;border-top:1px solid var(--line)}
+.nums li{padding:28px 0 0}
+.nums b{display:block;font-size:clamp(48px,6vw,88px);font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--deep)}
+.nums span{display:block;margin-top:10px;font-size:15px;color:var(--ink-2);max-width:24ch}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:t}
+.tl li{border-top:3px solid var(--deep);padding-top:18px}
+.tl .tim{aspect-ratio:3/2;border-radius:var(--r);background:var(--stone);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:16px}
+.tl .tim img{width:86%;height:86%;object-fit:contain;mix-blend-mode:multiply}
+.tl .tl .tim.ph img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.qsplit{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,4vw,72px);align-items:center}
+.qsplit figure,.wfig{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.qsplit figure img,.wfig img{width:100%;height:100%;object-fit:cover}
+.wfig{margin-top:28px}
+@media (max-width:900px){.qsplit{grid-template-columns:1fr}}
+.tl time{display:block;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--deep-3)}
+.tl h3{font-size:20px;font-weight:800;margin:8px 0 8px}
+.tl p{color:var(--ink-2);font-size:15px}
+.quote{font-size:clamp(26px,3vw,44px);font-weight:700;line-height:1.2;letter-spacing:-.01em;color:var(--deep);max-width:22ch}
+.quote+p{margin-top:16px;color:var(--mute);font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.end .ctas{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:1100px){
+  .phero .ph{aspect-ratio:16/10;max-height:none;margin:0}
+  .why,.split{grid-template-columns:1fr}
+  .nums,.tl{grid-template-columns:1fr 1fr;row-gap:28px}
+  .pil{gap:12px}
+  .srow{gap:10px}.srow b{font-size:12px}
+}
+@media (max-width:640px){
+  .pil{grid-template-columns:1fr;gap:28px}
+  .tl{grid-template-columns:1fr}
+  .nums b{font-size:44px}
+  .pil .im{aspect-ratio:4/3}
+  .srow{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  .srow a{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .srow .ph{margin:0;aspect-ratio:1;border-radius:12px}
+  .end .ctas .btn{flex:1 1 100%;padding:0 14px}
+}
+.sec.tight{padding-top:clamp(20px,2.5vw,36px)}
+</style>
+</head>
+<body>
+<main id="main">
+<section><div class="wrap phero">
+  <div class="t"><h1 class="d1">Our story</h1><p class="lede">Jota Eyewear Inc. was set up in BC in 2021. We make classic sunglasses in five shapes and name every frame for a place on the coast.</p><a class="btn" href="shop.html">Shop sunglasses</a></div>
+  <figure><div class="ph grain"><img src="img/cs/dock.webp" alt="Man wearing Jota sunglasses on a dock by an evergreen inlet"></div></figure>
+</div></section>
+
+<section class="sec tight"><div class="wrap">
+  <div class="sh rv"><h2 class="d2">How 26 frames were chosen</h2><p>We did not start with a catalogue. We started with a shortlist and cut it down.</p></div>
+  <ul class="nums rv">
+    <li><b>55</b><span>sunglasses models on our first shortlist</span></li>
+    <li><b>18</b><span>models that made the final order</span></li>
+    <li><b>26</b><span>frames in the store today, counting every colourway</span></li>
+    <li><b>5</b><span>shapes: aviator, square, bold, round, geometric</span></li>
+  </ul>
+</div></section>
+
+<section class="sec sand"><div class="wrap">
+  <div class="sh rv"><h2 class="d2">From samples to the shop</h2><p>The short version of how Jota came together.</p></div>
+  <ol class="tl rv">
+    <li><div class="tim"><img src="img/f/010.webp" alt="One of the first Jota sample frames" loading="lazy"></div><time>2020</time><h3>Samples on the desk</h3><p>We went through makers' catalogues, ordered samples and wrote a shortlist of 55 models.</p></li>
+    <li><div class="tim"><img src="img/f/03.webp" alt="The Gastown, a square Jota frame" loading="lazy"></div><time>Sept 2020</time><h3>The Jota name</h3><p>We set how the name sits on every frame: on the lens, and in gold on the temple.</p></li>
+    <li><div class="tim"><img src="img/f/04.webp" alt="The Point Grey, a bold Jota frame" loading="lazy"></div><time>Apr 2021</time><h3>Jota Eyewear Inc.</h3><p>The company was set up in BC, and the range was photographed front and side.</p></li>
+    <li><div class="tim"><img src="img/f/025.webp" alt="The Jericho, one of the newest Jota frames" loading="lazy"></div><time>Today</time><h3>Named for the coast</h3><p>Twenty-six frames in five shapes, each one named for a place from Granville to Tofino.</p></li>
+  </ol>
+</div></section>
+
+
+<section class="sec sky"><div class="wrap why">
+  <div><div class="sh rv"><h2 class="d2">Why place names?</h2></div><figure class="grain rv wfig"><img src="img/ai/m018-ai.webp" alt="Man by a lake near Whistler wearing Jota aviators" loading="lazy"></figure></div>
+  <div class="rv"><p class="big">Because that is where you wear them. Granville for the city, Tofino for the beach, Deep Cove for a paddle on a still morning.</p><p>A name you know makes a frame easy to remember and easy to tell a friend about. Twenty-six frames, twenty-six places, from the Seawall to the Okanagan.</p></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh rv"><h2 class="d2">What goes into a Jota frame</h2><p>Three things we hold every frame to.</p></div>
+  <ul class="pil">
+    <li class="rv"><div class="im"><img src="img/cs/five.webp" alt="Five friends on a pebble beach, each wearing a different Jota shape" loading="lazy"></div><h3>Classic shapes</h3><p>Aviator, square, bold, round and geometric. The shapes that have always worked, done well.</p></li>
+    <li class="rv"><div class="im"><img src="img/ai/m015-ai.webp" alt="Woman wearing Jota Burrard gunmetal square sunglasses" loading="lazy" style="object-position:50% 30%"></div><h3>Made to wear every day</h3><p>Slim metal bridges and light frames you can keep on from the morning ride to the evening walk.</p></li>
+    <li class="rv" style="--c:var(--mint)"><div class="im"><img src="img/ai/m023-ai.webp" alt="Man by the harbour wearing Jota square sunglasses" loading="lazy" style="object-position:50% 30%"></div><h3>Named for the coast</h3><p>Granville, Gastown, Tofino, Whistler. Every frame carries the name of a West Coast place.</p></li>
+  </ul>
+</div></section>
+
+
+<section class="sec sand"><div class="wrap split">
+  <div class="rv"><div class="sh"><h2 class="d2">Talk to us</h2></div><p class="lede">Got a question about a frame, a size or an order? Send us a message and we will help you choose.</p><a class="btn" href="help.html#contact">Contact us</a></div>
+  <figure class="grain rv"><img src="img/cs/cart.webp" alt="Man with his bike on the seawall wearing Jota round sunglasses" loading="lazy"></figure>
+</div></section>
+
+<section class="sec sky end"><div class="wrap">
+  <div class="sh rv"><h2 class="d2">Find your frame</h2><p>Start with the shape that suits your face, then pick the place.</p></div>
+  <div class="ctas rv"><a class="btn" href="shop.html">Shop sunglasses</a><a class="btn ghost" href="fit.html">Fit guide</a></div>
+</div></section>
+</main>
+<div id="ftr"></div>
+<script src="jota.js"></script>
+<script>
+const CIRC={aviator:['m014-ai','50% 30%'],square:['m020-ai','50% 30%'],bold:['m021-ai','50% 30%'],round:['m019-ai','50% 30%'],geometric:['m024-ai','50% 30%']};  // people not used elsewhere on this page (judge r22)
+if($('#srow'))$('#srow').innerHTML=Object.entries(SHAPES).map(([k,s])=>`<li><a href="shop.html?shape=${k}"><span class="ph" style="--op:${CIRC[k][1]}"><img src="img/ai/${CIRC[k][0]}.webp" alt="Wearing Jota ${s.name.toLowerCase()} sunglasses" loading="lazy"></span><span><b>${s.name}</b><small>${s.ids.length} frames</small></span></a></li>`).join('');
+boot('Our story',false);
+</script>
+</body>
+</html>

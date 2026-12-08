@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="zs-gate" content="web"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fit guide: find sunglasses for your face shape | Jota Eyewear</title>
+<meta name="description" content="Find the right sunglasses for your face shape in three steps. Oval, round, square and heart faces.">
+<link rel="icon" href="img/favicon.png">
+
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="jota.css">
+<style>
+/* FIT GUIDE: a tool first, a guide second */
+.phero .ph{aspect-ratio:16/10}
+.phero .ph img{object-position:56% 30%}
+.sh .eyebrow{display:none}
+.hgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+/* tool */
+.tool{padding:clamp(20px,2.5vw,36px) 0 clamp(70px,8vw,110px)}  /* follows the cream hero: no double gap */
+.steps{display:flex;gap:10px;margin-bottom:30px;flex-wrap:wrap}
+.steps span{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:9px 16px;border:1px solid var(--line);border-radius:22px;color:var(--mute)}
+.steps span.on{border-color:var(--ink);color:var(--ink)}
+.steps span.done{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.q h2{margin-bottom:26px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.opts button{background:var(--stone);border-radius:var(--r);border:1.5px solid transparent;padding:30px 16px 22px;cursor:pointer;display:grid;justify-items:center;gap:14px;transition:border-color .2s,background .2s}
+.opts button:hover{border-color:var(--ink)}
+.opts button svg{width:60px;height:72px;fill:none;stroke:var(--deep);stroke-width:1.5}
+.opts button b{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.opts button small{font-size:13px;color:var(--mute);line-height:1.45}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts.three img{width:80%;filter:drop-shadow(0 10px 10px rgba(0,0,0,.15))}
+.res .why{font-size:17px;color:var(--ink-2);margin:10px 0 30px;max-width:60ch}
+.res .why b{color:var(--ink)}
+.res .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.back{border:0;background:none;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:4px;margin-top:24px;padding:0}
+/* face table */
+.ftab{background:var(--stone);padding:clamp(70px,8vw,110px) 0}
+.ftab .head{margin-bottom:40px}
+.ftab .head .eyebrow{margin-bottom:12px}
+.rows{display:grid;gap:12px}
+.fr{display:grid;grid-template-columns:110px 1.1fr 1fr 1.6fr;gap:28px;align-items:center;background:var(--cream);padding:22px 28px;border-radius:var(--r)}
+.fr svg{width:64px;height:76px;fill:none;stroke:var(--deep);stroke-width:1.5}
+.fr h3{font-size:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.fr p{font-size:14px;color:var(--ink-2)}
+.fr .tags{display:flex;flex-wrap:wrap;gap:6px}
+.fr .tags a{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;background:var(--c);border-radius:16px}
+.fr .ex{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fr .ex a{background:var(--photo);aspect-ratio:1.5;overflow:hidden}
+.fr .ex img{width:100%;height:100%;object-fit:contain;padding:8px;mix-blend-mode:multiply}
+/* measure */
+.meas{padding:clamp(70px,8vw,110px) 0}
+.meas .in{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:center}
+.meas ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:0}
+.meas li{counter-increment:s;display:grid;grid-template-columns:1fr;gap:10px;padding:24px 0;border-bottom:1px solid var(--line)}
+.meas li::before{content:none}
+.meas li b{display:block;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.meas li span{color:var(--ink-2);font-size:15px}
+.meas .pic{position:relative;aspect-ratio:1.1;background:var(--beige);overflow:hidden;border-radius:var(--r);margin:0}
+.meas .pic img{object-position:50% 30%}
+.meas .pic img{width:100%;height:100%;object-fit:cover}
+.meas .pic i{position:absolute;left:21%;right:24%;top:30%;height:0;border-top:1.5px dashed var(--cream)}
+.meas .pic i::before,.meas .pic i::after{content:"";position:absolute;top:-8px;width:1.5px;height:15px;background:var(--cream)}
+.meas .pic i::before{left:0}.meas .pic i::after{right:0}
+.meas .pic em{position:absolute;left:50%;top:calc(30% - 40px);transform:translateX(-50%);font-style:normal;background:var(--cream);padding:6px 12px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+@media (max-width:1100px){
+  .hgrid{gap:12px}
+  .opts{grid-template-columns:1fr 1fr}
+  .opts.three{grid-template-columns:1fr}
+  .opts.three button{grid-template-columns:110px 1fr;justify-items:start;text-align:left;padding:18px}
+  .fr{grid-template-columns:70px 1fr;gap:16px;padding:20px}
+  .fr svg{width:50px;height:60px}
+  .fr .tags,.fr .ex{grid-column:1/-1}
+  .meas .in{grid-template-columns:1fr;gap:30px}
+}
+@media (max-width:640px){.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.steps span{padding:8px 4px;font-size:10px;letter-spacing:.08em;text-align:center;white-space:nowrap}.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}}
+@media (min-width:901px) and (max-width:1100px){.phero{grid-template-columns:1fr 1fr}.phero .t{order:0}.phero figure{order:1}}
+</style>
+</head>
+<body>
+<main id="main">
+<section><div class="wrap phero"><div class="t"><h1 class="d1">Find your fit</h1><p class="lede">Two questions, four frames to start with. Then read on for the full face shape guide.</p><a class="btn" href="#tool">Start the fit check</a></div><figure><div class="ph grain"><img src="img/ai/m016-C721.webp" alt="Woman wearing Jota Okanagan sunglasses"></div><figcaption>Wearing the Okanagan</figcaption></figure></div></section>
+
+<section class="tool" id="tool"><div class="wrap"><div class="steps" id="steps"><span>1. Face shape</span><span>2. Your style</span><span>3. Your frames</span></div><div id="q" aria-live="polite"></div></div></section>
+
+<section class="ftab"><div class="wrap">
+  <div class="sh rv"><h2 class="d2">What suits which face</h2><p>Four face shapes, the frames that balance each one, and a few to try.</p></div>
+  <div class="rows" id="rows"></div>
+</div></section>
+
+<section class="meas"><div class="wrap in">
+  <figure class="pic grain rv"><img src="img/ai/m05-D034.webp" alt="Man wearing Jota Kingsway bold sunglasses"></figure>
+  <div class="rv"><h2 class="d2" style="margin:0 0 10px">Three quick checks for size</h2>
+    <ol><li><div><b>Width</b><span>The frame should be about as wide as your face at the temples, not wider.</span></div></li><li><div><b>Brow line</b><span>The top of the frame should follow your brows, not sit far above or below them.</span></div></li><li><div><b>Cheeks</b><span>When you smile, the frame should not lift off your nose or press on your cheeks.</span></div></li></ol>
+  </div>
+</div></section>
+
+<section class="fend" style="padding:clamp(20px,2.5vw,36px) 0 clamp(64px,7vw,104px)"><div class="wrap"><div class="sh"><h2 class="d2">Found your shape?</h2><p>Every frame in it, on one page.</p></div><div class="row" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="shop.html">Shop sunglasses</a><a class="btn ghost" href="help.html#returns">How exchanges work</a></div></div></section>
+</main>
+<div id="ftr"></div>
+<script src="jota.js"></script>
+<script>
+const FACES={
+ oval:{n:'Oval',d:'Longer than wide, soft jaw.',svg:'<ellipse cx="30" cy="36" rx="22" ry="31"/>',shapes:['aviator','square','bold','round','geometric'],tip:'Balanced proportions, so almost every shape works.'},
+ round:{n:'Round',d:'Equal width and length, soft curves.',svg:'<circle cx="30" cy="36" r="27"/>',shapes:['square','bold','geometric'],tip:'Angles add definition to soft curves.'},
+ square:{n:'Square',d:'Strong jaw, broad forehead.',svg:'<rect x="5" y="8" width="50" height="56" rx="9"/>',shapes:['round','aviator'],tip:'Curves soften strong lines.'},
+ heart:{n:'Heart',d:'Wider forehead, narrow chin.',svg:'<path d="M5 14c8-8 17-7 25 0 8-7 17-8 25 0 0 22-12 42-25 52C17 56 5 36 5 14z"/>',shapes:['aviator','round'],tip:'Frames wider at the bottom balance the brow.'}};
+const STY={classic:{n:'Classic',d:'Timeless and easy',pick:['aviator','round'],img:'013'},statement:{n:'Statement',d:'Thick and noticed',pick:['bold','square'],img:'04'},modern:{n:'Modern',d:'Angles and metal',pick:['geometric','square'],img:'016'}};
+let face=null,sty=null;
+const fsvg=(k,w=60,h=72)=>`<svg viewBox="0 0 60 72" width="${w}" height="${h}">${FACES[k].svg}</svg>`;
+function steps(i){$$('#steps span').forEach((s,k)=>{s.className=k<i?'done':k===i?'on':''})}
+function q1(){steps(0);$('#q').innerHTML=`<div class="q"><h2 class="d2">What shape is your face?</h2><div class="opts">${Object.entries(FACES).map(([k,f])=>`<button type="button" data-f="${k}">${fsvg(k)}<b>${f.n}</b><small>${f.d}</small></button>`).join('')}</div></div>`;$$('[data-f]').forEach(b=>b.onclick=()=>{face=b.dataset.f;q2()})}
+function q2(){steps(1);$('#q').innerHTML=`<div class="q"><h2 class="d2">What is your style?</h2><div class="opts three">${Object.entries(STY).map(([k,s])=>`<button type="button" data-s="${k}"><img src="img/t/${s.img}.webp" alt=""><span><b>${s.n}</b><br><small>${s.d}</small></span></button>`).join('')}</div><button class="back" type="button" id="bk">Back</button></div>`;$$('[data-s]').forEach(b=>b.onclick=()=>{sty=b.dataset.s;res()});$('#bk').onclick=q1}
+function res(){steps(2);const F=FACES[face],ok=STY[sty].pick.filter(s=>F.shapes.includes(s)),use=ok.length?ok:F.shapes;
+ const ids=use.flatMap(s=>SHAPES[s].ids.slice().sort((a,b)=>(FACE[b]?1:0)-(FACE[a]?1:0))).slice(0,4);
+ $('#q').innerHTML=`<div class="res"><h2 class="d2">Your frames</h2><p class="why"><b>${F.n} face, ${STY[sty].n.toLowerCase()} style.</b> ${F.tip} Start with ${use.map(s=>SHAPES[s].name.toLowerCase()).join(' and ')} frames.</p><ul class="pgrid hgrid">${ids.map(id=>card(fr(id),{flag:''})).join('')}</ul><div class="acts">${use.map(s=>`<a class="btn ghost" href="shop.html?shape=${s}">All ${SHAPES[s].name.toLowerCase()}</a>`).join('')}<button class="back" type="button" id="again" style="margin:0 0 0 10px">Start again</button></div></div>`;$('#again').onclick=q1}
+q1();
+const USED=new Set();$('#rows').innerHTML=Object.entries(FACES).map(([k,f])=>{const ex=[0,1,2].map(i=>{const s=f.shapes[i%f.shapes.length];const id=SHAPES[s].ids.find(x=>!USED.has(x));USED.add(id);return id}).filter(Boolean);return `<div class="fr rv">${fsvg(k)}<div><h3>${f.n}</h3><p>${f.d} ${f.tip}</p></div><div class="tags">${f.shapes.map(s=>`<a href="shop.html?shape=${s}" style="--c:${SHAPES[s].c}">${SHAPES[s].name}</a>`).join('')}</div><div class="ex">${ex.map(id=>`<a href="product.html?id=${id}" aria-label="${fr(id).name}"><img src="img/f/${id}.webp" alt="" loading="lazy"></a>`).join('')}</div></div>`}).join('');
+boot('Fit guide',false);
+</script>
+</body>
+</html>
