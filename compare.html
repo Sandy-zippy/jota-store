@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="zs-gate" content="web"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare frames | Jota Eyewear</title>
+<meta name="description" content="Put up to three Jota frames side by side: shape, colours, lenses and which face shapes they suit.">
+<link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/brand/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="jota.css">
+<style>
+/* COMPARE: three frames side by side, rows line up (Ray-Ban Meta store "Find your perfect pair", checklist row 7, Sandy 8 Dec 22:46Z) */
+.cmp{padding:clamp(40px,5vw,72px) 0 var(--sy)}
+.cmp .lede{max-width:56ch;margin-top:12px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(28px,3vw,44px)}
+.col{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:0;align-content:start}
+.col select{width:100%;min-height:44px;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:50px;padding:0 16px;cursor:pointer}
+.col .pk{aspect-ratio:900/533;margin:22px 0 14px;display:grid;place-items:center}
+.col .pk img{width:100%;height:100%;object-fit:contain;transition:opacity .35s var(--ease)}
+.col h2{font-size:22px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin:0 0 16px}
+.col dl{margin:0;display:grid}
+.col dl div{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line)}
+.col dt{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.col dd{margin:0;display:flex;align-items:center;gap:8px}
+.col .sw{width:14px;height:14px;border-radius:50%;background:var(--sw);border:1px solid var(--line);flex:none}
+.col .btn{margin-top:18px;justify-self:start}
+.col,.col select{min-width:0;max-width:100%}.col{grid-template-columns:minmax(0,1fr)}.col dd{flex-wrap:wrap;overflow-wrap:anywhere}
+@media (max-width:640px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.col:nth-child(3){display:none}.col{padding:14px}.col h2{font-size:17px}.col select{font-size:14px;padding:0 10px}.col .btn{justify-self:stretch;justify-content:center;padding-left:10px;padding-right:10px;letter-spacing:.08em}}
+</style>
+</head>
+<body>
+<main id="main">
+<section class="cmp"><div class="wrap">
+<h1 class="d1">Compare frames</h1>
+<p class="lede">Pick any three frames and see them side by side. Every frame is $49, and the second pair is half off.</p>
+<div class="cols" id="cols"></div>
+</div></section>
+</main>
+<div id="ftr"></div>
+<script src="jota.js"></script>
+<script>
+boot('Compare',false);
+{
+const SUITS={aviator:'Oval, square, heart',square:'Oval, round',bold:'Oval, round',round:'Oval, square, heart',geometric:'Oval, round'};  // fit guide FACES map
+const q=(new URLSearchParams(location.search).get('ids')||'').split(',').filter(fr);
+const pick=[...q,...['04','07','016'].filter(x=>!q.includes(x))].slice(0,3);
+const opts=Object.entries(SHAPES).map(([k,s])=>`<optgroup label="${s.name}">${s.ids.map(id=>`<option value="${id}">${fr(id).name}</option>`).join('')}</optgroup>`).join('');
+const col=(id,k)=>{const f=fr(id),S=SHAPES[f.shape],[fc,lc]=f.cw.split('/').map(x=>x.trim());
+ return `<select id="c${k}" data-k="${k}" aria-label="Frame ${k+1}">${opts}</select>
+ <div class="pk"><img src="img/f/${id}.webp" alt="${f.name} front view"></div><h2>${f.name}</h2>
+ <dl><div><dt>Shape</dt><dd>${S.name}</dd></div><div><dt>Frame</dt><dd><i class="sw" style="--sw:${swc(f.cw)}"></i>${fc}</dd></div><div><dt>Lenses</dt><dd>${lc}</dd></div><div><dt>Suits faces</dt><dd>${SUITS[f.shape]}</dd></div><div><dt>Price</dt><dd>${money(f.price)}</dd></div></dl>
+ <a class="btn" href="product.html?id=${id}" aria-label="View the ${f.name}">View frame</a>`};
+const draw=()=>{$('#cols').innerHTML=pick.map((id,k)=>`<div class="col">${col(id,k)}</div>`).join('');pick.forEach((id,k)=>{$('#c'+k).value=id});
+ $$('#cols select').forEach(s=>s.addEventListener('change',()=>{pick[+s.dataset.k]=s.value;history.replaceState(null,'','?ids='+pick.join(','));draw()}))};
+draw();
+}
+</script>
+</body>
+</html>

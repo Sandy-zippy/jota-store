@@ -223,7 +223,7 @@
 </div></section>
 
 <section class="fits"><div class="wrap in">
-  <div><h2 class="d2">How to pick a frame that fits</h2><a class="link" href="fit.html" style="margin-top:22px;padding-top:12px">Full fit guide <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  <div><h2 class="d2">How to pick a frame that fits</h2><a class="link" href="fit.html" style="margin-top:22px;padding-top:12px">Full fit guide <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="link" id="cmpl" href="compare.html" style="margin-top:10px">Compare with other frames <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   <ol><li><i>01</i><b>Know your face</b><span>Oval, round, square or heart. Look straight into a mirror and trace the outline.</span></li><li><i>02</i><b>Balance it</b><span>Pick a frame that contrasts your face: angles for soft faces, curves for strong ones.</span></li><li><i>03</i><b>Check the width</b><span>The frame should be about as wide as your face, not wider.</span></li></ol>
 </div></section>
 
@@ -255,7 +255,7 @@ const flag='';
 $("#eb").innerHTML=`${S.name}<i class="sw" style="--sw:${swc(f.cw)}"></i>${f.cw}`;
 $('#nm').textContent=f.name;$('#pr').textContent=money(f.price);
 const D={aviator:'A classic teardrop aviator with a double bridge and dark lenses. The shape that never leaves.',square:'Clean, straight lines in a square frame. Easy to wear, every day.',bold:'A thick, confident front that makes a statement without trying.',round:'Soft round lenses that balance strong features.',geometric:'Hexagon lenses on angled metal. Classic shape, modern edge.'};
-$('#desc').textContent=f.d;
+$('#desc').textContent=f.d;$('#cmpl').href='compare.html?ids='+id;
 // gallery: on face, wider person shot, front, angle (person first, Sandy 8 Dec)
 // full rows only: 4 or 8 photos, extra people only when there are enough to fill the second row
 const V=[{src:`img/${f.face}.webp`,a:`Person wearing the ${f.name}`},...(id==='017'?[]:[{src:`img/${f.life}.webp`,a:`Out on the coast in the ${f.name}`}]),...((M,n)=>M.length>=n?M.slice(0,n):[])(MORE[id]||[],id==='017'?5:4).map(m=>({src:`img/${m}.webp`,a:`Another person wearing the ${f.name}`})),{src:`img/f/${id}.webp`,a:`${f.name} front view with details`,pk:1,spec:1},{src:`img/s/${id}.webp`,a:`${f.name} angled view`,pk:1}];

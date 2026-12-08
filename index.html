@@ -24,6 +24,14 @@
 .hero h1{margin:14px 0 0}
 .hero .lede{margin:16px 0 24px;max-width:52ch}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
+/* buy bar: sticks under the header once the hero scrolls away (Ray-Ban Meta store pattern, checklist row 2, Sandy 8 Dec 22:46Z) */
+.buy{position:sticky;top:72px;z-index:40;background:var(--cream);border-bottom:1px solid var(--line)}
+.buy .wrap{display:flex;align-items:center;gap:24px;min-height:60px}
+.buy b{font-weight:500;letter-spacing:.04em}
+.buy span{color:var(--mute);font-size:14px}
+.buy .btn{margin-left:auto;padding:10px 22px;min-height:0;font-size:12px}
+@media (max-width:1100px){.buy{top:64px}}
+@media (max-width:640px){.buy span{display:none}.buy .wrap{min-height:54px}}
 .trust{background:var(--kelp);color:var(--seashell)}
 .trust ul{list-style:none;margin:0 auto;padding-top:22px;padding-bottom:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .trust li{display:flex;align-items:center;justify-content:center;gap:12px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
@@ -167,6 +175,7 @@
   </div>
 </section>
 
+<div class="buy"><div class="wrap"><b>Jota sunglasses</b><span>26 frames in five shapes, all $49</span><a class="btn" href="shop.html">Shop all</a></div></div>
 <section class="trust" aria-label="Why Jota"><ul class="wrap">
   <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M14.5 9.5c0-1.2-1.1-2-2.5-2s-2.5.8-2.5 2 1.1 1.7 2.5 2 2.5.9 2.5 2.1-1.1 2-2.5 2-2.5-.8-2.5-2"/></svg>$49 every frame</li>
   <li><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>Free shipping over $150</li>
@@ -177,7 +186,7 @@
 <section class="sec" id="shapes"><div class="wrap">
   <div class="sh rv"><h2 class="d2">Shop by shape</h2><p>Five classic shapes. Pick the one you reach for.</p></div>
   <ul class="shapes rv" id="shapelist"></ul>
-  <p class="more"><a href="shop.html">Shop all 26 frames</a></p>
+  <p class="more"><a href="shop.html">Shop all 26 frames</a><a href="compare.html" style="margin-left:28px">Compare frames</a></p>
 </div></section>
 
 <section class="sec white"><div class="wrap">
@@ -260,6 +269,7 @@
 <script src="jota.js"></script>
 <script>
 boot('',false);
+{const h=$('.hdr'),bb=$('.buy');if(h&&bb)new ResizeObserver(()=>{bb.style.top=h.offsetHeight+'px'}).observe(h)}  // buy bar sits flush under the header at any header height
 $('#shapelist').innerHTML=Object.entries(SHAPES).map(([k,s])=>`<li><a href="shop.html?shape=${k}"><span class="tile"><img src="img/f/${s.tile}.webp" alt="${s.name} frame" loading="lazy"></span><b>${s.name}<small>${s.ids.length} frames</small></b></a></li>`).join('');
 const T={best:BEST,new:NEW};
 const drawT=k=>{$('#trend').innerHTML=T[k].map(id=>card(fr(id),{flag:''})).join('');$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));drawFav()};
