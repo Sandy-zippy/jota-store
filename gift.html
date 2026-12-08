@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="zs-gate" content="web"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gift card | Jota Eyewear</title>
 <meta name="description" content="Give a Jota Eyewear gift card. Delivered by email.">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/brand/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
 
-<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="jota.css">
 <style>
 /* GIFT CARD */
@@ -18,23 +18,23 @@
 .gcard::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.14) 50%,transparent 60%);transform:translateX(-60%);transition:transform 1s var(--ease)}
 .gstage:hover .gcard::before{transform:translateX(60%)}
 .gcard .wd{width:40%}
-.gcard .amt{color:var(--cream);font-size:clamp(26px,3vw,44px);font-weight:600;letter-spacing:.04em}
-.gcard .lb{color:#a9c3c7;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
-.g h1{font-size:clamp(30px,2.8vw,42px);font-weight:800;letter-spacing:.02em;text-transform:uppercase;margin:12px 0 6px}
+.gcard .amt{color:var(--cream);font-size:clamp(26px,3vw,44px);font-weight:500;letter-spacing:.04em}
+.gcard .lb{color:#a9c3c7;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.g h1{font-size:clamp(30px,2.8vw,42px);font-weight:400;letter-spacing:.02em;text-transform:uppercase;margin:12px 0 6px}
 .g .pr{font-size:22px;font-weight:500;margin-bottom:20px}
 .g .desc{color:var(--ink-2);margin-bottom:30px;max-width:44ch}
-.lbl{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.lbl{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
 .amts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:28px}
-.amts button{height:56px;border-radius:12px;border:1.5px solid var(--line);background:none;font-size:15px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.amts button{height:56px;border-radius:12px;border:1.5px solid var(--line);background:none;font-size:15px;font-weight:500;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
 .amts button:hover{border-color:var(--ink)}
 .amts button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.fld{display:grid;gap:8px;margin-bottom:16px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.fld input,.fld textarea{font:15px "Montserrat",sans-serif;letter-spacing:0;text-transform:none;font-weight:400;border:1px solid var(--line);background:var(--cream);padding:14px;border-radius:12px}
+.fld{display:grid;gap:8px;margin-bottom:16px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.fld input,.fld textarea{font:15px "Jost",sans-serif;letter-spacing:0;text-transform:none;font-weight:400;border:1px solid var(--line);background:var(--cream);padding:14px;border-radius:12px}
 .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
 .fld textarea{min-height:90px;resize:vertical}
 .g .btn{margin-top:8px}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
-.how b{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.how b{display:block;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
 .how span{font-size:13px;color:var(--ink-2)}
 .how svg{display:block;width:22px;height:22px;fill:none;stroke:var(--deep);stroke-width:1.6;margin-bottom:10px}
 @media (max-width:1100px){.gift{grid-template-columns:1fr}.how{grid-template-columns:1fr}.gstage{order:2}.g .desc{margin-bottom:20px}}
@@ -44,7 +44,7 @@
 <main id="main"><section><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Gift card</nav>
 <div class="gift">
-  <div class="gstage"><div class="gcard"><div class="top"><img class="wd" src="img/logo-word-cream.png" alt="Jota Eyewear"><span class="amt" id="amt">$50</span></div><span class="lb">Gift card</span></div></div>
+  <div class="gstage"><div class="gcard"><div class="top"><img class="wd" src="img/brand/jota-logo-seashell.svg" alt="Jota Eyewear"><span class="amt" id="amt">$50</span></div><span class="lb">Gift card</span></div></div>
   <div class="g">
     <h1>Jota gift card</h1>
     <p class="pr" id="pr">$50.00</p>

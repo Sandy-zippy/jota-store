@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="zs-gate" content="web"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Help: shipping, exchanges, payments, contact | Jota Eyewear</title>
 <meta name="description" content="Shipping, 30-day exchanges, payments and contact for Jota Eyewear.">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/brand/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
 
-<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="jota.css">
 <style>
 /* HELP: utility page, quick to scan */
@@ -17,12 +17,12 @@
 .tiles a:hover{border-color:var(--ink);transform:translateY(-3px)}
 .tiles svg{width:28px;height:28px;fill:none;stroke:var(--teal);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .tiles a{color:var(--ink)}
-.tiles b{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.tiles b{font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
 .tiles span{font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
 .hbody{padding:clamp(64px,7vw,100px) 0 90px}
 .hgrid{display:grid;grid-template-columns:240px 1fr;gap:clamp(30px,5vw,90px);align-items:start}
 .toc{position:sticky;top:96px;display:grid;gap:4px}
-.toc a{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:10px 0;border-bottom:1px solid var(--line);color:var(--mute);transition:color .2s}
+.toc a{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:10px 0;border-bottom:1px solid var(--line);color:var(--mute);transition:color .2s}
 .toc a:hover,.toc a.on{color:var(--ink)}
 .blk{scroll-margin-top:110px;padding-bottom:64px;margin-bottom:64px;border-bottom:1px solid var(--line)}
 .blk:last-child{border:0;margin:0;padding:0}
@@ -31,23 +31,23 @@
 .blk p+p{margin-top:12px}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
 .facts div{background:var(--mint-2);padding:20px;border-radius:14px}
-.facts b{display:block;font-size:22px;font-weight:600;letter-spacing:.02em;margin-bottom:4px}
+.facts b{display:block;font-size:22px;font-weight:500;letter-spacing:.02em;margin-bottom:4px}
 .facts span{font-size:13px;color:var(--ink-2)}
 .how{list-style:none;padding:0;margin:24px 0 0;counter-reset:h;display:grid;gap:12px;max-width:640px}
 .how li{counter-increment:h;display:grid;grid-template-columns:44px 1fr;align-items:start;gap:12px;color:var(--ink-2)}
-.how li::before{content:counter(h);width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:13px;font-weight:600}
+.how li::before{content:counter(h);width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:13px;font-weight:500}
 .paylist{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.paylist span{border:1px solid var(--line);padding:10px 16px;font-size:12px;font-weight:700;letter-spacing:.1em}
+.paylist span{border:1px solid var(--line);padding:10px 16px;font-size:12px;font-weight:500;letter-spacing:.1em}
 .acc details{border-bottom:1px solid var(--line)}
-.acc summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:14px;font-weight:600;letter-spacing:.04em}
+.acc summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:14px;font-weight:500;letter-spacing:.04em}
 .acc summary::-webkit-details-marker{display:none}
 .acc summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat;transition:transform .3s var(--ease)}
 .acc details[open] summary::after{transform:rotate(45deg)}
 .acc .b{padding:0 0 22px;color:var(--ink-2)}
 /* contact */
 .cform{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;max-width:720px}
-.cform label{display:grid;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.cform input,.cform select,.cform textarea{font:15px "Montserrat",sans-serif;border:1px solid var(--line);background:var(--cream);padding:14px;letter-spacing:0;text-transform:none;font-weight:400;border-radius:12px}
+.cform label{display:grid;gap:8px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.cform input,.cform select,.cform textarea{font:15px "Jost",sans-serif;border:1px solid var(--line);background:var(--cream);padding:14px;letter-spacing:0;text-transform:none;font-weight:400;border-radius:12px}
 .cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--ink)}
 .cform .full{grid-column:1/-1}
 .cform select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23231f20' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:14px;cursor:pointer}
@@ -55,7 +55,7 @@
 .cform .err{color:#b3261e;font-size:12px;letter-spacing:.02em;text-transform:none;font-weight:500;min-height:1em}
 .sent{background:var(--mint);border-radius:var(--r);padding:28px;max-width:720px;margin-top:26px}
 .sent b{display:block;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
-.mailme{display:inline-flex;gap:10px;align-items:center;font-weight:600;margin-top:18px;border-bottom:1.5px solid var(--ink);padding-bottom:4px}
+.mailme{display:inline-flex;gap:10px;align-items:center;font-weight:500;margin-top:18px;border-bottom:1.5px solid var(--ink);padding-bottom:4px}
 @media (max-width:1100px){
   .tiles{grid-template-columns:1fr 1fr}
   .hgrid{grid-template-columns:1fr}
@@ -69,7 +69,7 @@
 </head>
 <body>
 <main id="main">
-<section><div class="wrap"><div class="phero"><div class="t"><h1 class="d1">How can we help?</h1><p class="lede">Shipping, exchanges and payments, all on one page. Still stuck? Send us a message.</p><a class="btn" href="#contact">Contact us</a></div><figure><div class="ph grain"><img src="img/cs/help-l.webp" alt="Woman with a coffee on a beach blanket wearing Jota sunglasses"></div></figure></div>
+<section><div class="wrap"><div class="phero"><div class="t"><h1 class="d1">How can we help?</h1><p class="lede">Shipping, exchanges and payments, all on one page. Still stuck? Send us a message.</p><a class="btn" href="#contact">Contact us</a></div><figure><div class="ph grain"><img src="img/ig/s7.webp" alt="Woman with a coffee on a beach blanket wearing Jota sunglasses"></div></figure></div>
 <div class="tiles">
   <a href="#shipping"><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><b>Shipping</b><span>Free over $150</span></a>
   <a href="#returns"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg><b>Exchanges</b><span>Within 30 days</span></a>

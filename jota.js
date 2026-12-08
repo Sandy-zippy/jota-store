@@ -1,13 +1,14 @@
 // Jota store shell: frame data, header + mega menu, mobile menu, search, cart drawer, footer.
 // Frame numbers come from Dal's photo shoot; $49 is Dal's "starting at $49" until his price list arrives.
 const SHAPES={
-  aviator:{name:'Aviator',c:'#cfe6f5',tile:'013',face:'010',line:'Teardrop lenses on fine metal frames.',ids:['01','02','06','07','09','010','011','012','013','014','018']},
-  square:{name:'Square',c:'#cfe6f5',tile:'03',face:'03',line:'Straight lines and clean edges.',ids:['03','015','020','022','023']},
-  bold:{name:'Bold',c:'#cfe6f5',tile:'04',face:'04',line:'Thick fronts with presence.',ids:['04','05','021']},
-  round:{name:'Round',c:'#cfe6f5',tile:'08',face:'08',line:'Soft circles and cat-eye curves.',ids:['08','017','019']},
-  geometric:{name:'Geometric',c:'#cfe6f5',tile:'016',face:'016',line:'Hexagons and angled metal.',ids:['016','024','025','026']}
+  aviator:{name:'Aviator',c:'#FFFFFF',tile:'013',face:'01',line:'Teardrop lenses on fine metal frames.',ids:['01','02','06','07','09','010','011','012','013','014','018']},
+  square:{name:'Square',c:'#FFFFFF',tile:'03',face:'03',line:'Straight lines and clean edges.',ids:['03','015','020','022','023']},
+  bold:{name:'Bold',c:'#FFFFFF',tile:'04',face:'',line:'Thick fronts with presence.',ids:['04','05','021']},
+  round:{name:'Round',c:'#FFFFFF',tile:'08',face:'',line:'Soft circles and cat-eye curves.',ids:['08','017','019']},
+  geometric:{name:'Geometric',c:'#FFFFFF',tile:'016',face:'',line:'Hexagons and angled metal.',ids:['016','024','025','026']}
 };
-const FACE={'03':'m03-t1a','04':'m04-2B3B','05':'m05-D034','08':'m08-1598','010':'m010-6AEB','016':'m016-C721','025':'m025-BC46','01':'m01-ai','02':'m02-ai','06':'m06-ai','07':'m07-ai','09':'m09-ai','011':'m011-ai','012':'m012-ai','013':'m013-ai','014':'m014-ai','018':'m018-ai','015':'m015-ai','020':'m020-ai','022':'m022-ai','023':'m023-ai','021':'m021-ai','017':'m017-ai','019':'m019-ai','024':'m024-ai','026':'m026-ai'};
+// On-face photos: ONLY the candid ChatGPT shots (Sandy 8 Dec: "no one looks into the camera like that"). Old posed AI shots are banned (gate).
+const FACE={'06':'ig/s1','01':'ig/s2','012':'ig/s3','07':'ig/s4','011':'ig/s5','03':'ig/s6','02':'ig/s7','013':'ig/s8'};
 const NEW=['024','025','026','022','023','021','020','019'];
 const BEST=['03','010','016','04','017','025','05','013'];
 const PRICE=49,FREE=150;
@@ -59,40 +60,49 @@ const I={
   x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   arrow:'<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
   ig:'<svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>',
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
   fb:'<svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg>'
 };
+// frame colour dot from the colour name (each frame has one colourway)
+function swc(cw){const k=cw.split('/')[0].toLowerCase();return /^rose/.test(k)?'#C99A8C':/^gunmetal/.test(k)?'#55595C':/^silver/.test(k)?'#C3C7CB':/^gold/.test(k)?'#B8975A':'#1C1C1C'}
 function card(f,o={}){
-  const flag=o.flag||'';
-  const W=o.worn&&f.face, pa=W?`ai/${f.face}`:`f/${f.id}`, pb=W?`f/${f.id}`:(f.face?'ai/'+f.face:'s/'+f.id);  // worn: person first, packshot on hover
-  return `<li class="pc${W?' worn':''}"><div class="imw"><a class="im" href="product.html?id=${f.id}" aria-label="${f.name}, ${SHAPES[f.shape].name} sunglasses, ${money(f.price)}"><img class="a" src="img/${pa}.webp" alt="${W?`Person wearing the ${f.name}`:''}" loading="lazy" width="900" height="533"><img class="b" src="img/${pb}.webp" alt="" loading="lazy" width="900" height="533">${flag?`<span class="flag">${flag}</span>`:''}</a></div><div class="meta"><h3><a href="product.html?id=${f.id}">${f.name}</a></h3><span class="price">${money(f.price)}</span></div><p class="shape">${f.cw}</p></li>`;
+  const flag=o.flag||(NEW.includes(f.id)?'New':BEST.includes(f.id)?'Best seller':'');
+  const W=o.worn&&f.face, pa=W?f.face:`f/${f.id}`, pb=W?`f/${f.id}`:(f.face||'s/'+f.id);  // worn: person first, packshot on hover
+  return `<li class="pc${W?' worn':''}"><div class="imw"><a class="im" href="product.html?id=${f.id}" aria-label="${f.name}, ${SHAPES[f.shape].name} sunglasses, ${money(f.price)}"><img class="a" src="img/${pa}.webp" alt="${W?`Person wearing the ${f.name}`:''}" loading="lazy" width="900" height="533"><img class="b" src="img/${pb}.webp" alt="" loading="lazy" width="900" height="533">${flag?`<span class="flag tag"><i></i>${flag}</span>`:''}</a><button class="fav" type="button" data-fav="${f.id}" aria-label="Save ${f.name}" aria-pressed="false">${I.heart}</button></div><div class="meta"><h3><a href="product.html?id=${f.id}">${f.name}</a></h3><span class="price">${money(f.price)}</span></div><p class="shape"><i class="sw" style="--sw:${swc(f.cw)}" aria-hidden="true"></i>${f.cw}</p></li>`;
 }
+// Offers shown in five places before the scroll, like Kits (audit 8 Dec): bar, promo strip, hero, trust strip, pop-up.
+const OFFERS=[['Second pair 50% off','shop.html'],['Every frame $49','shop.html'],['Free shipping over $150','help.html#shipping']];
 function shell(active,over){
-  const navL=[['shop.html','Sunglasses','mega'],['fit.html','Fit guide'],['gift.html','Gift card']];
+  const navL=[['shop.html','Sunglasses','mega'],['shop.html?c=new','New'],['shop.html?c=best','Best sellers'],['fit.html','Find your shape']];
   const navR=[['story.html','Our story'],['help.html','Help']];
   const li=([h,t,m])=>m?`<li><button type="button" aria-expanded="false" aria-controls="mega" data-mega${active===t?' aria-current="page"':''}>${t}</button></li>`:`<li><a href="${h}"${active===t?' aria-current="page"':''}>${t}</a></li>`;
-  const shapesMega=Object.entries(SHAPES).map(([k,s])=>`<a class="sh" href="shop.html?shape=${k}" style="--c:${s.c}"><span><img src="img/ai/${FACE[s.face]}.webp" alt="" loading="lazy"></span><b>${s.name}</b><small>${s.ids.length} frames</small></a>`).join('');
+  const shapesMega=Object.entries(SHAPES).map(([k,s])=>`<a class="sh" href="shop.html?shape=${k}"><span><img src="img/f/${s.tile}.webp" alt="" loading="lazy"></span><b>${s.name}</b><small>${s.ids.length} frames</small></a>`).join('');
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="hdr${over?' over':''}" id="hdr"><div class="in">
 <div style="display:flex;align-items:center;gap:6px"><button class="ic burger" type="button" data-open="menu" aria-label="Open menu">${I.menu}</button><ul class="nav main">${navL.map(li).join('')}</ul></div>
-<a class="brand" href="index.html" aria-label="Jota Eyewear, home"><img src="img/logo-word-ink.png" alt="Jota Eyewear" width="600" height="228"></a>
-<div class="tools"><ul class="nav">${navR.map(li).join('')}</ul><button class="ic" type="button" data-open="search" aria-label="Search">${I.search}</button><button class="ic" type="button" data-open="cart" aria-label="Cart">${I.cart}<span class="count" hidden></span></button></div>
+<a class="brand" href="index.html" aria-label="Jota, home"><img src="img/brand/jota-logo-kelp.svg" alt="Jota" width="160" height="22"></a>
+<div class="tools"><ul class="nav">${navR.map(li).join('')}</ul><button class="ic" type="button" data-open="search" aria-label="Search">${I.search}</button><a class="ic" href="shop.html?c=saved" aria-label="Saved frames">${I.heart}<span class="count fc" hidden></span></a><button class="ic" type="button" data-open="cart" aria-label="Cart">${I.cart}<span class="count cc" hidden></span></button></div>
 </div>
-<div class="mega" id="mega"><div class="in wrap">${shapesMega}<a class="feat" href="shop.html"><img src="img/life/l12.webp" alt="" loading="lazy"><p>Shop all ${FR.length} frames</p></a></div></div>
-</header>`;
+<div class="mega" id="mega"><div class="in wrap">${shapesMega}<a class="feat" href="shop.html"><img src="img/ig/s6.webp" alt="" loading="lazy"><p>Shop all ${FR.length} frames</p></a></div></div>
+</header>
+<div class="pstrip"><div class="in wrap">${[['$49','Every frame, one price','shop.html'],['50% off','Your second pair','shop.html'],['30 days','To swap a frame that is not right','help.html#returns']].map(([b,t,h])=>`<a href="${h}"><b>${b}</b> ${t}</a>`).join('')}</div></div>`;
 }
 function panels(){
   return `<div class="scrim" data-close></div>
-<aside class="panel left" id="menu" aria-label="Menu"><div class="ph"><b>Menu</b><button class="ic" type="button" data-close aria-label="Close menu">${I.x}</button></div><div class="body"><div class="tiles">${Object.entries(SHAPES).map(([k,s])=>`<a href="shop.html?shape=${k}" style="--c:${s.c}"><img src="img/t/${s.tile}.webp" alt="" loading="lazy">${s.name}</a>`).join('')}<a class="all" href="shop.html">Shop all</a></div><ul><li><a href="gift.html">Gift card</a></li><li><a href="fit.html">Fit guide</a></li><li><a href="story.html">Our story</a></li><li><a href="help.html">Help</a></li></ul></div></aside>
-<div class="search" id="search" role="dialog" aria-label="Search"><div class="wrap"><form role="search" onsubmit="return false"><label class="sr" for="q">Search frames</label>${I.search.replace('<svg','<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"')}<input id="q" type="search" placeholder="Search by shape or number" autocomplete="off"><button class="ic" type="button" data-close aria-label="Close search">${I.x}</button></form><div class="chips">${Object.entries(SHAPES).map(([k,s])=>`<a class="btn ghost" style="min-height:40px;padding:0 18px" href="shop.html?shape=${k}">${s.name}</a>`).join('')}</div><div class="res" id="res"></div></div></div>
-<aside class="panel right" id="cart" aria-label="Cart"><div class="ph"><b>Your cart</b><button class="ic" type="button" data-close aria-label="Close cart">${I.x}</button></div><div id="cartbody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></aside>`;
+<aside class="panel left" id="menu" aria-label="Menu"><div class="ph"><b>Menu</b><button class="ic" type="button" data-close aria-label="Close menu">${I.x}</button></div><div class="body"><div class="tiles">${Object.entries(SHAPES).map(([k,s])=>`<a href="shop.html?shape=${k}"><img src="img/f/${s.tile}.webp" alt="" loading="lazy">${s.name}</a>`).join('')}<a class="all" href="shop.html">Shop all</a></div><ul><li><a href="shop.html?c=new">New</a></li><li><a href="shop.html?c=best">Best sellers</a></li><li><a href="fit.html">Find your shape</a></li><li><a href="gift.html">Gift card</a></li><li><a href="story.html">Our story</a></li><li><a href="help.html">Help</a></li></ul></div></aside>
+<div class="search" id="search" role="dialog" aria-label="Search"><div class="wrap"><form role="search" onsubmit="return false"><label class="sr" for="q">Search frames</label>${I.search.replace('<svg','<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"')}<input id="q" type="search" placeholder="Search by name, shape or colour" autocomplete="off"><button class="ic" type="button" data-close aria-label="Close search">${I.x}</button></form><div class="chips">${Object.entries(SHAPES).map(([k,s])=>`<a class="btn ghost" style="min-height:40px;padding:0 18px" href="shop.html?shape=${k}">${s.name}</a>`).join('')}</div><div class="res" id="res"></div></div></div>
+<aside class="panel right" id="cart" aria-label="Cart"><div class="ph"><b>Your cart</b><button class="ic" type="button" data-close aria-label="Close cart">${I.x}</button></div><div id="cartbody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></aside>
+<div class="pop" id="signup" role="dialog" aria-modal="true" aria-labelledby="poph"><div class="box"><img src="img/ig/s4.webp" alt=""><div class="t"><button class="ic x" type="button" data-close aria-label="Close">${I.x}</button><p class="eyebrow">Join the Jota list</p><h2 id="poph" class="d2">10% off your first pair</h2><p>New frames and offers, about twice a month.</p><form onsubmit="this.innerHTML='<p class=d3>Check your inbox. Your 10% code is on its way.</p>';return false"><label class="sr" for="pe">Email</label><input id="pe" type="email" required placeholder="Email address"><button class="btn block" type="submit">Get my 10%</button></form><button class="nt" type="button" data-close>No thanks</button></div></div></div>`;
 }
 function footer(){
+  const col=(h,l)=>`<div><h4>${h}</h4><ul>${l.map(([u,t])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`;
   return `<footer class="foot"><div class="wrap"><div class="top">
-<div><img class="mk" src="img/logo-word-cream.png" alt="Jota Eyewear" width="105" height="40"><p class="tag">Classic sunglasses in five shapes, from a BC company.</p></div>
-<div><h4>Shop</h4><ul><li><a href="shop.html">All sunglasses</a></li>${Object.entries(SHAPES).map(([k,s])=>`<li><a href="shop.html?shape=${k}">${s.name}</a></li>`).join('')}</ul></div>
-<div><h4>Help</h4><ul><li><a href="help.html#shipping">Shipping</a></li><li><a href="help.html#returns">Returns and exchanges</a></li><li><a href="help.html#payments">Payments</a></li><li><a href="help.html#contact">Contact us</a></li></ul></div>
-<div><h4>Jota</h4><ul><li><a href="story.html">Our story</a></li><li><a href="fit.html">Fit guide</a></li><li><a href="gift.html">Gift card</a></li></ul></div>
-</div><div class="base"><span>&copy; 2026 Jota Eyewear Inc.</span><div class="pay" aria-label="We accept"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>SHOP PAY</span><span>PAYPAL</span></div></div></div></footer>`;
+<div><p class="ftl">Classic sunglasses in five shapes, named for the BC coast.</p><form class="fj" onsubmit="this.innerHTML='<p>Thanks. Your 10% code is on its way.</p>';return false"><label for="fe">10% off your first pair</label><div><input id="fe" type="email" required placeholder="Email address"><button class="btn light" type="submit">Join</button></div></form></div>
+${col('Shop',[['shop.html','All sunglasses'],['shop.html?c=new','New'],['shop.html?c=best','Best sellers'],['gift.html','Gift card']])}
+${col('Shapes',Object.entries(SHAPES).map(([k,s])=>[`shop.html?shape=${k}`,s.name]))}
+${col('Help',[['help.html#shipping','Shipping'],['help.html#returns','Returns and exchanges'],['help.html#payments','Payments'],['help.html#contact','Contact us']])}
+${col('Jota',[['story.html','Our story'],['fit.html','Find your shape']])}
+</div><img class="big" src="img/brand/jota-logo-seashell.svg" alt="Jota" width="1200" height="160"><div class="base"><span>&copy; 2026 Jota Eyewear Inc.</span><div class="pay" aria-label="We accept"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>SHOP PAY</span><span>PAYPAL</span></div></div></div></footer>`;
 }
 // Cart
 const Cart={mem:[],get(){try{return JSON.parse(localStorage.getItem('jota-cart'))||Cart.mem}catch(e){return Cart.mem}},
@@ -101,7 +111,7 @@ const Cart={mem:[],get(){try{return JSON.parse(localStorage.getItem('jota-cart')
   q(id,d){Cart.set(Cart.get().map(x=>x.id===id?{...x,q:x.q+d}:x).filter(x=>x.q>0))}};
 function drawCart(){
   const c=Cart.get(),n=c.reduce((a,x)=>a+x.q,0),T=tally(c),sub=T.total;
-  $$('.count').forEach(b=>{b.hidden=!n;b.textContent=n});
+  $$('.cc').forEach(b=>{b.hidden=!n;b.textContent=n});
   const el=$('#cartbody');if(!el)return;
   if(!c.length){el.innerHTML=`<div class="empty"><p class="d3">Your cart is empty</p><p>Free shipping on orders over $150.</p><a class="btn" href="shop.html">Shop sunglasses</a></div>`;return}
   const left=FREE-sub,inCart=c.map(x=>x.id),shapes=c.map(x=>fr(x.id).shape).filter(Boolean);
@@ -113,7 +123,7 @@ function drawCart(){
 }
 let lastF;
 function open(p){lastF=document.activeElement;closeAll();document.body.classList.add('p-'+p);const t=p==='search'?$('#q'):$(`#${p} [data-close]`);setTimeout(()=>t&&t.focus(),60)}
-function closeAll(){document.body.classList.remove('p-cart','p-menu','p-search');const m=$('#mega');if(m){m.classList.remove('open');$$('[data-mega]').forEach(b=>b.setAttribute('aria-expanded','false'))}}
+function closeAll(){document.body.classList.remove('p-cart','p-menu','p-search','p-signup');const m=$('#mega');if(m){m.classList.remove('open');$$('[data-mega]').forEach(b=>b.setAttribute('aria-expanded','false'))}}
 function seen(id){try{const s=JSON.parse(localStorage.getItem('jota-seen')||'[]').filter(x=>x!==id);s.unshift(id);localStorage.setItem('jota-seen',JSON.stringify(s.slice(0,8)))}catch(e){}}
 function seenList(){try{return JSON.parse(localStorage.getItem('jota-seen')||'[]')}catch(e){return[]}}
 function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(el=>io.observe(el))}
@@ -135,5 +145,12 @@ function boot(active,over){
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
   $('#q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase().replace(/^no\.?\s*/,'');const r=v?FR.filter(f=>f.id.includes(v)||SHAPES[f.shape].name.toLowerCase().includes(v)).slice(0,6):[];
     $('#res').innerHTML=v&&!r.length?'<p class="small">No frames match. Try a shape: aviator, square, bold, round or geometric.</p>':r.map(f=>`<a href="product.html?id=${f.id}"><img src="img/f/${f.id}.webp" alt="">${f.name} · ${SHAPES[f.shape].name}</a>`).join('')});
-  drawCart();reveal();
+  drawCart();reveal();drawFav();
+  // offer bar rotates every 4 s
+  const os=$$('.obar .o');let oi=0;if(os.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{os[oi].classList.toggle('on',false);oi=(oi+1)%os.length;os[oi].classList.add('on')},4000);
+  // join pop-up once per visitor, after 12 s
+  try{if(!localStorage.getItem('jota-pop')){setTimeout(()=>{if(!/p-/.test(document.body.className)){open('signup');localStorage.setItem('jota-pop','1')}},12000)}}catch(e){}
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;e.preventDefault();const id=b.dataset.fav,v=Fav.get();Fav.set(v.includes(id)?v.filter(x=>x!==id):[id,...v])});
 }
+const Fav={get(){try{return JSON.parse(localStorage.getItem('jota-fav')||'[]')}catch(e){return[]}},set(v){try{localStorage.setItem('jota-fav',JSON.stringify(v))}catch(e){}drawFav()}};
+function drawFav(){const v=Fav.get();$$('.fc').forEach(b=>{b.hidden=!v.length;b.textContent=v.length});$$('[data-fav]').forEach(b=>b.setAttribute('aria-pressed',v.includes(b.dataset.fav)))}
