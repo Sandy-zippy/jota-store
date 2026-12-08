@@ -10,14 +10,16 @@
 <link rel="stylesheet" href="jota.css">
 <style>
 .sec{padding:clamp(72px,8vw,120px) 0}
-.sky{background:var(--mint-2)}.sand{background:var(--stone)}
+.sky{background:var(--cream);border-top:1px solid var(--line)}.sand{background:var(--cream);border-top:1px solid var(--line)}
+.sec.sky,.sec.sand{padding-top:clamp(48px,5vw,72px)}  /* same colour as the band above: keep the joined gap under 200px */
+.wfig,.split figure{max-width:880px}
 .phero .ph{aspect-ratio:5/4}
-.phero .ph img{object-position:50% 30%}
-.why{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,4vw,72px)}
+
+.why{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px);align-items:center}  /* photo left, heading and text right, centred together (audit #58) */
 .why p.big{font-size:clamp(20px,1.8vw,28px);font-weight:500;line-height:1.45;color:var(--ink)}
 .why p.big+p{margin-top:18px;color:var(--ink-2);font-size:17px}
 .pil{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.pil .im{aspect-ratio:4/5;overflow:hidden;background:var(--c,var(--mint));display:grid;grid-template-rows:minmax(0,1fr);place-items:center;margin-bottom:20px;border-radius:var(--r)}
+.pil .im{aspect-ratio:4/5;overflow:hidden;background:#fff;border:1px solid var(--line);display:grid;grid-template-rows:minmax(0,1fr);place-items:center;margin-bottom:20px;border-radius:var(--r)}
 .pil .im img{width:100%;height:100%;min-height:0;object-fit:cover}
 .pil .im img.cut{width:84%;height:auto;object-fit:contain;filter:drop-shadow(0 18px 16px rgba(0,0,0,.18))}
 .pil h3{font-size:18px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
@@ -38,13 +40,13 @@
 .nums span{display:block;margin-top:10px;font-size:15px;color:var(--ink-2);max-width:24ch}
 .tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:t}
 .tl li{border-top:3px solid var(--deep);padding-top:18px}
-.tl .tim{aspect-ratio:3/2;border-radius:var(--r);background:var(--stone);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:16px}
+.tl .tim{aspect-ratio:3/2;border-radius:var(--r);background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:16px}
 .tl .tim img{width:86%;height:86%;object-fit:contain;mix-blend-mode:multiply}
 .tl .tl .tim.ph img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
 .qsplit{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,4vw,72px);align-items:center}
 .qsplit figure,.wfig{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
 .qsplit figure img,.wfig img{width:100%;height:100%;object-fit:cover}
-.wfig{margin-top:28px}
+.wfig{margin:0}
 @media (max-width:900px){.qsplit{grid-template-columns:1fr}}
 .tl time{display:block;font-size:13px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--deep-3)}
 .tl h3{font-size:20px;font-weight:400;margin:8px 0 8px}
@@ -56,7 +58,8 @@
   .phero .ph{aspect-ratio:16/10;max-height:none;margin:0}
   .why,.split{grid-template-columns:1fr}
   .nums,.tl{grid-template-columns:1fr 1fr;row-gap:28px}
-  .pil{gap:12px}
+  .pil{gap:12px}.pil h3{font-size:14px;letter-spacing:.08em}
+  .tl .tim{aspect-ratio:2/1}
   .srow{gap:10px}.srow b{font-size:12px}
 }
 @media (max-width:640px){
@@ -76,7 +79,7 @@
 <main id="main">
 <section><div class="wrap phero">
   <div class="t"><h1 class="d1">Our story</h1><p class="lede">Jota Eyewear Inc. was set up in BC in 2021. We make classic sunglasses in five shapes and name every frame for a place on the coast.</p><a class="btn" href="shop.html">Shop sunglasses</a></div>
-  <figure><div class="ph grain"><img src="img/ig/s8.webp" alt="Woman on a dock in Deep Cove wearing the Cypress aviator"></div></figure>
+  <figure><div class="ph grain"><img src="img/ig/s8.webp" alt="Woman on a dock in Deep Cove wearing the Cypress aviator" style="object-position:50% 12%"></div></figure>
 </div></section>
 
 <section class="sec tight"><div class="wrap">
@@ -101,23 +104,23 @@
 
 
 <section class="sec sky"><div class="wrap why">
-  <div><div class="sh rv"><h2 class="d2">Why place names?</h2></div><figure class="grain rv wfig"><img src="img/ig/s7.webp" alt="Woman on a BC Ferries deck wearing the Lonsdale aviator" loading="lazy"></figure></div>
-  <div class="rv"><p class="big">Because that is where you wear them. Granville for the city, Tofino for the beach, Deep Cove for a paddle on a still morning.</p><p>A name you know makes a frame easy to remember and easy to tell a friend about. Twenty-six frames, twenty-six places, from the Seawall to the Okanagan.</p></div>
+  <figure class="grain rv wfig"><img src="img/p/l025.webp" alt="Person wearing the Jericho aviator" loading="lazy" style="object-position:50% 15%"></figure>
+  <div class="rv"><div class="sh"><h2 class="d2">Why place names?</h2></div><p class="big">Because that is where you wear them. Granville for the city, Tofino for the beach, Deep Cove for a paddle on a still morning.</p><p>A name you know makes a frame easy to remember and easy to tell a friend about. Twenty-six frames, twenty-six places, from the Seawall to the Okanagan.</p></div>
 </div></section>
 
 <section class="sec"><div class="wrap">
   <div class="sh rv"><h2 class="d2">What goes into a Jota frame</h2><p>Three things we hold every frame to.</p></div>
   <ul class="pil">
-    <li class="rv"><div class="im"><img src="img/ig/s5.webp" alt="Friends on the beach, one wearing the Tofino aviator" loading="lazy"></div><h3>Classic shapes</h3><p>Aviator, square, bold, round and geometric. The shapes that have always worked, done well.</p></li>
+    <li class="rv"><div class="im"><img src="img/p/l024.webp" alt="Person wearing the Sunset geometric frame" loading="lazy" style="object-position:50% 30%"></div><h3>Classic shapes</h3><p>Aviator, square, bold, round and geometric. The shapes that have always worked, done well.</p></li>
     <li class="rv"><div class="im"><img src="img/ig/s6.webp" alt="Walking in Gastown wearing the Gastown square frame" loading="lazy" style="object-position:50% 30%"></div><h3>Made to wear every day</h3><p>Slim metal bridges and light frames you can keep on from the morning ride to the evening walk.</p></li>
-    <li class="rv" style="--c:var(--mint)"><div class="im"><img src="img/ig/s2.webp" alt="Man with a coffee wearing the Granville aviator" loading="lazy" style="object-position:50% 30%"></div><h3>Named for the coast</h3><p>Granville, Gastown, Tofino, Whistler. Every frame carries the name of a West Coast place.</p></li>
+    <li class="rv"><div class="im"><img src="img/p/l026.webp" alt="Person wearing the Ambleside geometric frame" loading="lazy" style="object-position:50% 30%"></div><h3>Named for the coast</h3><p>Granville, Gastown, Tofino, Whistler. Every frame carries the name of a West Coast place.</p></li>
   </ul>
 </div></section>
 
 
 <section class="sec sand"><div class="wrap split">
   <div class="rv"><div class="sh"><h2 class="d2">Talk to us</h2></div><p class="lede">Got a question about a frame, a size or an order? Send us a message and we will help you choose.</p><a class="btn" href="help.html#contact">Contact us</a></div>
-  <figure class="grain rv"><img src="img/ig/s3.webp" alt="Riding through Stanley Park wearing the Spanish Banks aviator" loading="lazy"></figure>
+  <figure class="grain rv"><img src="img/p/l019.webp" alt="Person wearing the Stanley round frame" loading="lazy" style="object-position:50% 8%"></figure>
 </div></section>
 
 <section class="sec sky end"><div class="wrap">

@@ -13,12 +13,12 @@
 .ctop .small a{text-decoration:underline}
 .cgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(30px,4vw,64px);align-items:start;padding-bottom:90px}
 .cgrid .offer{margin-bottom:12px;background:none;padding:0;border-radius:0}  /* one blue box only (judge r18) */
-.cmeter{background:var(--mint);border-radius:var(--r);padding:20px 24px;margin-bottom:8px;display:flex;align-items:center;gap:18px}
+.cmeter{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin-bottom:8px;display:flex;align-items:center;gap:18px}
 .cmeter svg{width:28px;height:28px;fill:none;stroke:var(--deep);stroke-width:1.5;flex:none}
 .cmeter div{flex:1;font-size:14px}
 .cmeter .bar{height:5px;background:var(--cream);border-radius:3px;margin-top:10px;overflow:hidden}
 .cmeter .bar i{display:block;height:100%;background:var(--deep);transition:width .6s var(--ease)}
-.thead{display:grid;grid-template-columns:1fr 130px 100px;gap:20px;padding:18px 0;border-bottom:1px solid var(--ink);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.thead{display:grid;grid-template-columns:1fr 130px 100px;gap:20px;padding:18px 0;border-bottom:1px solid var(--ink);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
 .thead span:last-child{text-align:right}
 .crow{display:grid;grid-template-columns:1fr 130px 100px;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
 .crow .it{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}
@@ -32,23 +32,26 @@
 .note{display:flex;gap:12px;align-items:center;margin-top:22px;font-size:14px;color:var(--ink-2)}
 .note svg{width:20px;height:20px;fill:none;stroke:var(--teal);stroke-width:1.6;flex:none}
 /* summary */
-.sum{background:var(--stone);padding:30px;position:sticky;top:92px;border-radius:var(--r)}
+.sum{background:#fff;border:1px solid var(--line);padding:30px;position:sticky;top:92px;border-radius:var(--r)}
 .sum h2{font-size:14px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;margin-bottom:22px}
 .sum .r{display:flex;justify-content:space-between;font-size:14px;padding:8px 0}
 .sum .r.t{border-top:1px solid rgba(13,34,56,.15);margin-top:10px;padding-top:18px;font-size:17px;font-weight:500}
 .sum .small{margin:6px 0 20px}
 .sum .express span{height:50px}
-.sum .or{display:flex;align-items:center;gap:12px;margin:18px 0;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.sum .or{display:flex;align-items:center;gap:12px;margin:18px 0;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .sum .or::before,.sum .or::after{content:"";flex:1;height:1px;background:rgba(13,34,56,.15)}
 .sum .pay{display:flex;gap:4px;justify-content:center;margin-top:18px;flex-wrap:wrap}
-.sum .pay span{border:1px solid rgba(13,34,56,.2);border-radius:4px;padding:3px 5px;font-size:9px;font-weight:500;letter-spacing:.04em;white-space:nowrap}
+.sum .pay span{border:1px solid rgba(13,34,56,.2);border-radius:999px;padding:3px 7px;font-size:11px;font-weight:500;letter-spacing:0;white-space:nowrap}
 .giftnote{margin-top:16px}
-.giftnote summary{cursor:pointer;font-size:13px;font-weight:500;letter-spacing:.06em}
+.giftnote summary{cursor:pointer;font-size:13px;font-weight:500;letter-spacing:.06em;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:40px}
+.giftnote summary::-webkit-details-marker{display:none}
+.giftnote summary::after{content:"";width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat;transition:transform .3s var(--ease)}
+.giftnote[open] summary::after{transform:rotate(45deg)}  /* plus mark like the FAQs, no raw triangle (audit #54) */
 .giftnote textarea{width:100%;margin-top:10px;border:1px solid var(--line);background:var(--cream);font:14px "Jost",sans-serif;padding:12px;min-height:80px;resize:vertical}
 /* upsell */
 .up{background:var(--cream);border-top:1px solid var(--line);padding:80px 0 100px}
 .hgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-@media (min-width:641px) and (max-width:1023px){.hgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px}.hgrid .pc .shape{display:none}.hgrid .pc h3{font-size:11px;letter-spacing:.06em}}  /* tablet: 4 across, compact cards (2 across made 4 screens of cards) */
+@media (min-width:641px) and (max-width:1023px){.hgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px}.hgrid .pc h3{font-size:12px;letter-spacing:.06em}}  /* tablet: 4 across, compact cards (2 across made 4 screens of cards) */
 /* empty */
 .cempty{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:30px 0 100px}
 .cempty img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
@@ -56,8 +59,8 @@
 .cempty .lede{margin-bottom:30px}
 .cempty .row{display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:1100px){
-  .cgrid{grid-template-columns:1fr}
-  .sum{position:static}
+  .cgrid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px}  /* tablet keeps the summary beside the items (audit #52) */
+  .sum{padding:22px}
   .thead{display:none}
   .crow{grid-template-columns:1fr auto;grid-template-areas:"it it" "q t"}
   .crow .it{grid-area:it;grid-template-columns:110px 1fr;gap:16px}
@@ -67,6 +70,7 @@
   .cempty{grid-template-columns:1fr;gap:20px}
   .cempty img{order:-1}
 }
+@media (max-width:700px){.cgrid{grid-template-columns:1fr}.sum{position:static}}
 @media (max-width:640px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}}
 </style>
 </head>
@@ -80,7 +84,7 @@
 const truck='<svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>';
 function page(){
  const c=Cart.get(),n=c.reduce((a,x)=>a+x.q,0),T=tally(c),sub=T.total,left=FREE-sub;
- if(!c.length){$('#page').innerHTML=`<div class="ctop"></div><div class="cempty"><div><h1 class="d1">Your cart is empty</h1><p class="lede">Twenty-six frames in five shapes, each named for a place on the coast. Orders over $150 ship free.</p><div class="row"><a class="btn" href="shop.html">Shop sunglasses</a><a class="btn ghost" href="fit.html">Find your fit</a></div></div><img src="img/ig/s5.webp" alt="Three friends sharing fish and chips by the sea, each wearing Jota sunglasses"></div>`;$('#uph').textContent='Four frames to start with';$('#ups').innerHTML=BEST.slice(0,4).map(id=>card(fr(id),{flag:''})).join('');return}
+ if(!c.length){$('#page').innerHTML=`<div class="ctop"></div><div class="cempty"><div><h1 class="d1">Your cart is empty</h1><p class="lede">Twenty-six frames in five shapes, each named for a place on the coast. Orders over $150 ship free.</p><div class="row"><a class="btn" href="shop.html">Shop sunglasses</a><a class="btn ghost" href="fit.html">Find your fit</a></div></div><img src="img/ig/s5c.webp" alt="Person wearing the Tofino aviator"></div>`;$('#uph').textContent='Four frames to start with';$('#ups').innerHTML=BEST.slice(0,4).map(id=>card(fr(id),{flag:''})).join('');return}
  $('#page').innerHTML=`<div class="ctop"><h1 class="d2">Your cart</h1><p class="small">${n} item${n>1?'s':''} · <a href="shop.html">Continue shopping</a></p></div>
  <div class="cgrid"><div>
   ${T.pairs%2?`<p class="offer">${offerLine(T)}</p>`:''}

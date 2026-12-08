@@ -13,9 +13,9 @@
 .sec{padding:clamp(56px,6vw,90px) 0}
 .phero{padding-bottom:clamp(36px,4vw,56px)}
 .phero .ph{aspect-ratio:16/10}
-.crumbs{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.crumbs{font-size:13px;color:var(--mute);margin-bottom:18px}
 .crumbs a:hover{color:var(--ink)}
-.chead{padding-top:8px;padding-bottom:28px}.chead .ccta{margin-top:18px}.chead .lede{margin-top:10px;max-width:60ch}
+.chead{padding-top:28px;padding-bottom:28px}.chead .ccta{margin-top:18px}.chead .lede{margin-top:10px;max-width:60ch}
 .pgrid .tile{display:flex;flex-direction:column}  /* same footprint as a frame tile, no box (judge r23) */
 .pgrid .tile img{width:100%;aspect-ratio:1.45;object-fit:cover;object-position:50% 30%}
 .pgrid .tile div{padding:14px 0 0;display:grid;gap:4px;justify-items:start}
@@ -34,15 +34,15 @@
 .gridsec{padding:40px 0 90px}
 .none{padding:80px 0}
 .fitcta{background:var(--deep);color:var(--cream)}
-.fitcta .in{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
-.fitcta img{width:200px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}
+.fitcta .in{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.fitcta img{width:260px;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%;border-radius:12px}
 .fitcta p{color:#c7d9dc;margin:10px 0 24px}
-.seo .in{display:grid;gap:16px}.seo .in>*{max-width:860px}
-.seo h2{font-size:16px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.seo .in{display:grid;gap:16px}.seo .in p{max-width:68ch}
+.seo h2{font-size:clamp(24px,2.4vw,32px);font-weight:350;line-height:1.15}  /* same H2 style as the page (audit #34) */
 .seo p{color:var(--ink-2);max-width:68ch}
 .seo p+p{margin-top:14px}
 .seo .others{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 20px}
-.seo .others a{font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:3px}
+.seo .others a{font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--line);padding:10px 0 3px}
 .seo .others a:hover{border-color:var(--ink)}
 @media (min-width:901px) and (max-width:1100px){.phero{grid-template-columns:1fr 1fr}.phero .t{order:0}.phero figure{order:1}}
 @media (max-width:1100px){
@@ -54,16 +54,16 @@
 }
 @media (max-width:640px){
   .phero .ph{aspect-ratio:16/9}
-  .chips{gap:6px}.chips a{height:36px;padding:0 13px;font-size:11px}
+  .chips{gap:6px}.chips a{height:36px;padding:0 13px;font-size:12px}
   .fitcta .in{grid-template-columns:1fr}
 }
-@media (max-width:640px){.pgrid .tile h3{font-size:12px;letter-spacing:.06em}.pgrid .tile a,.pgrid .tile .lk{font-size:11px;letter-spacing:.08em}}
+@media (max-width:640px){.pgrid .tile h3{font-size:12px;letter-spacing:.06em}.pgrid .tile a,.pgrid .tile .lk{font-size:12px;letter-spacing:.08em}}
 .stiles{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .stiles a{display:grid;gap:6px;justify-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 10px 14px;transition:border-color .2s}
 .stiles a:hover,.stiles a[aria-current]{border-color:var(--kelp)}
 .stiles img{width:100%;aspect-ratio:2;object-fit:contain}
 .stiles b{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
-@media (max-width:640px){.stiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.stiles a{padding:6px 4px 8px}.stiles b{font-size:9px;letter-spacing:.04em}}
+@media (max-width:640px){.stiles{gap:5px}.stiles a{padding:6px 2px 8px}.stiles b{font-size:12px;letter-spacing:0;text-transform:none}}  /* one row of 5, labels 12px in title case so Geometric fits (audit #36) */
 
 /* Kits shop structure (audit 8 Dec): filter column left, count + sort on top, 3 across */
 .shopg{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start}
@@ -76,13 +76,16 @@
 .filt .sw{width:12px;height:12px;border-radius:50%;background:var(--sw);border:1px solid var(--line)}
 .filt .clr{justify-self:start;background:none;border:0;padding:12px 0 0;font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--ink)}
 .filt .done{display:none}
+.filt .fh{display:none}
 .rbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:22px}
 .rbar .fbtn{display:none}
 .shopg .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:44px 22px}
 .pgrid .promo{display:flex;flex-direction:column}
 .pgrid .promo .ph{aspect-ratio:4/5;border-radius:12px;overflow:hidden}
 .pgrid .promo .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.pgrid .promo div:last-child{padding-top:14px;display:grid;gap:6px;justify-items:start}
+.pgrid .promo div:last-child{display:grid;gap:4px;justify-items:start}
+.pgrid .promo .pfl{margin-top:12px;font-size:12px;line-height:1.4}
+@media (max-width:1100px){.pgrid .promo .pfl{margin-top:10px;font-size:12px}.pgrid .promo h3{font-size:12px}}
 .pgrid .promo h3{font-size:14px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
 .pgrid .promo p{font-size:13px;color:var(--mute)}
 @media (max-width:1100px){
@@ -90,10 +93,15 @@
   .filt{position:fixed;inset:0 auto 0 0;width:min(360px,88vw);z-index:95;background:var(--cream);padding:8px 22px 22px;overflow:auto;transform:translateX(-100%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
   body.p-filt .filt{transform:none;visibility:visible;transition:transform .4s var(--ease)}
   body.p-filt .scrim{opacity:1;visibility:visible}
-  .filt .done{display:flex;margin-top:16px}
+  .filt{align-content:start}
+  .filt .fh{display:flex;justify-content:space-between;align-items:center;padding:8px 0 4px;border-bottom:1px solid var(--line)}
+  .filt .fh b{font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+  .filt .done{display:flex;margin-top:16px;min-height:50px;height:50px}
   .rbar .fbtn{display:inline-flex;min-height:40px;padding:0 18px}
   .shopg .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:30px 14px}
+  .gridsec{padding-top:20px}
 }
+@media (min-width:641px) and (max-width:1100px){.shopg .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}  /* tablet 3 across (audit #35) */
 </style>
 </head>
 <body>
@@ -103,7 +111,7 @@
 <aside class="filt" id="filt" aria-label="Filters"></aside>
 <div data-listing><div class="rbar"><button class="btn ghost fbtn" type="button" id="fbtn">Filters</button><span class="small" id="cnt"></span><div class="sortw"><label for="sort">Sort by</label><select id="sort"><option value="feat">Featured</option><option value="new">Newest</option><option value="az">Name A to Z</option></select></div></div><ul class="pgrid" id="grid"></ul></div>
 </div></section>
-<section class="fitcta"><div class="wrap in"><img src="img/t/08.webp" alt="" loading="lazy"><div><h2 class="d3">Not sure which shape suits you?</h2><p>Match your face shape to a frame in under a minute.</p><a class="btn light" href="fit.html">Find your fit</a></div></div></section>
+<section class="fitcta"><div class="wrap in"><img src="img/p/l017.webp" alt="" loading="lazy"><div><h2 class="d3">Not sure which shape suits you?</h2><p>Match your face shape to a frame in under a minute.</p><a class="btn light" href="fit.html">Find your fit</a></div></div></section>
 <section class="sec seo"><div class="wrap in"><h2 id="seoh"></h2><div><p id="seo1"></p><p>Orders over $150 ship free, and you have 30 days to exchange a frame.</p><div class="others" id="others"></div></div></div></section>
 </main>
 <div id="ftr"></div>
@@ -124,21 +132,21 @@ $('#crumb').textContent=base.t;$('#ch1').textContent=base.t;$('#cl').textContent
 const seo={aviator:'Aviators are the original sunglass shape: teardrop lenses, a fine metal frame and a double bridge. Ours come in classic dark lenses and soft tints.',square:'Square frames bring clean, straight lines that sharpen softer features. A safe pick for everyday wear.',bold:'Bold frames have thick fronts and real presence. Made for anyone who wants their sunglasses to be seen.',round:'Round frames soften strong features with gentle curves, from classic circles to cat-eye edges.',geometric:'Geometric frames mix hexagon lenses and angled metal for a modern take on the classic shape.'};
 $('#stiles').innerHTML=Object.entries(SHAPES).map(([k,s])=>`<li><a href="shop.html?shape=${k}"${k===shape?' aria-current="page"':''}><img src="img/s/${s.tile}.webp" alt=""><b>${s.name}</b></a></li>`).join('');
 $('#seoh').textContent=shape?'About our '+SHAPES[shape].name.toLowerCase()+' sunglasses':'Shop Jota sunglasses';
-$('#seo1').textContent=shape?seo[shape]:'Jota Eyewear is a BC company. Five classic shapes, aviator, square, bold, round and geometric, with every frame named for a place on the coast.';
-$('#others').innerHTML=Object.entries(SHAPES).filter(([k])=>k!==shape).map(([k,s])=>`<a href="shop.html?shape=${k}">${s.name} sunglasses</a>`).join('');
+$('#seo1').textContent=shape?seo[shape]:'Jota Eyewear is a BC company. We make sunglasses in five classic shapes: aviator, square, bold, round and geometric. Every frame is named for a place on the coast.';
+$('#others').innerHTML=Object.entries(SHAPES).filter(([k])=>k!==shape).map(([k,s])=>`<a href="shop.html?shape=${k}">${s.name}</a>`).join('');
 const test={shape:f=>f.shape,col:fcol,lens:lcol};
 const pass=(f,skip)=>Object.keys(F).every(k=>k===skip||!F[k].size||F[k].has(test[k](f)));
 function filt(){
  const pool=base.ids.map(fr);
  const grp=(k,leg,opts)=>`<fieldset><legend>${leg}</legend>${opts.map(([v,t,sw])=>{const n=pool.filter(f=>pass(f,k)&&test[k](f)===v).length;return `<label><input type="checkbox" data-k="${k}" value="${v}"${F[k].has(v)?' checked':''}>${sw?`<i class="sw" style="--sw:${sw}"></i>`:''}${t}<small>${n}</small></label>`}).join('')}</fieldset>`;
- $('#filt').innerHTML=`<div class="ph" style="display:none"></div>`+grp('shape','Shape',Object.entries(SHAPES).map(([k,s])=>[k,s.name]))+grp('col','Frame colour',Object.entries(COLOURS).map(([k,v])=>[k,v[0],v[1]]))+grp('lens','Lenses',Object.entries(LENS))+`<button class="clr" type="button" id="clr">Clear all</button><button class="btn block done" type="button" data-close>Show frames</button>`;
+ $('#filt').innerHTML=`<div class="fh"><b>Filters</b><button class="ic" type="button" data-close aria-label="Close filters">${I.x}</button></div>`+grp('shape','Shape',Object.entries(SHAPES).map(([k,s])=>[k,s.name]))+grp('col','Frame colour',Object.entries(COLOURS).map(([k,v])=>[k,v[0],v[1]]))+grp('lens','Lenses',Object.entries(LENS))+`<button class="clr" type="button" id="clr">Clear all</button><button class="btn block done" type="button" data-close>Show frames</button>`;
 }
 $('#filt').addEventListener('change',e=>{const i=e.target;if(!i.dataset.k)return;i.checked?F[i.dataset.k].add(i.value):F[i.dataset.k].delete(i.value);draw()});
 $('#filt').addEventListener('click',e=>{if(e.target.id==='clr'){Object.values(F).forEach(x=>x.clear());draw()}});
 $('#fbtn').addEventListener('click',()=>{closeAll();document.body.classList.add('p-filt')});
 document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))document.body.classList.remove('p-filt')});
-const TILES=[['Second pair 50% off','Add any two frames. The second is half price in the cart.','shop.html?c=offers','Shop the offer','ig/s5','Friends on the beach, one wearing the Tofino aviator'],['Give a gift card','From $25 to $150, sent by email.','gift.html','Gift card','ig/s2','Man with a coffee wearing the Granville aviator'],['Easy exchanges','Not the right pair? Swap it within 30 days.','help.html#returns','How it works','ig/s8','Woman on a dock in Deep Cove wearing the Cypress aviator'],['Find your fit','Two questions, four frames to start with.','fit.html','Take the quiz','ig/s7','Woman on a BC Ferries deck wearing the Lonsdale aviator']];
-const tile=t=>`<li class="promo"><a class="ph" href="${t[2]}"><img src="img/${t[4]}.webp" alt="${t[5]}" loading="lazy"></a><div><h3>${t[0]}</h3><p>${t[1]}</p><a class="link" href="${t[2]}">${t[3]}</a></div></li>`;
+const TILES=[['Second pair 50% off','Add any two frames. The second is half price in the cart.','shop.html?c=offers','Shop the offer','p/l016','Person wearing the Okanagan geometric frame'],['Give a gift card','From $25 to $150, sent by email.','gift.html','Gift card','p/l021','Person wearing the Main bold frame'],['Easy exchanges','Not the right pair? Swap it within 30 days.','help.html#returns','How it works','p/l05','Person wearing the Kingsway bold frame'],['Find your fit','Two questions, four frames to start with.','fit.html','Take the quiz','p/l022','Person wearing the Yaletown square frame']];
+const tile=t=>`<li class="promo"><a class="ph" href="${t[2]}"><img src="img/${t[4]}.webp" alt="${t[5]}" loading="lazy"></a><div><p class="pfl">&nbsp;</p><h3><a href="${t[2]}">${t[0]}</a></h3><p>${t[1]}</p></div></li>`;  /* blank badge line so the title sits on the product titles' line (audit #31) */
 function draw(){
  filt();
  let ids=base.ids.filter(id=>pass(fr(id)));const s=$('#sort').value;

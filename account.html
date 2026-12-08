@@ -14,22 +14,24 @@
 .acc h1{margin-bottom:12px}
 .acc .lede{max-width:52ch;margin-bottom:40px}
 .acct3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.acct3 a{display:grid;gap:10px;align-content:start}
-.acct3 .ph{aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#fff}
-.acct3 img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.acct3 h2{font-size:17px;font-weight:500;margin-top:4px}
-.acct3 p{font-size:14px;color:var(--ink-2)}
-@media (max-width:640px){.acct3{grid-template-columns:1fr}}
+.acct3 a{display:grid;grid-template-columns:48px 1fr 20px;gap:6px 16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px;transition:border-color .2s}
+.acct3 a:hover{border-color:var(--kelp)}
+.acct3 .ic2{grid-row:span 2;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.acct3 svg{width:22px;height:22px;fill:none;stroke:var(--kelp);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.acct3 .go{grid-row:span 2;grid-column:3}
+.acct3 h2{font-size:17px;font-weight:500;align-self:end}
+.acct3 p{font-size:14px;color:var(--ink-2);align-self:start;grid-column:2}
+@media (max-width:900px){.acct3{grid-template-columns:1fr}}  /* link cards with an arrow, no photo wall (audit #72) */
 </style>
 </head>
 <body>
 <main id="main"><section class="acc"><div class="wrap">
   <h1 class="d1">Your account</h1>
-  <p class="lede">Sign in and order history come with checkout. For now your saved frames stay on this device.</p>
+  <p class="lede">Your saved frames stay on this device. Shipping and exchange help is below.</p>
   <ul class="acct3">
-    <li><a href="shop.html?c=saved"><div class="ph"><img src="img/p/l021.webp" alt="" loading="lazy"></div><h2>Saved frames</h2><p>The frames you marked with a heart.</p></a></li>
-    <li><a href="help.html#shipping"><div class="ph"><img src="img/p/l022.webp" alt="" loading="lazy"></div><h2>Shipping</h2><p>How and when your order gets to you.</p></a></li>
-    <li><a href="help.html#returns"><div class="ph"><img src="img/p/l05.webp" alt="" loading="lazy"></div><h2>Exchanges</h2><p>Swap your frame within 30 days.</p></a></li>
+    <li><a href="shop.html?c=saved"><span class="ic2"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><h2>Saved frames</h2><svg class="go" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg><p>The frames you marked with a heart.</p></a></li>
+    <li><a href="help.html#shipping"><span class="ic2"><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span><h2>Shipping</h2><svg class="go" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg><p>How and when your order gets to you.</p></a></li>
+    <li><a href="help.html#returns"><span class="ic2"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg></span><h2>Exchanges</h2><svg class="go" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg><p>Swap your frame within 30 days.</p></a></li>
   </ul>
 </div></section></main>
 <div id="ftr"></div>

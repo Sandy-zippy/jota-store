@@ -8,7 +8,7 @@ const SHAPES={
   geometric:{name:'Geometric',c:'#FFFFFF',tile:'016',face:'016',line:'Hexagons and angled metal.',ids:['016','024','025','026']}
 };
 // On-face photos: ONLY the candid ChatGPT shots (Sandy 8 Dec: "no one looks into the camera like that"). Old posed AI shots are banned (gate).
-const IG={'06':'ig/s1','01':'ig/s2','012':'ig/s3','07':'ig/s4','011':'ig/s5','03':'ig/s6','02':'ig/s7','013':'ig/s8'};
+const IG={'06':'ig/s1','01':'ig/s2','012':'ig/s3','07':'ig/s4','011':'ig/s5c','03':'ig/s6','02':'ig/s7','013':'ig/s8'};  /* s5c: Tofino wearer cropped out of the group shot (audit 8 Dec: two friends wore no sunglasses) */
 // Every frame on a person (Sandy 8 Dec): p/f<id> = close candid on-face shot made from that frame's packshot (ChatGPT, gate checks the file exists).
 // Second person shot: the wider ig photo where one exists, else p/l<id>.
 const FACE=Object.fromEntries(Object.values(SHAPES).flatMap(s=>s.ids).map(id=>[id,'p/f'+id]));
@@ -97,14 +97,14 @@ function shell(active,over){
 </div>
 <div class="mega" id="mega"><div class="in wrap"><div class="mshapes"><h4>Shop by shape</h4><div>${shapesMega}</div></div>${megaCols}</div></div>
 </header>
-<div class="pstrip"><div class="in wrap">${[['$49','Every frame, one price','shop.html'],['50% off','Your second pair','shop.html?c=offers'],['30 days','To swap a frame that is not right','help.html#returns']].map(([b,t,h])=>`<a href="${h}"><b>${b}</b> ${t}</a>`).join('')}</div></div>`;
+<div class="pstrip"><div class="in wrap">${[['$49','Every frame, one price','shop.html'],['50% off','Your second pair','shop.html?c=offers'],['30 days','To swap your frame','help.html#returns']].map(([b,t,h])=>`<a href="${h}"><b>${b}</b> ${t}</a>`).join('')}</div></div>`;
 }
 function panels(){
   return `<div class="scrim" data-close></div>
-<aside class="panel left" id="menu" aria-label="Menu"><div class="ph"><b>Menu</b><button class="ic" type="button" data-close aria-label="Close menu">${I.x}</button></div><div class="body"><div class="tiles">${Object.entries(SHAPES).map(([k,s])=>`<a href="shop.html?shape=${k}"><img src="img/s/${s.tile}.webp" alt="" loading="lazy">${s.name}</a>`).join('')}<a class="all" href="shop.html">Shop all</a></div><ul><li><a href="shop.html?c=new">New</a></li><li><a href="shop.html?c=best">Best sellers</a></li><li><a href="shop.html?c=offers">Offers</a></li>${Object.entries(COLOURS).map(([k,c])=>`<li><a href="shop.html?col=${k}">${c[0]} frames</a></li>`).join('')}<li><a href="account.html">Account</a></li><li><a href="fit.html">Find your shape</a></li><li><a href="gift.html">Gift card</a></li><li><a href="story.html">Our story</a></li><li><a href="help.html">Help</a></li></ul></div></aside>
+<aside class="panel left" id="menu" aria-label="Menu"><div class="ph"><b>Menu</b><button class="ic" type="button" data-close aria-label="Close menu">${I.x}</button></div><div class="body"><div class="tiles">${Object.entries(SHAPES).map(([k,s])=>`<a href="shop.html?shape=${k}"><span><img src="img/${FACE[s.face||s.tile]}.webp" alt="" loading="lazy"></span>${s.name}</a>`).join('')}<a href="shop.html"><span><img src="img/p/l023.webp" alt="" loading="lazy"></span>All ${FR.length}</a></div><ul><li><a href="shop.html?c=new">New</a></li><li><a href="shop.html?c=best">Best sellers</a></li><li><a href="shop.html?c=offers">Offers</a></li>${Object.entries(COLOURS).map(([k,c])=>`<li><a href="shop.html?col=${k}">${c[0]} frames</a></li>`).join('')}<li><a href="account.html">Account</a></li><li><a href="fit.html">Find your shape</a></li><li><a href="gift.html">Gift card</a></li><li><a href="story.html">Our story</a></li><li><a href="help.html">Help</a></li></ul></div></aside>
 <div class="search" id="search" role="dialog" aria-label="Search"><div class="wrap"><form role="search" onsubmit="return false"><label class="sr" for="q">Search frames</label>${I.search.replace('<svg','<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"')}<input id="q" type="search" placeholder="Search by name, shape or colour" autocomplete="off"><button class="ic" type="button" data-close aria-label="Close search">${I.x}</button></form><div class="chips">${Object.entries(SHAPES).map(([k,s])=>`<a class="btn ghost" style="min-height:40px;padding:0 18px" href="shop.html?shape=${k}">${s.name}</a>`).join('')}</div><div class="res" id="res"></div></div></div>
 <aside class="panel right" id="cart" aria-label="Cart"><div class="ph"><b>Your cart</b><button class="ic" type="button" data-close aria-label="Close cart">${I.x}</button></div><div id="cartbody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></aside>
-<div class="pop" id="signup" role="dialog" aria-modal="true" aria-labelledby="poph"><div class="box"><img src="img/ig/s4.webp" alt=""><div class="t"><button class="ic x" type="button" data-close aria-label="Close">${I.x}</button><p class="eyebrow">Join the Jota list</p><h2 id="poph" class="d2">10% off your first pair</h2><p>New frames and offers, about twice a month.</p><form onsubmit="this.innerHTML='<p class=d3>Check your inbox. Your 10% code is on its way.</p>';return false"><label class="sr" for="pe">Email</label><input id="pe" type="email" required placeholder="Email address"><button class="btn block" type="submit">Get my 10%</button></form><button class="nt" type="button" data-close>No thanks</button></div></div></div>`;
+<div class="pop" id="signup" role="dialog" aria-modal="true" aria-labelledby="poph"><div class="box"><img src="img/p/l08.webp" alt="" style="object-position:50% 25%"><div class="t"><button class="ic x" type="button" data-close aria-label="Close">${I.x}</button><p class="eyebrow">Join the Jota list</p><h2 id="poph" class="d2">10% off your first pair</h2><p>New frames and offers, about twice a month.</p><form onsubmit="this.innerHTML='<p class=d3>Check your inbox. Your 10% code is on its way.</p>';return false"><label class="sr" for="pe">Email</label><input id="pe" type="email" required placeholder="Email address"><button class="btn block" type="submit">Get my 10%</button></form><button class="nt" type="button" data-close>No thanks</button></div></div></div>`;
 }
 function footer(){
   const col=(h,l)=>`<div><h4>${h}</h4><ul>${l.map(([u,t])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`;
@@ -112,7 +112,7 @@ function footer(){
 <div><p class="ftl">Classic sunglasses in five shapes, named for the BC coast.</p><form class="fj" onsubmit="this.innerHTML='<p>Thanks. Your 10% code is on its way.</p>';return false"><label for="fe">10% off your first pair</label><div><input id="fe" type="email" required placeholder="Email address"><button class="btn light" type="submit">Join</button></div></form></div>
 ${col('Shop',[['shop.html','All sunglasses'],['shop.html?c=new','New'],['shop.html?c=best','Best sellers'],['gift.html','Gift card']])}
 ${col('Shapes',Object.entries(SHAPES).map(([k,s])=>[`shop.html?shape=${k}`,s.name]))}
-${col('Help',[['help.html#shipping','Shipping'],['help.html#returns','Returns and exchanges'],['help.html#payments','Payments'],['help.html#contact','Contact us']])}
+${col('Help',[['help.html#shipping','Shipping'],['help.html#returns','Exchanges'],['help.html#payments','Payments'],['help.html#contact','Contact us']])}
 ${col('Jota',[['story.html','Our story'],['fit.html','Find your shape']])}
 </div><img class="big" src="img/brand/jota-logo-seashell.svg" alt="Jota" width="1200" height="160"><div class="base"><span>&copy; 2026 Jota Eyewear Inc.</span><div class="pay" aria-label="We accept"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>SHOP PAY</span><span>PAYPAL</span></div></div></div></footer>`;
 }
@@ -130,11 +130,11 @@ function drawCart(){
   const ups=FR.filter(f=>!inCart.includes(f.id)).sort((a,b)=>(shapes.includes(a.shape)?1:0)-(shapes.includes(b.shape)?1:0)||(b.face?1:0)-(a.face?1:0)).slice(0,6);
   el.innerHTML=`${T.pairs%2?`<p class="offer">${offerLine(T)}</p>`:''}<div class="meter">${left>0?`Add <b>${money(left)}</b> more for free shipping`:`<b>You have free shipping</b>`}<div class="bar"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div></div>
 <ul class="lines">${c.map(x=>{const f=fr(x.id);return `<li class="line"><img src="${f.img||'img/f/'+f.id+'.webp'}" alt=""><div><b>${f.name}</b><span class="sub">${f.sub||SHAPES[f.shape].name}</span><br><span class="qty"><button type="button" data-q="${f.id}" data-d="-1" aria-label="Remove one">&minus;</button><span>${x.q}</span><button type="button" data-q="${f.id}" data-d="1" aria-label="Add one">+</button></span></div><div class="pr">${money(f.price*x.q)}<button class="rm" type="button" data-q="${f.id}" data-d="-${x.q}">Remove</button></div></li>`}).join('')}</ul>
-<div class="upsell"><h3>Pairs well with</h3><div class="row">${ups.map(f=>`<div class="mini"><a href="product.html?id=${f.id}"><img src="img/f/${f.id}.webp" alt="" loading="lazy"></a><b>${f.name}</b><div class="r"><span>${money(f.price)}</span></div></div>`).join('')}</div></div>
+<div class="upsell"><h3>Pairs well with</h3><div class="row">${ups.map(f=>`<div class="mini"><a href="product.html?id=${f.id}"><img src="img/f/${f.id}.webp" alt="" loading="lazy"></a><b>${f.name}</b><div class="r"><span>${money(f.price)}</span><button type="button" data-add="${f.id}" aria-label="Add ${f.name}">Add</button></div></div>`).join('')}</div></div>
 <div class="cfoot">${T.disc?`<div class="tot dsc"><span>Second pair half price</span><span>&minus;${money(T.disc)}</span></div>`:''}<div class="tot"><span>Subtotal</span><span>${money(sub)}</span></div><p class="small">Taxes and shipping calculated at checkout.</p><a class="btn block" href="cart.html">Check out</a></div>`;
 }
 let lastF;
-function open(p){lastF=document.activeElement;closeAll();document.body.classList.add('p-'+p);const t=p==='search'?$('#q'):$(`#${p} [data-close]`);setTimeout(()=>t&&t.focus(),60)}
+function open(p){lastF=document.activeElement;closeAll();document.body.classList.add('p-'+p);const t=p==='search'?$('#q'):$(`#${p} [data-close]`);if(p==='search')$('#q').dispatchEvent(new Event('input'));  /* best sellers show before typing (audit #19) */setTimeout(()=>t&&t.focus(),60)}
 function closeAll(){document.body.classList.remove('p-cart','p-menu','p-search','p-signup');const m=$('#mega');if(m){m.classList.remove('open');$$('[data-mega]').forEach(b=>b.setAttribute('aria-expanded','false'))}}
 function seen(id){try{const s=JSON.parse(localStorage.getItem('jota-seen')||'[]').filter(x=>x!==id);s.unshift(id);localStorage.setItem('jota-seen',JSON.stringify(s.slice(0,8)))}catch(e){}}
 function seenList(){try{return JSON.parse(localStorage.getItem('jota-seen')||'[]')}catch(e){return[]}}
@@ -145,8 +145,9 @@ function boot(active,over){
   document.body.insertAdjacentHTML('beforeend',panels());
   // mega
   const mb=$('[data-mega]'),mega=$('#mega'),hdr=$('#hdr');let mt;
-  const setM=o=>{mega.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
-  mb.addEventListener('click',()=>setM(!mega.classList.contains('open')));
+  let mAt=0;const setM=o=>{if(o&&!mega.classList.contains('open'))mAt=Date.now();mega.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+  // hover opens; a click on an open menu goes to the shop instead of shutting it (audit 8 Dec #14)
+  mb.addEventListener('click',()=>{if(mega.classList.contains('open')&&Date.now()-mAt>400)location.href='shop.html';else setM(true)});
   mb.parentElement.addEventListener('mouseenter',()=>{clearTimeout(mt);setM(true)});
   hdr.addEventListener('mouseleave',()=>{mt=setTimeout(()=>setM(false),180)});
   mega.addEventListener('mouseenter',()=>clearTimeout(mt));
@@ -155,7 +156,7 @@ function boot(active,over){
   document.addEventListener('click',e=>{const t=e.target.closest('[data-add],[data-open],[data-close],[data-q]');if(!t)return;
     if(t.dataset.add){e.preventDefault();Cart.add(t.dataset.add)}else if(t.dataset.open){open(t.dataset.open)}else if(t.hasAttribute('data-close')){closeAll();lastF&&lastF.focus()}else if(t.dataset.q){Cart.q(t.dataset.q,+t.dataset.d)}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
-  $('#q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase().replace(/^no\.?\s*/,'');const r=v?FR.filter(f=>[f.id,f.name,f.cw,SHAPES[f.shape].name,COLOURS[fcol(f)][0]].join(' ').toLowerCase().includes(v)).slice(0,6):[];
+  $('#q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase().replace(/^no\.?\s*/,'');const r=v?FR.filter(f=>[f.id,f.name,f.cw,SHAPES[f.shape].name,COLOURS[fcol(f)][0]].join(' ').toLowerCase().includes(v)).slice(0,6):FR.filter(f=>BEST.includes(f.id)).slice(0,6);
     $('#res').innerHTML=v&&!r.length?'<p class="small">No frames match. Try a name like Gastown, a colour like rose gold, or a shape like aviator.</p>':r.map(f=>`<a href="product.html?id=${f.id}"><img src="img/${f.face}.webp" alt="">${f.name} · ${SHAPES[f.shape].name}</a>`).join('')});
   drawCart();reveal();drawFav();
   // offer bar rotates every 4 s

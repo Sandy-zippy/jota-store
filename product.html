@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="jota.css">
 <style>
 /* PRODUCT */
-.crumbs{font-size:12px;letter-spacing:.08em;color:var(--mute);padding:20px 0}
+.crumbs{font-size:13px;color:var(--mute);padding:20px 0}
 .crumbs a:hover{color:var(--ink)}
 .pdp{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(30px,4vw,72px);align-items:start;padding-bottom:90px}
 /* gallery (Kits PDP): vertical thumb rail left, big stage. Person shots first, then packshots on white. No drag-to-turn (Sandy: the 3D thing looks fake). */
@@ -30,7 +30,7 @@
 .buy h1{font-size:clamp(34px,3.2vw,48px);font-weight:400;letter-spacing:.03em;text-transform:uppercase;line-height:1.1}
 .buy .pr{font-size:22px;font-weight:500;margin:12px 0 22px}
 .buy .desc{color:var(--ink-2);max-width:46ch;margin-bottom:28px}
-.buy .offer{margin:0 0 22px;background:#fff;padding:12px 16px;font-size:14px;color:var(--ink-2)}  /* Kits audit: offer flag above Add to cart */
+.buy .offer{margin:0 0 22px;background:none;border:0;border-radius:0;padding:0;font-size:14px;color:var(--ink-2)}  /* Kits audit: offer flag above Add to cart */
 .lbl{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between}
 .lbl span,.lbl a{font-weight:500;letter-spacing:.06em;text-transform:none;color:var(--mute)}
 .lbl a{text-decoration:underline;text-underline-offset:3px}
@@ -38,12 +38,13 @@
 .sibs a{background:var(--photo);aspect-ratio:1.25;border:1.5px solid transparent;overflow:hidden;transition:border-color .2s}
 .sibs a img{width:100%;height:100%;object-fit:contain;padding:6px;mix-blend-mode:multiply}  /* cover cut the frames off: judge 7 Dec */
 .sibs a:hover{border-color:var(--line)}
+.sibs{margin-bottom:14px}.sibl{margin-bottom:26px}.sibl .link{font-size:12px}
 .sibs a[aria-current]{border-color:var(--ink)}
-.shiprow{background:var(--mint-2);padding:14px 16px;font-size:13px;margin-bottom:14px}
+.shiprow{padding:0;font-size:13px;margin-bottom:14px}
 .shiprow .bar{height:4px;background:var(--cream);margin-top:9px;border-radius:2px;overflow:hidden}
 .shiprow .bar i{display:block;height:100%;background:var(--deep)}
-.atc{display:grid;grid-template-columns:120px 1fr;gap:10px}
-.qsel{display:grid;grid-template-columns:1fr 1fr 1fr;border:1.5px solid var(--ink);height:56px}
+.atc{display:grid;grid-template-columns:140px 1fr;gap:10px}
+.qsel{display:grid;grid-template-columns:1fr 1fr 1fr;border:1.5px solid var(--ink);border-radius:999px;height:56px}
 .qsel button{border:0;background:none;cursor:pointer;font-size:18px}
 .qsel span{display:grid;place-items:center;font-weight:500}
 .atc .btn{min-height:56px}
@@ -51,8 +52,7 @@
 .buy .express span{height:50px}
 .more-pay{font-size:12px;color:var(--mute);text-align:center;margin:10px 0 30px}
 .perks{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.perks li{padding:16px 8px;text-align:center;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;display:grid;justify-items:center;gap:8px}
-.perks li+li{border-left:1px solid var(--line)}
+.perks li{padding:16px 6px;text-align:center;font-size:13px;color:var(--ink-2);display:grid;justify-items:center;align-content:start;gap:8px}
 .perks svg{width:22px;height:22px;fill:none;stroke:var(--teal);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .acc{margin-top:8px}
 .acc details{border-bottom:1px solid var(--line)}
@@ -66,7 +66,7 @@
 .acc dd{margin:0}
 .acc ul{margin:0;padding-left:18px}
 /* on-face split */
-.onface{background:var(--stone);padding:clamp(70px,7vw,110px) 0}
+.onface{background:var(--cream);border-top:1px solid var(--line);padding:clamp(70px,7vw,110px) 0}
 .onface .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px);align-items:center}
 .onface .p{margin:0;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden}
 .onface .p img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -77,17 +77,17 @@
 /* pairs well + recently viewed */
 .sec{padding:clamp(70px,7vw,110px) 0}
 .hgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.pair{background:var(--stone);padding:6px 16px;font-size:13px;margin-bottom:38px;display:flex;align-items:center;gap:12px}
+.pair{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:13px;margin-bottom:38px;display:flex;align-items:center;gap:12px}
 /* fit strip */
-.fits{background:var(--mint)}
-.fits .in{display:grid;grid-template-columns:1fr;gap:28px;align-items:start;padding-top:64px;padding-bottom:64px}
+.fits{background:var(--cream);border-top:1px solid var(--line)}
+.fits .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:start;padding-top:64px;padding-bottom:64px}
 .fits ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .fits li{border-top:1px solid var(--line);padding-top:16px}  /* plain columns, no template cards (judge r21) */
 .fits li b{display:block;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;margin:12px 0 6px}
 .fits li span{font-size:14px;color:var(--ink-2)}
 .fits li i{display:none}
 /* faq */
-.faq .in{display:block}.faq .acc{max-width:820px}.faq .in .sh{margin-bottom:24px}
+.faq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,4vw,72px);align-items:start}.faq .acc{max-width:none;margin-top:0}
 .faq .acc summary{font-size:17px;font-weight:500;letter-spacing:0;text-transform:none;padding:22px 0}  /* one column, home FAQ style (judge r21) */
 /* sticky mobile add */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--cream);border-top:1px solid var(--line);padding:10px 16px;display:none;align-items:center;gap:12px;transform:translateY(110%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
@@ -99,7 +99,8 @@
 @media (max-width:1100px){
   .pdp{grid-template-columns:1fr;gap:26px}
   .gal{max-width:760px;position:static;grid-template-columns:1fr}
-  .gal .thumbs{order:2;grid-template-columns:repeat(4,64px);justify-content:center}
+  .gal .thumbs{order:2;grid-template-columns:repeat(4,64px);justify-content:start}
+  .pdp{padding-bottom:24px}
   .buy{position:static}
   .gmore{display:none}
   .gdots{display:flex;justify-content:center;gap:8px;margin-top:12px}
@@ -118,7 +119,7 @@
 .favb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;min-height:50px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font:500 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .favb svg{width:18px;height:18px;fill:none;stroke:var(--kelp);stroke-width:1.6}
 .favb[aria-pressed=true] svg{fill:var(--kelp)}
-.ups2{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 26px;background:#fff}
+.ups2{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin:0 0 26px;background:none}
 .ups2 h3{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
 .ups2>p{font-size:13px;color:var(--mute);margin-bottom:12px}
 .ups2 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -127,10 +128,10 @@
 .ups2 li b{display:block;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
 .ups2 li span{font-size:13px;color:var(--mute)}
 .ups2 li s{color:var(--mute);margin-right:6px}
-.ups2 button{height:36px;padding:0 16px;border-radius:999px;border:1.5px solid var(--kelp);background:none;color:var(--kelp);font:500 11px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.ups2 button{height:40px;padding:0 18px;border-radius:999px;border:1.5px solid var(--kelp);background:none;color:var(--kelp);font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .ups2 button:hover{background:var(--kelp);color:var(--seashell)}
 .revs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.revs li{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;align-content:start}
+.revs li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:grid;gap:10px;align-content:start}
 .revs .st{color:var(--kelp);letter-spacing:.12em}
 .revs b{font-size:15px;font-weight:500}
 .revs p{color:var(--ink-2);font-size:15px}
@@ -159,8 +160,9 @@
     <button class="favb" type="button" data-fav="" id="favb"></button>
     <p class="more-pay">Visa, Mastercard, Amex, Shop Pay and PayPal accepted</p>
     <div class="ups2" id="ups2"></div>
-    <p class="lbl"><b style="font-weight:500">More in <b id="sibn" style="font-weight:500"></b></b><a id="sibc"></a></p>
+    <p class="lbl"><b style="font-weight:500">More in <b id="sibn" style="font-weight:500"></b></b></p>
     <div class="sibs" id="sibs"></div>
+    <p class="sibl"><a class="link" id="sibc"></a></p>
     <div class="shiprow" id="ship"></div>
     <ul class="perks">
       <li><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>Free shipping over $150</li>
@@ -197,7 +199,7 @@
 </div></section>
 
 <section class="fits"><div class="wrap in">
-  <div><h2 class="d3" id="fith"></h2><a class="link" href="fit.html" style="margin-top:22px">Full fit guide <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  <div><h2 class="d2">How to pick a frame that fits</h2><a class="link" href="fit.html" style="margin-top:22px;padding-top:12px">Full fit guide <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   <ol><li><i>01</i><b>Know your face</b><span>Oval, round, square or heart. Look straight into a mirror and trace the outline.</span></li><li><i>02</i><b>Balance it</b><span>Pick a frame that contrasts your face: angles for soft faces, curves for strong ones.</span></li><li><i>03</i><b>Check the width</b><span>The frame should be about as wide as your face, not wider.</span></li></ol>
 </div></section>
 
@@ -226,19 +228,21 @@ const f=fr(id),S=SHAPES[f.shape];
 document.title=`${f.name} ${S.name} Sunglasses | Jota Eyewear`;
 $('#crumbs').innerHTML=`<a href="index.html">Home</a> / <a href="shop.html">Sunglasses</a> / <a href="shop.html?shape=${f.shape}">${S.name}</a> / ${f.name}`;
 const flag='';
-$("#eb").innerHTML=`${S.name} · <i class="sw" style="--sw:${swc(f.cw)}"></i>${f.cw}`;
+$("#eb").innerHTML=`${S.name}<i class="sw" style="--sw:${swc(f.cw)}"></i>${f.cw}`;
 $('#nm').textContent=f.name;$('#pr').textContent=money(f.price);
 const D={aviator:'A classic teardrop aviator with a double bridge and dark lenses. The shape that never leaves.',square:'Clean, straight lines in a square frame. Easy to wear, every day.',bold:'A thick, confident front that makes a statement without trying.',round:'Soft round lenses that balance strong features.',geometric:'Hexagon lenses on angled metal. Classic shape, modern edge.'};
 $('#desc').textContent=f.d;
 // gallery: on face, wider person shot, front, angle (person first, Sandy 8 Dec)
-const V=[{src:`img/${f.face}.webp`,a:`Person wearing the ${f.name}`},{src:`img/${f.life}.webp`,a:`Out on the coast in the ${f.name}`},{src:`img/f/${id}.webp`,a:`${f.name} front view`,pk:1},{src:`img/s/${id}.webp`,a:`${f.name} angled view`,pk:1}];
+const V=[{src:`img/${f.face}.webp`,a:`Person wearing the ${f.name}`},...(id==='017'?[]:[{src:`img/${f.life}.webp`,a:`Out on the coast in the ${f.name}`}]),{src:`img/f/${id}.webp`,a:`${f.name} front view`,pk:1},{src:`img/s/${id}.webp`,a:`${f.name} angled view`,pk:1}];
 $('#stage').innerHTML=V.map((v,i)=>`<img class="${v.pk?'pk':''}${i?'':' on'}" src="${v.src}" alt="${v.a}"${i?' loading="lazy"':''}>`).join('');
 $('#thumbs').innerHTML=V.map((v,i)=>`<button type="button" class="${v.pk?'pk':''}" aria-pressed="${!i}" aria-label="Show photo ${i+1} of ${V.length}" data-v="${i}"><img src="${v.src}" alt=""></button>`).join('');
 const show=i=>{$$('#stage img').forEach((m,k)=>m.classList.toggle('on',k===i));$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===i))};
 $$('[data-v]').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.v)));
 // siblings
 $('#sibn').textContent=S.name;$('#sibc').textContent='See all '+S.ids.length;$('#sibc').href='shop.html?shape='+f.shape;
-const OT=S.ids.filter(x=>x!==id),SN=OT.length>5?OT.length-OT.length%5:OT.length;  // other frames only, full rows: judge 7 Dec saw 5+5+1
+// this frame plus its shape mates, full rows of 5 only (audit #43); fewer than 5 = one row sized to fit
+const OT=[id,...S.ids.filter(x=>x!==id)],SN=OT.length>5?OT.length-OT.length%5:OT.length;
+$('#sibs').style.gridTemplateColumns=`repeat(${Math.min(5,SN)},minmax(0,${SN<5?'96px':'1fr'}))`;
 $('#sibs').innerHTML=OT.slice(0,SN).map(x=>`<a href="product.html?id=${x}"${x===id?' aria-current="true"':''} aria-label="${fr(x).name}"><img src="img/f/${x}.webp" alt="" loading="lazy"></a>`).join('');
 // details
 $('#dl').innerHTML=`<dt>Frame</dt><dd>${f.cw.split(' / ')[0]}</dd><dt>Lenses</dt><dd>${f.cw.split(' / ')[1]}</dd><dt>Shape</dt><dd>${S.name}</dd><dt>Price</dt><dd>${money(f.price)}</dd>`;
@@ -250,19 +254,21 @@ $('#add').onclick=()=>addN(qty);$('#stadd').onclick=()=>addN(1);
 // shipping meter on page (reflects cart)
 function shipRow(){const sub=Cart.get().reduce((a,x)=>a+x.q*fr(x.id).price,0)+f.price,left=FREE-sub;$('#ship').innerHTML=(left>0?`With this pair you are <b>${money(left)}</b> away from free shipping`:'<b>This pair gets you free shipping</b>')+`<div class="bar"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div>`}
 // cross-sell: same shape first, then one from each other shape
-const like=S.ids.filter(x=>x!==id).slice(0,4);for(const x of FR)if(like.length<4&&x.id!==id&&!like.includes(x.id))like.push(x.id);
+const others=Object.keys(SHAPES).filter(k=>k!==f.shape);
+const pairs=others.map(k=>fr(SHAPES[k].ids[0])),ups=others.map(k=>fr(SHAPES[k].ids[1]||SHAPES[k].ids[0])).filter(p=>!pairs.includes(p)).slice(0,3);
+const used=new Set([id,...pairs.map(p=>p.id),...ups.map(p=>p.id)]);
+const like=S.ids.filter(x=>!used.has(x)).slice(0,4);const same=like.length;for(const x of FR)if(like.length<4&&!used.has(x.id)&&!like.includes(x.id))like.push(x.id);
 $('#like').innerHTML=like.map(x=>card(fr(x))).join('');
-$('#likenote').textContent=`More ${S.name.toLowerCase()} frames, all ${money(PRICE)}.`;
-const pairs=Object.keys(SHAPES).filter(k=>k!==f.shape).map(k=>fr(SHAPES[k].ids[0]));
+$('#likenote').textContent=same>=4?`More ${S.name.toLowerCase()} frames, all ${money(PRICE)}.`:same?`More ${S.name.toLowerCase()} frames and close picks, all ${money(PRICE)}.`:`Frames people pick next, all ${money(PRICE)}.`;
 $('#pairs').innerHTML=pairs.map(p=>card(p,{flag:''})).join('');
 $('#pairnote').textContent='A different shape for a different day. The second pair is 50% off.';
 // upsell in the buy box: second pair half price, quick add
-$('#ups2').innerHTML=`<h3>Add a second pair, 50% off</h3><p>Taken off in the cart. No code needed.</p><ul>${pairs.slice(0,3).map(p=>`<li><a href="product.html?id=${p.id}"><img src="img/${p.face}.webp" alt="" loading="lazy"></a><div><b>${p.name}</b><span><s>${money(p.price)}</s>${money(p.price*HALF)}</span></div><button type="button" data-add="${p.id}">Add</button></li>`).join('')}</ul>`;
+$('#ups2').innerHTML=`<h3>Add a second pair, 50% off</h3><p>Taken off in the cart. No code needed.</p><ul>${ups.map(p=>`<li><a href="product.html?id=${p.id}"><img src="img/${p.face}.webp" alt="" loading="lazy"></a><div><b>${p.name}</b><span><s>${money(p.price)}</s>${money(p.price*HALF)}</span></div><button type="button" data-add="${p.id}">Add</button></li>`).join('')}</ul>`;
 // favourites
 const fb=$('#favb');fb.dataset.fav=id;fb.innerHTML=`${I.heart}<span>Add to favourites</span>`;
 // sample reviews: labelled samples, no counts, no dates, no names
 const RV=[['Easy to wear','Sits well on my nose and goes with everything I own.'],['Second pair deal','Bought two with the second at 50% off. One lives in the car now.'],['Looks like the photos','The colour is the same in real life as on the site.']];
-$('#revs').innerHTML=RV.map(([t,b])=>`<li><span class="st" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>${t}</b><p>${b}</p><small>Sample review · ${f.name}</small></li>`).join('');
+$('#revs').innerHTML=RV.map(([t,b])=>`<li><span class="st" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>${t}</b><p>${b}</p><small>Sample review</small></li>`).join('');
 // recently viewed
 let rv=seenList().filter(x=>x!==id&&fr(x)).slice(0,4);if(rv.length===3)rv=rv.slice(0,2);
 if(rv.length){$('#rvsec').hidden=false;$('#rv').innerHTML=rv.map(x=>card(fr(x),{flag:''})).join('')}

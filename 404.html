@@ -11,7 +11,7 @@
 /* 404 */
 .nf .ph{background:var(--photo);display:grid;place-items:center}
 .nf .ph img{width:78%;height:auto;object-fit:contain;filter:drop-shadow(0 22px 20px rgba(0,0,0,.2))}
-.nf .row{display:flex;gap:10px;flex-wrap:wrap}
+.nf .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px}.nf .row .btn{padding:0 12px}  /* 2 even rows of 3, no orphans (audit #73) */
 </style>
 </head>
 <body>

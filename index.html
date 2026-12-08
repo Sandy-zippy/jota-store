@@ -11,8 +11,8 @@
 /* Home, in Kits order (audit 8 Dec): offer hero, trust band, shop by shape, trending tabs, on-face row, promise row, fit, reviews, FAQ, email.
    Locked guide: Seashell base, Kelp text and bands, Seafoam and Aqua only as tags and dots. No text on photos. Rows symmetric, no rails. */
 .sec{padding:clamp(64px,7vw,112px) 0}
-.white{background:#fff}
-.hero .ph{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);overflow:hidden;height:clamp(300px,calc(100svh - 480px),600px)}
+.white{background:var(--cream);border-top:1px solid var(--line)}
+.hero .ph{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);overflow:hidden;height:clamp(260px,calc(100svh - 520px),560px)}  /* short enough that the buttons sit on the first screen (audit #20) */
 .hero .ph img{width:100%;height:100%;min-height:0;object-fit:cover}
 .hero .ph img:first-child{object-position:50% 28%}.hero .ph img:last-child{object-position:50% 34%}
 .hero .t{padding-top:clamp(28px,3vw,44px);padding-bottom:clamp(36px,4vw,56px)}
@@ -38,7 +38,7 @@
 .tabs button{height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--kelp);background:transparent;color:var(--kelp);font:500 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--kelp);color:var(--seashell)}
 .seen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.seen img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+.seen img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:16px}
 .seen p{margin-top:12px;display:flex;justify-content:space-between;gap:10px;font-size:14px}
 .seen p b{font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
 .seen p span{color:var(--mute)}
@@ -47,7 +47,7 @@
 .prom svg{width:28px;height:28px;fill:none;stroke:var(--kelp);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
 .prom h3{font-size:20px;font-weight:450;margin-bottom:8px}
 .prom p{color:var(--ink-2);font-size:15px}
-.fitg{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,4vw,64px);align-items:center}
+.fitg{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,4vw,64px);align-items:start}
 .faces{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
 .faces button{background:#fff;border-radius:16px;border:1px solid var(--line);padding:22px 18px;cursor:pointer;display:grid;grid-template-columns:44px 1fr;gap:4px 16px;align-items:center;text-align:left;transition:border-color .2s;font:inherit;color:inherit}
 .faces button svg{grid-row:span 2;width:40px;height:48px;fill:none;stroke:var(--kelp);stroke-width:1.6}
@@ -64,8 +64,9 @@
 .revs q{font-size:17px;line-height:1.55;quotes:none}
 .revs .by{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
 .revs .by a{color:var(--kelp);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:12px}
-.faqg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,72px);align-items:start}
-.faqg figure{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:4/5}
+.faqg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,72px);align-items:stretch}
+.faqg figure{margin:0;border-radius:16px;overflow:hidden;min-height:100%}  /* photo ends with the FAQ list (audit #27) */
+.faqg figure img{object-position:50% 15%}
 .faqg figure img{width:100%;height:100%;object-fit:cover}
 .acc details{border-bottom:1px solid var(--line)}
 .acc details:first-child{border-top:1px solid var(--line)}
@@ -90,31 +91,33 @@
   .faqg figure{display:none}
   .trust ul{grid-template-columns:repeat(2,1fr)}.trust li{justify-content:flex-start}
   .prom{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .revs{grid-template-columns:1fr}
+  .seen p{flex-direction:column;gap:0}
 }
 @media (max-width:640px){
   .hero .ph{grid-template-columns:1fr;height:auto}.hero .ph img:last-child{display:none}.hero .ph img:first-child{aspect-ratio:5/4}
   .ctas .btn{flex:1 1 100%}
-  .trust li{font-size:11px;letter-spacing:.08em;gap:8px}
+  .trust li{font-size:12px;letter-spacing:.06em;gap:8px}
   .shapes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shapes a{padding:12px 14px 14px}.shapes b{font-size:16px}.shapes small{grid-column:1/-1;justify-self:start}
   .hgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 10px}
   .seen{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.seen p{flex-direction:column;gap:0}
   .prom{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
   .faces button{padding:16px 12px;grid-template-columns:32px 1fr;gap:2px 10px}.faces button svg{width:30px;height:36px}
-  .fitres .pgrid{gap:8px}.fitres .pc .shape{display:none}.fitres .pc .meta{flex-direction:column;gap:0}.fitres .pc h3,.fitres .pc .price{font-size:11px}
+  .fitres .pgrid{gap:8px}.fitres .pc .shape{display:none}.fitres .pc .meta{flex-direction:column;gap:0}.fitres .pc h3,.fitres .pc .price{font-size:12px}
   .mail form{flex-direction:column}.mail input{flex:none}
 }
 
 /* 8 Dec fixes from the Kits bug list (#5-#23) */
 .shapes{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.shapes a{grid-template-columns:1fr;justify-items:center;text-align:center;padding:14px 12px 16px;gap:8px;border-radius:14px}
-.shapes img{aspect-ratio:1.6}
+.shapes a{grid-template-columns:1fr;justify-items:center;align-content:start;text-align:center;padding:14px 12px 16px;gap:8px;border-radius:14px}
+.shapes b{white-space:nowrap}
+.shapes img{aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:8px}  /* every tile an on-face photo, same scale (audit #23) */
 .shapes b{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 .shapes b small{display:inline;margin-left:6px;font-size:12px;letter-spacing:.04em;text-transform:none;color:var(--mute);font-weight:400}
 .shapes .allp img{object-fit:cover;object-position:50% 22%;border-radius:8px}
-.seen p a{color:var(--kelp);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
-.prom{text-align:center;align-items:start}
-.prom li{background:none;border:0;padding:0 8px;display:grid;justify-items:center;align-content:start;gap:8px}
+.seen p a{color:var(--kelp);font-size:13px;padding:8px 0;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+.prom{text-align:left;align-items:start}  /* items on the heading's left edge (audit #25; headings never centred, Sandy 6 Dec) */
+.prom li{background:none;border:0;padding:0;display:grid;justify-items:start;align-content:start;gap:8px}
 .prom .ico{width:64px;height:64px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;margin-bottom:6px}
 .prom svg{margin:0}
 .prom h3{margin:0}
@@ -138,7 +141,7 @@
   .guides{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
-  .shapes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.shapes a{padding:10px 6px 12px}.shapes b{font-size:11px;letter-spacing:.08em}.shapes b small{display:block;margin:2px 0 0}
+  .shapes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.shapes a{padding:10px 6px 12px}.shapes b{font-size:12px;letter-spacing:.08em}.shapes b small{display:block;margin:2px 0 0}
   .camp{grid-template-columns:1fr}
   .prom{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
 }
@@ -147,7 +150,7 @@
 <body>
 <main id="main">
 <section class="hero">
-  <div class="ph"><img src="img/ig/s1.webp" alt="Woman on the Kits seawall wearing the Kits aviator" fetchpriority="high" data-face=".25,.12,.75,.55"><img src="img/ig/s4.webp" alt="Woman on a patio wearing the Steveston aviator in rose gold"></div>
+  <div class="ph"><img src="img/ig/s1.webp" alt="Woman on the Kits seawall wearing the Kits aviator" fetchpriority="high" data-face=".25,.12,.75,.55"><img src="img/ig/s4.webp" alt="Woman on a patio wearing the Steveston aviator in rose gold" style="object-position:50% 17%"></div>
   <div class="wrap t">
     <div><p class="tag"><i></i>Second pair 50% off</p><h1 class="d1">Every frame $49.</h1></div>
     <div><p class="lede">Twenty-six classic sunglasses in five shapes, each named for a place on the BC coast. Buy two and save on the second.</p>
@@ -182,7 +185,7 @@
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="camp rv">
     <a href="shop.html?shape=aviator"><div class="ph"><img src="img/p/l018.webp" alt="Person wearing an aviator from the range" loading="lazy"></div><h3>Aviators, eleven ways</h3><span>Shop aviators</span></a>
-    <a href="shop.html?shape=square"><div class="ph"><img src="img/p/l020.webp" alt="Person wearing a square frame from the range" loading="lazy"></div><h3>Square frames for every day</h3><span>Shop square</span></a>
+    <a href="shop.html?shape=square"><div class="ph"><img src="img/p/l022.webp" alt="Person wearing the Yaletown square frame" loading="lazy" style="object-position:50% 15%"></div><h3>Square frames for every day</h3><span>Shop square</span></a>
   </div>
 </div></section>
 
@@ -200,10 +203,10 @@
   <div class="sh rv"><h2 class="d2">Not sure what suits you?</h2><p>Pick your face shape and see frames that suit it.</p></div>
   <div class="fitg">
     <div class="faces rv" role="group" aria-label="Face shape" id="faces">
-      <button type="button" aria-pressed="true" data-face="oval"><svg viewBox="0 0 38 46"><ellipse cx="19" cy="23" rx="14" ry="20"/></svg><b>Oval</b><small>Most shapes work</small></button>
-      <button type="button" aria-pressed="false" data-face="round"><svg viewBox="0 0 38 46"><circle cx="19" cy="23" r="17"/></svg><b>Round</b><small>Try square or bold</small></button>
-      <button type="button" aria-pressed="false" data-face="square"><svg viewBox="0 0 38 46"><rect x="3" y="5" width="32" height="36" rx="6"/></svg><b>Square</b><small>Try round or aviator</small></button>
-      <button type="button" aria-pressed="false" data-face="heart"><svg viewBox="0 0 38 46"><path d="M3 9c5-5 11-4 16 0 5-4 11-5 16 0 0 14-8 27-16 33C11 36 3 23 3 9z"/></svg><b>Heart</b><small>Try aviator or round</small></button>
+      <button type="button" aria-pressed="true" data-face="oval"><svg viewBox="0 0 38 46"><ellipse cx="19" cy="23" rx="14" ry="20"/></svg><b>Oval</b><small>Most shapes</small></button>
+      <button type="button" aria-pressed="false" data-face="round"><svg viewBox="0 0 38 46"><circle cx="19" cy="23" r="17"/></svg><b>Round</b><small>Square or bold</small></button>
+      <button type="button" aria-pressed="false" data-face="square"><svg viewBox="0 0 38 46"><rect x="3" y="5" width="32" height="36" rx="6"/></svg><b>Square</b><small>Round or aviator</small></button>
+      <button type="button" aria-pressed="false" data-face="heart"><svg viewBox="0 0 38 46"><path d="M3 9c5-5 11-4 16 0 5-4 11-5 16 0 0 14-8 27-16 33C11 36 3 23 3 9z"/></svg><b>Heart</b><small>Aviator or round</small></button>
     </div>
     <div class="fitres rv" id="fitres" aria-live="polite"></div>
   </div>
@@ -239,19 +242,15 @@
     <details><summary>What if the frame is not right?</summary><div class="b">You have thirty days to swap a frame that is not right. Send us a message from the <a href="help.html">help page</a> with your order number.</div></details>
     <details><summary>Can I give a pair as a gift?</summary><div class="b">Yes. A <a href="gift.html">gift card</a> from $25 to $150 arrives by email, and they pick the frame.</div></details>
   </div>
-  <figure><img src="img/ig/s5.webp" alt="Friends on the beach, one wearing the Tofino aviator" loading="lazy"></figure></div>
+  <figure><img src="img/ig/s5c.webp" alt="Person wearing the Tofino aviator" loading="lazy"></figure></div>
 </div></section>
 
-<section class="mail"><div class="wrap in">
-  <div class="rv"><h2 class="d2">10% off your first pair</h2><p>Join the Jota list for new frames and offers. Your code arrives by email.</p></div>
-  <div class="rv"><form id="mailf"><label class="sr" for="em">Email address</label><input id="em" type="email" required placeholder="Your email address" autocomplete="email"><button class="btn light" type="submit">Get my 10%</button></form><p class="small">About twice a month. Unsubscribe any time.</p></div>
-</div></section>
 </main>
 <div id="ftr"></div>
 <script src="jota.js"></script>
 <script>
 boot('',false);
-$('#shapelist').innerHTML=Object.entries(SHAPES).map(([k,s])=>`<li><a href="shop.html?shape=${k}"><img src="img/s/${s.tile}.webp" alt="" loading="lazy"><b>${s.name}<small>${s.ids.length}</small></b></a></li>`).join('')+`<li><a class="allp" href="shop.html"><img src="img/p/l023.webp" alt="" loading="lazy"><b>All ${FR.length}</b></a></li>`;
+$('#shapelist').innerHTML=Object.entries(SHAPES).map(([k,s])=>`<li><a href="shop.html?shape=${k}"><img src="img/${({aviator:"p/f07",square:"p/f020",bold:"p/l021",round:"p/l019",geometric:"p/l024"})[k]}.webp" alt="" loading="lazy"><b>${s.name}<small>${s.ids.length}</small></b></a></li>`).join('')+`<li><a href="shop.html"><img src="img/p/l023.webp" alt="" loading="lazy"><b>All ${FR.length}</b></a></li>`;
 const T={best:BEST,new:NEW};
 const drawT=k=>{$('#trend').innerHTML=T[k].map(id=>card(fr(id),{flag:''})).join('');$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));drawFav()};
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>drawT(b.dataset.t)));drawT('best');
@@ -262,7 +261,6 @@ const FIT={oval:[['015','08','011'],'<b>Oval faces suit almost every shape.</b> 
  heart:[['06','018','019'],'Frames wider at the bottom balance the brow. Try <b>aviator and round</b>.']};
 const drawFit=k=>{$('#fitres').innerHTML=`<p class="why">${FIT[k][1]}</p><ul class="pgrid">${FIT[k][0].map(id=>card(fr(id),{flag:''})).join('')}</ul>`;$$('#faces button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.face===k));drawFav()};
 $$('#faces button').forEach(b=>b.addEventListener('click',()=>drawFit(b.dataset.face)));drawFit('oval');
-$('#mailf').addEventListener('submit',e=>{e.preventDefault();e.target.outerHTML='<p class="ok">Thanks. Your 10% code is on its way.</p>'});
 reveal();
 </script>
 </body>

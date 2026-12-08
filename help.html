@@ -20,32 +20,33 @@
 .tiles b{font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
 .tiles span{font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
 .hbody{padding:clamp(64px,7vw,100px) 0 90px}
-.hgrid{display:grid;grid-template-columns:240px 1fr;gap:clamp(30px,5vw,90px);align-items:start}
-.toc{position:sticky;top:96px;display:grid;gap:4px}
+.hgrid{display:grid;grid-template-columns:1fr}.hgrid>*{max-width:860px}  /* one left edge with the title and tiles; the tiles are the contents (audit #67) */
+.toc{display:none}
 .toc a{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:10px 0;border-bottom:1px solid var(--line);color:var(--mute);transition:color .2s}
 .toc a:hover,.toc a.on{color:var(--ink)}
 .blk{scroll-margin-top:110px;padding-bottom:64px;margin-bottom:64px;border-bottom:1px solid var(--line)}
 .blk:last-child{border:0;margin:0;padding:0}
 .blk h2{margin-bottom:22px}
 .blk p{color:var(--ink-2);max-width:62ch}
+.blk .acc details:last-child{border-bottom:0}  /* no double rule before the next section (audit #68) */
 .blk p+p{margin-top:12px}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
-.facts div{background:var(--mint-2);padding:20px;border-radius:14px}
+.facts div{background:#fff;border:1px solid var(--line);padding:20px;border-radius:14px}
 .facts b{display:block;font-size:22px;font-weight:500;letter-spacing:.02em;margin-bottom:4px}
-.facts span{font-size:13px;color:var(--ink-2)}
+.facts span{font-size:14px;color:var(--ink-2)}
 .how{list-style:none;padding:0;margin:24px 0 0;counter-reset:h;display:grid;gap:12px;max-width:640px}
 .how li{counter-increment:h;display:grid;grid-template-columns:44px 1fr;align-items:start;gap:12px;color:var(--ink-2)}
 .how li::before{content:counter(h);width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:13px;font-weight:500}
 .paylist{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.paylist span{border:1px solid var(--line);padding:10px 16px;font-size:12px;font-weight:500;letter-spacing:.1em}
+.paylist span{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:12px;font-weight:500;letter-spacing:.1em}
 .acc details{border-bottom:1px solid var(--line)}
-.acc summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:14px;font-weight:500;letter-spacing:.04em}
+.acc summary{list-style:none;cursor:pointer;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:17px;font-weight:500}
 .acc summary::-webkit-details-marker{display:none}
 .acc summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat;transition:transform .3s var(--ease)}
 .acc details[open] summary::after{transform:rotate(45deg)}
 .acc .b{padding:0 0 22px;color:var(--ink-2)}
 /* contact */
-.cform{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;max-width:720px}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
 .cform label{display:grid;gap:8px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 .cform input,.cform select,.cform textarea{font:15px "Jost",sans-serif;border:1px solid var(--line);background:var(--cream);padding:14px;letter-spacing:0;text-transform:none;font-weight:400;border-radius:12px}
 .cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--ink)}
@@ -53,7 +54,7 @@
 .cform select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23231f20' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:14px;cursor:pointer}
 .cform textarea{min-height:150px;resize:vertical}
 .cform .err{color:#b3261e;font-size:12px;letter-spacing:.02em;text-transform:none;font-weight:500;min-height:1em}
-.sent{background:var(--mint);border-radius:var(--r);padding:28px;max-width:720px;margin-top:26px}
+.sent{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;margin-top:26px}
 .sent b{display:block;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
 .mailme{display:inline-flex;gap:10px;align-items:center;font-weight:500;margin-top:18px;border-bottom:1.5px solid var(--ink);padding-bottom:4px}
 @media (max-width:1100px){
@@ -81,7 +82,7 @@
   <nav class="toc" aria-label="On this page"><a href="#shipping">Shipping</a><a href="#returns">Exchanges</a><a href="#payments">Payments</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
   <div>
     <div class="blk" id="shipping"><h2 class="d2">Shipping</h2>
-      <div class="facts"><div><b>$150</b><span>Orders over this ship free</span></div><div><b>At checkout</b><span>Shipping cost shown before you pay on smaller orders</span></div><div><b>Updates</b><span>We email you when your order ships</span></div></div>
+      <div class="facts"><div><b>Free over $150</b><span>Orders over $150 ship free</span></div><div><b>At checkout</b><span>Shipping cost shown before you pay on smaller orders</span></div><div><b>Updates</b><span>We email you when your order ships</span></div></div>
       <p>Shipping is free on every order over $150. For smaller orders, the shipping cost is calculated at checkout from your address, so you see it before you pay.</p>
     </div>
     <div class="blk" id="returns"><h2 class="d2">Exchanges</h2>
