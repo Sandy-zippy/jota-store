@@ -13,7 +13,7 @@ const IG={'06':'ig/s1','01':'ig/s2','012':'ig/s3','07':'ig/s4','011':'ig/s5c','0
 // Second person shot: the wider ig photo where one exists, else p/l<id>.
 const FACE=Object.fromEntries(Object.values(SHAPES).flatMap(s=>s.ids).map(id=>[id,'p/f'+id]));
 const LIFE=Object.fromEntries(Object.keys(FACE).map(id=>[id,IG[id]||'p/l'+id]));
-const MORE={'01':['p/p01-2','p/p01-3','p/p01-4','p/p01-5'],'02':['p/p02-4'],'03':['p/p03-2','p/p03-4','p/p03-5','p/p03-6'],'04':['p/p04-2','p/p04-3','p/p04-4','p/p04-5'],'05':['p/p05-2','p/p05-3','p/p05-4','p/p05-5','p/p05-6'],'06':['p/p06-2','p/p06-4'],'07':['p/p07-2','p/p07-3','p/p07-5','p/p07-6'],'011':['p/p011-2','p/p011-3'],'013':['p/p013-4','p/p013-6'],'014':['p/p014-5'],'015':['p/p015-4'],'016':['p/p016-2','p/p016-3','p/p016-4'],'023':['p/p023-2']};  /* extra people per frame, AI on ChatGPT from the packshot (Sandy 8 Dec 17:45Z: 6-7 people per frame) */
+const MORE={'01':['p/p01-2','p/p01-3','p/p01-4','p/p01-5'],'02':['p/p02-4'],'03':['p/p03-2','p/p03-4','p/p03-5','p/p03-6'],'04':['p/p04-2','p/p04-3','p/p04-4','p/p04-5'],'05':['p/p05-2','p/p05-3','p/p05-4','p/p05-5','p/p05-6'],'06':['p/p06-2','p/p06-4'],'07':['p/p07-2','p/p07-3','p/p07-5','p/p07-6'],'011':['p/p011-2','p/p011-3'],'013':['p/p013-4','p/p013-6'],'014':['p/p014-5'],'015':['p/p015-4'],'016':['p/p016-2','p/p016-3','p/p016-4'],'018':['p/p018-2','p/p018-3'],'023':['p/p023-2']};  /* extra people per frame, AI on ChatGPT from the packshot (Sandy 8 Dec 17:45Z: 6-7 people per frame) */
 // Colour families for the menu and the shop filters
 const COLOURS={black:['Black','#1C1C1C'],gold:['Gold and rose gold','#C99A8C'],metal:['Gunmetal and silver','#8A8F93']};
 const fcol=f=>/^(rose|gold|black and gold|black and rose)/i.test(f.cw)?'gold':/^(gunmetal|silver|black and silver)/i.test(f.cw)?'metal':'black';
@@ -139,7 +139,10 @@ function open(p){lastF=document.activeElement;closeAll();document.body.classList
 function closeAll(){document.body.classList.remove('p-cart','p-menu','p-search','p-signup');const m=$('#mega');if(m){m.classList.remove('open');$$('[data-mega]').forEach(b=>b.setAttribute('aria-expanded','false'))}}
 function seen(id){try{const s=JSON.parse(localStorage.getItem('jota-seen')||'[]').filter(x=>x!==id);s.unshift(id);localStorage.setItem('jota-seen',JSON.stringify(s.slice(0,8)))}catch(e){}}
 function seenList(){try{return JSON.parse(localStorage.getItem('jota-seen')||'[]')}catch(e){return[]}}
-function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(el=>io.observe(el))}
+function reveal(){
+  // every page: section headings wipe up, grid items rise in turn (stagger restarts each row of 4)
+  $$('main h2, .pgrid>*, .shapes>*, .seen>*, .guides>*, .revs>*, .why4>*, .tl>*, .pil>*').forEach(el=>{if(el.closest('.rv')||el.closest('.hero,.drawer,dialog')||!el.getClientRects().length)return;el.classList.add('rv');if(el.tagName!=='H2')el.style.setProperty('--i',[...el.parentNode.children].indexOf(el)%4)});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target);setTimeout(()=>e.target.style.removeProperty('--i'),1200)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(el=>io.observe(el))}
 function boot(active,over){
   document.body.insertAdjacentHTML('afterbegin',shell(active,over));
   const f=$('#ftr');if(f)f.outerHTML=footer();

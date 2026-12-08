@@ -23,8 +23,22 @@
 .thumbs button[aria-pressed=true]{border-color:var(--ink)}
 .stage{position:relative;background:#fff;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r)}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .45s var(--ease)}
-.stage img.pk{object-fit:contain;padding:8%}
+.stage img.pk{object-fit:contain;padding:6%;background:#fff}  /* product photo fills a white stage, never a small white box on cream (Sandy 8 Dec 22:40Z) */
 .stage img.on{opacity:1}
+/* detail slide: the front packshot with callouts that draw in (Sandy 8 Dec 22:40Z: "more information related to the product"; brand book social format 1 "Callouts") */
+.stage .spec{position:absolute;inset:0;width:100%;height:100%;background:#fff;opacity:0;transition:opacity .45s var(--ease)}
+.stage .spec.on{opacity:1}
+.spec text{font-size:30px;fill:var(--ink);letter-spacing:.01em}
+.spec .st text{font-size:28px;fill:var(--mute)}
+.spec .st .n{font-size:42px;fill:var(--ink);font-weight:500;letter-spacing:.04em}
+.spec path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1}
+.spec circle{fill:var(--aqua);stroke:var(--ink);stroke-width:2.5;transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.spec .co text,.spec .st{opacity:0}
+.spec.on path{stroke-dashoffset:0;transition:stroke-dashoffset .7s var(--ease) calc(.3s + var(--k)*.15s)}
+.spec.on circle{transform:none;transition:transform .45s var(--ease) calc(.15s + var(--k)*.15s)}
+.spec.on .co text{opacity:1;transition:opacity .4s var(--ease) calc(.75s + var(--k)*.15s)}
+.spec.on .st{opacity:1;transition:opacity .5s var(--ease) .2s}
+@media (max-width:640px){.spec text{font-size:36px}.spec .st text{font-size:34px}.spec .st .n{font-size:46px}}
 /* no white boxes while photos load: warm placeholder, photo fades in (Sandy 8 Dec 22:02Z: white blurry screen on product click) */
 .thumbs button{background:var(--cream)}.thumbs button img{opacity:0;transition:opacity .35s var(--ease)}.thumbs button img.ld{opacity:1}
 .thumbs button.pk{background:#fff}
@@ -83,7 +97,7 @@
 .onface .t{display:flex;flex-direction:column}
 .onface .t h2{margin-bottom:18px}
 .onface .t .lede{margin-bottom:30px}
-.onface .t .cut{width:min(100%,340px);margin-bottom:28px;filter:drop-shadow(0 16px 14px rgba(0,0,0,.18))}
+.onface .t .cut{width:min(100%,340px);margin-bottom:28px;filter:drop-shadow(0 16px 14px rgba(25,61,64,.18))}
 /* pairs well + recently viewed */
 .sec{padding:var(--sy) 0}
 .hgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
@@ -244,13 +258,20 @@ const D={aviator:'A classic teardrop aviator with a double bridge and dark lense
 $('#desc').textContent=f.d;
 // gallery: on face, wider person shot, front, angle (person first, Sandy 8 Dec)
 // full rows only: 4 or 8 photos, extra people only when there are enough to fill the second row
-const V=[{src:`img/${f.face}.webp`,a:`Person wearing the ${f.name}`},...(id==='017'?[]:[{src:`img/${f.life}.webp`,a:`Out on the coast in the ${f.name}`}]),...((M,n)=>M.length>=n?M.slice(0,n):[])(MORE[id]||[],id==='017'?5:4).map(m=>({src:`img/${m}.webp`,a:`Another person wearing the ${f.name}`})),{src:`img/f/${id}.webp`,a:`${f.name} front view`,pk:1},{src:`img/s/${id}.webp`,a:`${f.name} angled view`,pk:1}];
+const V=[{src:`img/${f.face}.webp`,a:`Person wearing the ${f.name}`},...(id==='017'?[]:[{src:`img/${f.life}.webp`,a:`Out on the coast in the ${f.name}`}]),...((M,n)=>M.length>=n?M.slice(0,n):[])(MORE[id]||[],id==='017'?5:4).map(m=>({src:`img/${m}.webp`,a:`Another person wearing the ${f.name}`})),{src:`img/f/${id}.webp`,a:`${f.name} front view with details`,pk:1,spec:1},{src:`img/s/${id}.webp`,a:`${f.name} angled view`,pk:1}];
 // every photo loads up front (no lazy blank on click); the shown photo only swaps once the next one is decoded
 const AR='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg>';
-$('#stage').innerHTML=V.map((v,i)=>`<img class="${v.pk?'pk':''}${i?'':' on'}" src="${v.src}" alt="${v.a}"${i?'':' fetchpriority="high"'}>`).join('')+`<button type="button" class="nx p" aria-label="Previous photo"><span style="transform:scaleX(-1);display:grid">${AR}</span></button><button type="button" class="nx n" aria-label="Next photo">${AR}</button>`;
+// visible details only, from Dal's product photos (no material, size or UV claims). [bridge, top detail, front]
+const DT={'01':['Double bridge','Clipped flat top','Thin gunmetal rim'],'02':['Double bridge','Second wire at the hinge','Thin black rim'],'03':['Thin gold bridge','Gold hinge detail','Wide black front'],'04':['Keyhole bridge','Three studs at each corner','Thick black front'],'05':['Sculpted bridge','Gold bar stud','Thick black front'],'06':['Double bridge','Straight top bar','Thin black rim'],'07':['Double bridge','Rose gold top bar','Two-tone rim'],'08':['Gold double bridge','Flicked black brow','Thin gold lower rim'],'09':['Double bridge','Silver top bar','Two-tone rim'],'010':['Double bridge','Clipped flat top','Thin black rim'],'011':['Double bridge','Second wire at the hinge','Thin black rim'],'012':['Double bridge','Second wire at the hinge','Thin black rim'],'013':['Double bridge','Flat top, angled corners','Thin black rim'],'014':['Double bridge','Straight top bar','Thin gunmetal rim'],'015':['Thin bridge','Browline top edge','Gunmetal front'],'016':['Rose gold bridge','Rose gold outer wire','Thick black lens rings'],'017':['Gold double bridge','Gold outline','Thick black rims'],'018':['Double bridge','Rose gold top bar','Two-tone rim'],'019':['Keyhole bridge','Silver browbar','Silver lens rings'],'020':['Sculpted bridge','Rose gold top strip','Black front'],'021':['Keyhole bridge','Gold arrow studs','Black front'],'022':['Thin bridge','Browline top edge','Slim black front'],'023':['Thin bridge','Straight top edge','Black front'],'024':['Thin gold bridge','Gold outer frame','Thick black lens rings'],'025':['Thin bridge','Octagon lenses','Thin rose gold rim'],'026':['Thin bridge','Octagon lenses','Thin rose gold rim']};
+const SUITS={aviator:'oval, square and heart',square:'oval and round',bold:'oval and round',round:'oval, square and heart',geometric:'oval and round'};  // from the fit guide FACES map
+const P={'01':[159,155,410,289],'010':[146,143,396,271],'011':[152,150,398,282],'012':[133,133,381,260],'013':[153,152,412,274],'014':[169,167,413,295],'015':[223,181,411,290],'016':[199,119,411,262],'017':[175,111,402,270],'018':[145,145,395,272],'019':[119,128,419,263],'02':[148,146,395,279],'020':[210,175,417,293],'021':[219,167,434,276],'022':[214,192,394,249],'023':[215,173,408,274],'024':[222,142,424,275],'025':[175,136,398,261],'026':[201,133,405,266],'03':[213,170,411,284],'04':[204,139,426,276],'05':[188,134,411,271],'06':[143,144,407,276],'07':[149,159,409,291],'08':[254,172,431,295],'09':[150,150,403,287]};  // measured in each front packshot: bridge top (x450), top edge and bottom rim (x600), lens middle (x250)
+const spec=v=>{const d=DT[id]||['Bridge','Frame','Front'],ln=(f.cw.split('/')[1]||'').trim()+' lenses';
+ const q=P[id]||[175,150,420,300],Y=v=>Math.round(270+.9*v),tb=/top|brow/i.test(d[1]),C=[[450,Y(q[0]+6),450,215,'middle',d[0]],[tb?585:801,tb?Y(q[1]+4):423,855,155,'end',d[1]],[270,Y(q[3]),270,840,'middle',ln],[585,Y(q[2]-4),585,840,'middle',d[2]]];
+ return `<svg class="v spec" viewBox="0 0 900 1125" role="img" aria-label="${v.a}: ${[d[0],d[1],ln,d[2]].join(', ')}"><image href="${v.src}" x="45" y="270" width="810" height="480"/>${C.map(([x,y,lx,ly,a,t],k)=>`<g class="co" style="--k:${k}"><path pathLength="1" d="M${x} ${y}V${ly<y?ly+14:ly-36}"/><circle cx="${x}" cy="${y}" r="8"/><text x="${lx}" y="${ly}" text-anchor="${a}">${t}</text></g>`).join('')}<g class="st"><text x="45" y="975" class="n">${f.name.toUpperCase()}</text><text x="45" y="1028">${S.name} · ${f.cw}</text><text x="45" y="1078">Suits ${SUITS[f.shape]||'most'} faces</text></g></svg>`};
+$('#stage').innerHTML=V.map((v,i)=>v.spec?spec(v):`<img class="v${v.pk?' pk':''}${i?'':' on'}" src="${v.src}" alt="${v.a}"${i?'':' fetchpriority="high"'}>`).join('')+`<button type="button" class="nx p" aria-label="Previous photo"><span style="transform:scaleX(-1);display:grid">${AR}</span></button><button type="button" class="nx n" aria-label="Next photo">${AR}</button>`;
 $('#thumbs').innerHTML=V.map((v,i)=>`<button type="button" class="${v.pk?'pk':''}" aria-pressed="${!i}" aria-label="Show photo ${i+1} of ${V.length}" data-v="${i}"><img src="${v.src}" alt=""></button>`).join('');
 $$('#thumbs img').forEach(m=>{const d=()=>m.classList.add('ld');m.complete?d():m.addEventListener('load',d)});
-let cur=0;const show=async i=>{i=(i+V.length)%V.length;cur=i;const m=$$('#stage img')[i];try{await m.decode()}catch(e){}if(cur!==i)return;$$('#stage img').forEach((x,k)=>x.classList.toggle('on',k===i));$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===i))};
+let cur=0;const show=async i=>{i=(i+V.length)%V.length;cur=i;const m=$$('#stage>.v')[i];try{if(m.decode)await m.decode()}catch(e){}if(cur!==i)return;$$('#stage>.v').forEach((x,k)=>x.classList.toggle('on',k===i));$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===i))};
 $$('[data-v]').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.v)));
 $('#stage .nx.p').addEventListener('click',()=>show(cur-1));$('#stage .nx.n').addEventListener('click',()=>show(cur+1));
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});

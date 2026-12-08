@@ -14,7 +14,12 @@
 .white{background:var(--cream);border-top:1px solid var(--line)}
 .hero .ph{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);overflow:hidden;height:clamp(260px,calc(100svh - 520px),560px)}  /* short enough that the buttons sit on the first screen (audit #20) */
 .hero .ph img{width:100%;height:100%;min-height:0;object-fit:cover}
-.hero .ph img:first-child{object-position:50% 28%}.hero .ph img:last-child{object-position:50% 34%}
+/* banner motion (Sandy 8 Dec 22:40Z "why is the banner not doing something"): each panel slowly zooms and crossfades through people shots, panels out of step */
+.hero .sl{position:relative;overflow:hidden;min-height:0}
+.hero .sl img{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity 1.4s var(--ease);object-position:50% 30%}
+.hero .sl img.on{opacity:1;animation:kb 9s linear both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hero .sl img.on{animation:none;transform:none}}
 .hero .t{padding-top:clamp(28px,3vw,44px);padding-bottom:clamp(36px,4vw,56px)}
 .hero h1{margin:14px 0 0}
 .hero .lede{margin:16px 0 24px;max-width:52ch}
@@ -31,7 +36,7 @@
 .shapes small{color:var(--mute);font-size:13px;justify-self:end}
 .shapes .all{background:var(--kelp);color:var(--seashell);border-color:var(--kelp);align-content:center}
 .shapes .all b{grid-column:1/-1;font-size:clamp(24px,2.2vw,32px);font-weight:350}
-.shapes .all small{grid-column:1/-1;justify-self:start;color:#cfe0df}
+.shapes .all small{grid-column:1/-1;justify-self:start;color:rgba(248,248,243,.8)}
 .thead{margin-bottom:clamp(28px,3vw,40px)}
 .thead .sh{margin:0}
 .tabs{display:flex;gap:8px;margin-top:22px}
@@ -79,7 +84,7 @@
 .mail{background:var(--kelp);color:var(--seashell)}
 .mail .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px);align-items:center;padding-top:clamp(64px,7vw,104px);padding-bottom:clamp(64px,7vw,104px)}
 .mail h2{margin-bottom:14px}
-.mail p{color:#cfe0df}
+.mail p{color:rgba(248,248,243,.8)}
 .mail form{display:flex;gap:10px}
 .mail input{flex:1;min-width:0;height:50px;border:1px solid rgba(248,248,243,.5);border-radius:999px;background:transparent;color:var(--seashell);font:500 16px Jost,sans-serif;padding:0 24px}
 .mail input::placeholder{color:rgba(248,248,243,.65)}
@@ -94,7 +99,7 @@
   .seen p{flex-direction:column;gap:0}
 }
 @media (max-width:640px){
-  .hero .ph{grid-template-columns:1fr;height:auto}.hero .ph img:last-child{display:none}.hero .ph img:first-child{aspect-ratio:5/4}
+  .hero .ph{grid-template-columns:1fr;height:auto}.hero .ph .sl:last-child{display:none}.hero .ph .sl:first-child{aspect-ratio:5/4}
   .ctas .btn{flex:1 1 100%}
   .trust li{font-size:12px;letter-spacing:.06em;gap:8px}
   .shapes{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}.shapes a{padding:12px 14px 14px}.shapes b{font-size:16px}.shapes small{grid-column:1/-1;justify-self:start}
@@ -153,7 +158,8 @@
 <body>
 <main id="main">
 <section class="hero">
-  <div class="ph"><img src="img/ig/s1.webp" alt="Woman on the Kits seawall wearing the Kits aviator" fetchpriority="high" data-face=".25,.12,.75,.55"><img src="img/p/l08h.webp" alt="Man on the beach at sunset wearing the English Bay round frame" style="object-position:50% 18%"></div>
+  <div class="ph"><div class="sl"><img class="on" src="img/ig/s1.webp" alt="Woman on the Kits seawall wearing the Kits aviator" fetchpriority="high" data-face=".25,.12,.75,.55" style="object-position:50% 28%"><img src="img/p/p05-3.webp" alt="" loading="lazy"><img src="img/p/p01-4.webp" alt="" loading="lazy"><img src="img/p/p07-2.webp" alt="" loading="lazy"></div><div class="sl"><img class="on" src="img/p/l08h.webp" alt="Man on the beach at sunset wearing the English Bay round frame" style="object-position:50% 18%"><img src="img/p/p03-4.webp" alt="" loading="lazy"><img src="img/p/p04-3.webp" alt="" loading="lazy"><img src="img/p/p016-4.webp" alt="" loading="lazy"></div></div>
+  <script>{const S=[...document.querySelectorAll('.hero .sl')];if(!matchMedia('(prefers-reduced-motion:reduce)').matches)S.forEach((s,k)=>{const im=[...s.children];let i=0;setTimeout(()=>setInterval(()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on')},6000),k*3000)})}</script>
   <div class="wrap t">
     <div><p class="tag"><i></i>Second pair 50% off</p><h1 class="d1">Every frame $49.</h1></div>
     <div><p class="lede">Twenty-six classic sunglasses in five shapes, each named for a place on the BC coast. Buy two and save on the second.</p>
