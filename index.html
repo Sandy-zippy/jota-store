@@ -13,7 +13,7 @@
 .sec{padding:var(--sy) 0}
 .white{background:var(--cream);border-top:1px solid var(--line)}
 .sky{background:var(--sky)}.sky .prom .ico{background:#fff}
-.hero .ph{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);overflow:hidden;height:clamp(260px,calc(100svh - 520px),560px)}  /* short enough that the buttons sit on the first screen (audit #20) */
+.hero .ph{display:block;position:relative;overflow:hidden;height:clamp(340px,calc(100svh - 460px),620px)}  /* short enough that the buttons sit on the first screen (audit #20) */
 .hero .ph img{width:100%;height:100%;min-height:0;object-fit:cover}
 /* banner motion (Sandy 8 Dec 22:40Z "why is the banner not doing something"): each panel slowly zooms and crossfades through people shots, panels out of step */
 .hero .sl{position:relative;overflow:hidden;min-height:0}
@@ -22,7 +22,8 @@
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.hero .sl img.on{animation:none;transform:none}}
 /* moving banner, Sandy picked both drafts 8 Dec 23:52Z "build it already": two real-motion clips from our people shots, glasses checked frame by frame */
-.hero .sl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+/* Sandy 9 Dec 11:46Z "use 2 but bring in more videos with more cuts": one full-width brand film, 11 hard cuts, plays once and holds */
+.hero .film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 .hero .t{padding-top:clamp(28px,3vw,44px);padding-bottom:clamp(36px,4vw,56px)}
 .hero h1{margin:14px 0 0}
 .hero .lede{margin:16px 0 24px;max-width:52ch}
@@ -110,7 +111,7 @@
   .seen p{flex-direction:column;gap:0}
 }
 @media (max-width:640px){
-  .hero .ph{grid-template-columns:1fr;height:auto}.hero .ph .sl:last-child{display:none}.hero .ph .sl:first-child{aspect-ratio:5/4}
+  .hero .ph{height:auto;aspect-ratio:5/4}
   .ctas .btn{flex:1 1 100%}
   .trust li{font-size:12px;letter-spacing:.06em;gap:8px}
   .shapes{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}.shapes a{padding:12px 14px 14px}.shapes b{font-size:16px}.shapes small{grid-column:1/-1;justify-self:start}
@@ -180,7 +181,7 @@
 <body>
 <main id="main">
 <section class="hero">
-  <div class="ph"><div class="sl"><video src="img/v/hero-s1.mp4" poster="img/v/hero-s1.webp" autoplay muted playsinline preload="auto" aria-label="Woman on the Kits seawall laughing in the Kits aviator" data-face=".25,.12,.75,.55"></video></div><div class="sl"><video src="img/v/hero-p05.mp4" poster="img/v/hero-p05.webp" autoplay muted playsinline preload="metadata" aria-label="Man on a mountain deck wearing the Kingsway bold frame" style="object-position:50% 22%"></video></div></div>
+  <div class="ph"><video class="film" autoplay muted playsinline preload="auto" poster="img/v/hero-film.jpg" data-cuts="11" aria-label="Quick cuts of people along the BC coast wearing Jota sunglasses"><source src="img/v/hero-film-m.mp4" media="(max-width:700px)" type="video/mp4"><source src="img/v/hero-film.mp4" type="video/mp4"></video></div>
   <script>if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.hero video').forEach(v=>{v.removeAttribute('autoplay');v.pause()})</script>
   <div class="wrap t">
     <div><p class="tag"><i></i>Second pair 50% off</p><h1 class="d1">Every frame $49.</h1></div>
