@@ -371,3 +371,5 @@ main h2:not(.rv),.pgrid>:not(.rv){animation:jup .7s var(--ease) both}
 .pc h3 a{display:inline-block;padding:10px 0;margin:-10px 0}
 .foot .pay span{font-size:12px}
 @media (hover:none){.pc .imw{display:contents}.pc .qa{order:4}}  /* touch: photo, frame, name, then Quick add */
+
+.sec[hidden]{display:none}  /* sample reviews hidden 10 Dec: .sec sets display, so the hidden attribute alone did not hide it */
