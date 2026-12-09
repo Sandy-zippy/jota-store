@@ -1,0 +1,33 @@
+// Scroll-driven motion (motion thread, 9 Dec). No timers, no loops: every frame is a function of scroll position.
+// Piece 1: #lens. The frame is drawn in a 100-wide box; the left lens centre is the point we fly into.
+(()=>{
+  const sec=document.getElementById('lens');if(!sec)return;
+  const stage=sec.querySelector('.lens-stage'),svg=stage.querySelector('svg'),pin=sec.querySelector('.lens-pin'),track=sec.querySelector('.lens-track');
+  const movers=[...svg.querySelectorAll('[data-fly]')],tint=svg.querySelector('.lens-tint'),rim=svg.querySelector('.lens-rim'),glare=svg.querySelector('.lens-glare');
+  const LCX=23.5,LCY=19,GW=100,GH=38;  // left lens centre and frame size, in frame units
+  let W=0,H=0,on=false,raf=0;
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const top=()=>{const h=document.getElementById('hdr'),b=document.querySelector('.buy');sec.style.setProperty('--lens-top',((h?h.offsetHeight:0)+(b?b.offsetHeight:0))+'px')};
+  const size=()=>{W=stage.clientWidth;H=stage.clientHeight;if(!W||!H)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);glare.setAttribute('width',W);glare.setAttribute('height',H);draw()};
+  function draw(){
+    raf=0;if(!W)return;
+    let p=0;
+    if(!still){const r=track.getBoundingClientRect(),t0=parseFloat(getComputedStyle(pin).top)||0,span=r.height-pin.offsetHeight;p=Math.min(1,Math.max(0,(t0-r.top)/span))}
+    const e=p;                                           // straight from scroll: the exponential zoom below already reads as one steady move
+    const s0=(W<700?.66:.4)*W/GW;                       // frame starts at 40% of the photo (66% on phones)
+    const s1=Math.max(W/2/18,H/2/15.5)*1.1;              // ends when one lens (about 39 x 34 units) just covers the whole photo
+    const s=s0*Math.pow(s1/s0,e);
+    const k=Math.min(1,e*1.35);                          // the lens centre slides to the middle of the photo as it grows
+    const cx=W/2-(GW/2-LCX)*s*(1-k), cy=H*(.56-.06*k);  // where the left lens centre sits now
+    const tf=`translate(${(cx-LCX*s).toFixed(2)} ${(cy-LCY*s).toFixed(2)}) scale(${s.toFixed(4)})`;
+    movers.forEach(m=>m.setAttribute('transform',tf));
+    tint.style.fillOpacity=(.2-.12*Math.max(0,(e-.75)/.25)).toFixed(3);  // tint eases off once you are "wearing" them
+    rim.style.opacity=(1-Math.max(0,(e-.85)/.15)).toFixed(3);
+  }
+  const tick=()=>{if(on&&!raf)raf=requestAnimationFrame(draw)};
+  new IntersectionObserver(es=>{on=es[0].isIntersecting;tick()},{rootMargin:'200px 0px'}).observe(sec);
+  addEventListener('scroll',tick,{passive:true});
+  new ResizeObserver(()=>{top();size()}).observe(stage);
+  const h=document.getElementById('hdr');if(h)new ResizeObserver(top).observe(h);
+  top();size();
+})();

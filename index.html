@@ -6,7 +6,7 @@
 <meta name="description" content="See life through the right glasses. Twenty-six classic sunglasses in five shapes, each named for a place on the BC coast.">
 <link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/brand/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="jota.css">
+<link rel="stylesheet" href="jota.css"><link rel="stylesheet" href="motion.css">
 <style>
 /* Home, in Kits order (audit 8 Dec): offer hero, trust band, shop by shape, trending tabs, on-face row, promise row, fit, reviews, FAQ, email.
    Locked guide: Seashell base, Kelp text and bands, Seafoam and Aqua only as tags and dots. No text on photos. Rows symmetric, no rails. */
@@ -238,6 +238,21 @@
   <div class="more"><a class="btn ghost" href="shop.html">Shop all sunglasses</a></div>
 </div></section>
 
+<section class="sec lens" id="lens"><div class="lens-track"><div class="lens-pin"><div class="wrap">
+  <div class="sh rv"><h2 class="d2">See life through the right glasses</h2><p>Scroll to put a pair on.</p></div>
+  <div class="lens-stage">
+    <img src="img/motion/dock-800.webp" srcset="img/motion/dock-800.webp 800w, img/motion/dock-1400.webp 1400w" sizes="(max-width:640px) 230vw, (max-width:1100px) 180vw, 92vw" width="1400" height="782" loading="lazy" alt="Friends on a dock beside a kayak on a bright day on the BC coast">
+    <svg aria-hidden="true" preserveAspectRatio="none"><defs>
+      <path id="lens-l" d="M4 7Q4 2 9 2L38 2Q43 2 43 8L42 23Q41 36 28 36L17 36Q5 36 4 22Z"/>
+      <radialGradient id="lens-g" cx=".55" cy=".42" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".74"/><stop offset="1" stop-color="#F8F8F3" stop-opacity=".46"/></radialGradient>
+      <mask id="lens-m"><rect width="100%" height="100%" fill="#fff"/><g data-fly fill="#000"><use href="#lens-l"/><use href="#lens-l" transform="translate(100 0) scale(-1 1)"/></g></mask></defs>
+      <rect class="lens-glare" width="100%" height="100%" mask="url(#lens-m)"/>
+      <g data-fly class="lens-tint"><use href="#lens-l"/><use href="#lens-l" transform="translate(100 0) scale(-1 1)"/></g>
+      <g data-fly class="lens-rim"><use href="#lens-l"/><use href="#lens-l" transform="translate(100 0) scale(-1 1)"/><path d="M43 9Q50 4.5 57 9"/></g>
+    </svg>
+  </div>
+</div></div></div></section>
+
 <section class="sec"><div class="wrap">
   <div class="sh rv"><h2 class="d2">Seen on the coast</h2><p>Our frames, out and about.</p></div>
   <ul class="seen rv" id="seen"></ul>
@@ -327,5 +342,6 @@ const drawFit=k=>{$('#fitres').innerHTML=`<p class="why">${FIT[k][1]}</p><ul cla
 $$('#faces button').forEach(b=>b.addEventListener('click',()=>drawFit(b.dataset.face)));drawFit('oval');
 reveal();
 </script>
+<script src="motion.js" defer></script>
 </body>
 </html>
