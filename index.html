@@ -13,7 +13,7 @@
 .sec{padding:var(--sy) 0}
 .white{background:var(--cream);border-top:1px solid var(--line)}
 .sky{background:var(--sky)}.sky .prom .ico{background:#fff}
-.hero .ph{display:block;position:relative;overflow:hidden;height:clamp(340px,calc(100svh - 460px),620px)}  /* short enough that the buttons sit on the first screen (audit #20) */
+.hero .ph{display:grid;grid-template-columns:1fr 1fr;gap:3px;position:relative;overflow:hidden;height:clamp(340px,calc(100svh - 460px),620px)}  /* short enough that the buttons sit on the first screen (audit #20) */
 .hero .ph img{width:100%;height:100%;min-height:0;object-fit:cover}
 /* banner motion (Sandy 8 Dec 22:40Z "why is the banner not doing something"): each panel slowly zooms and crossfades through people shots, panels out of step */
 .hero .sl{position:relative;overflow:hidden;min-height:0}
@@ -23,7 +23,7 @@
 @media (prefers-reduced-motion:reduce){.hero .sl img.on{animation:none;transform:none}}
 /* moving banner, Sandy picked both drafts 8 Dec 23:52Z "build it already": two real-motion clips from our people shots, glasses checked frame by frame */
 /* Sandy 9 Dec 11:46Z "use 2 but bring in more videos with more cuts": one full-width brand film, 11 hard cuts, plays once and holds */
-.hero .film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero .ph img{object-position:50% 22%}  /* Sandy 9 Dec 13:42Z: static, a woman and a man */
 .hero .t{padding-top:clamp(28px,3vw,44px);padding-bottom:clamp(36px,4vw,56px)}
 .hero h1{margin:14px 0 0}
 .hero .lede{margin:16px 0 24px;max-width:52ch}
@@ -190,8 +190,7 @@
 <body>
 <main id="main">
 <section class="hero">
-  <div class="ph"><video class="film" autoplay muted playsinline preload="auto" poster="img/v/hero-film.jpg" data-cuts="12" aria-label="Trailer: quick cuts of people on the BC coast wearing Jota sunglasses, with title cards, ending on the Jota logo"><source src="img/v/hero-film-m.mp4" media="(max-width:700px)" type="video/mp4"><source src="img/v/hero-film.mp4" type="video/mp4"></video></div>
-  <script>if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.hero video').forEach(v=>{v.removeAttribute('autoplay');v.pause()})</script>
+  <div class="ph"><img src="img/p/l016.webp" data-who="woman" data-face="0.3,0.1,0.75,0.5" width="880" height="1100" fetchpriority="high" alt="Woman with a lemonade above the lake in Jota sunglasses"><img src="img/p/l023.webp" data-who="man" data-face="0.3,0.1,0.75,0.5" width="880" height="1100" fetchpriority="high" alt="Man laughing on a city street in Jota sunglasses"></div>
   <div class="wrap t">
     <div><p class="tag"><i></i>Second pair 50% off</p><h1 class="d1">Every frame $49.</h1></div>
     <div><p class="lede">Twenty-six classic sunglasses in five shapes, each named for a place on the BC coast. Buy two and save on the second.</p>
