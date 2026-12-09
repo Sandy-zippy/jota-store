@@ -85,3 +85,25 @@
   ims.forEach(im=>io.observe(im));
   addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
 })();
+// Piece 5 (desktop): the fit picker shows the chosen face shape wearing the first frame it suggests.
+// The frame drops onto the face as the picker scrolls in, and swaps when another face is picked.
+(()=>{
+  const faces=document.getElementById('faces'),res=document.getElementById('fitres');if(!faces||!res)return;
+  const wrap=document.createElement('div');wrap.className='fitl';faces.before(wrap);
+  const pv=document.createElement('div');pv.className='facepv';pv.setAttribute('aria-hidden','true');
+  pv.innerHTML='<svg viewBox="0 0 38 46"></svg><img alt="" width="900" height="533">';wrap.append(pv,faces);
+  const svg=pv.firstChild,im=pv.lastChild;let cur='';
+  const sync=()=>{
+    const b=faces.querySelector('[aria-pressed=true] svg');if(b)svg.innerHTML=b.innerHTML;
+    const f=res.querySelector('.pc .ft img');if(f&&f.getAttribute('src')!==cur){cur=f.getAttribute('src');im.style.opacity=0;setTimeout(()=>{im.src=cur;im.style.opacity=1},cur&&im.src?180:0)}
+  };
+  new MutationObserver(sync).observe(res,{childList:true,subtree:true});faces.addEventListener('click',()=>setTimeout(sync,0));sync();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  let on=false,raf=0;
+  const draw=()=>{raf=0;const r=pv.getBoundingClientRect();if(!r.height)return;const vh=innerHeight;
+    let p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.45+r.height)));p=1-(1-p)*(1-p);
+    im.style.translate='0 '+(-170*(1-p)).toFixed(1)+'%';im.style.rotate=(12*(1-p)).toFixed(2)+'deg'};
+  const tick=()=>{if(on&&!raf)raf=requestAnimationFrame(draw)};
+  new IntersectionObserver(es=>{on=es[0].isIntersecting;tick()},{rootMargin:'100px 0px'}).observe(wrap);
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);draw();
+})();
