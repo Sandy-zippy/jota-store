@@ -363,3 +363,11 @@ main h2:not(.rv),.pgrid>:not(.rv){animation:jup .7s var(--ease) both}
 
 /* spacing + alignment pass, Sandy 9 Dec 13:08Z: "work on the spacing and alignment bugs" */
 @media (max-width:640px){.foot .top{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .pay{flex-wrap:nowrap;gap:4px}.foot .pay span{padding:4px 7px;letter-spacing:0}}
+
+/* shopper audit 10 Dec (Sandy "go"): the frame on a white tile under every person photo, so the product is visible without hover */
+.pc .ft{order:0;display:block;margin-top:8px;background:var(--sand);border:1px solid var(--line);border-radius:10px;padding:4px 20%}
+.pc .ft img{width:100%;aspect-ratio:900/440;object-fit:contain;mix-blend-mode:multiply}
+/* tap height for small text links (audit finding 11) */
+.pc h3 a{display:inline-block;padding:10px 0;margin:-10px 0}
+.foot .pay span{font-size:12px}
+@media (hover:none){.pc .imw{display:contents}.pc .qa{order:4}}  /* touch: photo, frame, name, then Quick add */
