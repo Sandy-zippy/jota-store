@@ -33,3 +33,14 @@ main .lens{padding:0 0 var(--sy)}
 .prom .pv-ex img{width:46%;left:27%;margin-top:-13.6%;translate:0 -62%}.prom .pv-ex img+img{translate:0 62%}
 .prom .pv-fit svg{position:absolute;inset:0;width:100%;height:100%;margin:0;fill:none;stroke:var(--line);stroke-width:.8}
 .prom .pv-fit img{width:44%;left:28%;top:47%;margin-top:-13%}
+/* Phones: Shop by shape as one wide tile plus a two-by-two, so each frame is big enough to read and tap. */
+@media (max-width:640px){
+  #shapelist{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+  #shapelist li:first-child{grid-column:1/-1}
+  #shapelist a{justify-items:start;text-align:left;gap:8px}
+  #shapelist .tile{aspect-ratio:1.5;padding:12%;border-radius:14px;overflow:hidden}
+  #shapelist li:first-child .tile{aspect-ratio:auto;height:clamp(150px,44vw,190px);padding:0}
+  #shapelist li:first-child img{width:auto;height:76%}
+  #shapelist b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+  #shapelist b small{display:inline;margin:0 0 0 8px;font-size:13px;letter-spacing:0;text-transform:none}
+}
