@@ -107,3 +107,14 @@
   new IntersectionObserver(es=>{on=es[0].isIntersecting;tick()},{rootMargin:'100px 0px'}).observe(wrap);
   addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);draw();
 })();
+// Piece 6: "Seen on the coast". The columns start at different heights and line up as the row reaches mid-screen.
+(()=>{
+  const list=document.getElementById('seen');if(!list||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  let on=false,raf=0;const off=[0,1,.35,.8];
+  const draw=()=>{raf=0;const r=list.getBoundingClientRect(),vh=innerHeight,two=innerWidth<=640;
+    const q=1-Math.min(1,Math.max(0,(vh-r.top)/(vh*.5+r.height*.5)));
+    [...list.children].forEach((li,i)=>{li.style.translate='0 '+((two?i%2:off[i%4])*40*q).toFixed(1)+'px'})};
+  const tick=()=>{if(on&&!raf)raf=requestAnimationFrame(draw)};
+  new IntersectionObserver(es=>{on=es[0].isIntersecting;tick()},{rootMargin:'100px 0px'}).observe(list);
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);draw();
+})();

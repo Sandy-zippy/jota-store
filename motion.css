@@ -53,3 +53,5 @@ main .lens{padding:0 0 var(--sy)}
   .facepv svg{position:absolute;left:0;top:11%;width:100%;height:78%;fill:none;stroke:var(--kelp);stroke-width:.5;opacity:.55}
   .facepv img{position:absolute;left:34%;top:43.8%;width:32%;height:auto;margin:-9.5% 0 0;mix-blend-mode:multiply;transition:opacity .25s}
 }
+/* Piece 6: "Seen on the coast" columns start staggered and level out as the row scrolls up. The padding keeps the room they move in. */
+#seen{padding-bottom:40px}
