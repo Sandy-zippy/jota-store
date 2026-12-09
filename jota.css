@@ -3,7 +3,7 @@
    Seafoam/Aqua are never a panel. Product tiles are white. Token names kept from v3 so every page recolours. */
 @font-face{font-family:"Jost";src:url(fonts/jost.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 :root{
-  --kelp:#193D40;--seashell:#F8F8F3;--seafoam:#C3DFDE;--aqua:#85CED1;--sand:#FFFFFF;--chambray:#D1DBE4;
+  --kelp:#193D40;--seashell:#F8F8F3;--seafoam:#C3DFDE;--aqua:#85CED1;--sand:#FFFFFF;--chambray:#D1DBE4;--sky:#E4F5FF;--nautical:#66A1BC;  /* brand book extras: Sky = soft info panels, Nautical = rare accent (Sandy 9 Dec 00:49Z: "where are other colors of the palette?") */
   --mint:#FFFFFF;--mint-2:#FFFFFF;--mint-3:#D1DBE4;
   --deep:#193D40;--deep-2:#24525A;--deep-3:#2F6A70;
   --stone:#FFFFFF;--cream:#F8F8F3;--beige:#FFFFFF;--coffee:#193D40;--ochre:#FFFFFF;--sage:#193D40;
