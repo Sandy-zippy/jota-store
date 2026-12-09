@@ -118,3 +118,17 @@
   new IntersectionObserver(es=>{on=es[0].isIntersecting;tick()},{rootMargin:'100px 0px'}).observe(list);
   addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);draw();
 })();
+
+// Piece 7: the frame tile under each person photo (Trending now, fit picker) starts tipped and small and levels out as its card reaches mid-screen.
+// The footer wordmark rises into place the same way.
+(()=>{
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const big=document.querySelector('.foot .big');let raf=0;
+  const draw=()=>{raf=0;const vh=innerHeight;
+    document.querySelectorAll('main .pc .ft img').forEach((im,i)=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;
+      const q=1-Math.min(1,Math.max(0,(vh-r.top)/(vh*.55)));im.style.rotate=((i%2?-1:1)*9*q).toFixed(2)+'deg';im.style.scale=(1-.22*q).toFixed(3)});
+    if(big){const r=big.getBoundingClientRect();if(r.top<vh+50){const q=1-Math.min(1,Math.max(0,(vh-r.top)/(r.height+140)));big.style.translate='0 '+(34*q).toFixed(1)+'px'}}
+  };
+  const tick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);draw();
+})();

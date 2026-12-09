@@ -55,3 +55,8 @@ main .lens{padding:0 0 var(--sy)}
 }
 /* Piece 6: "Seen on the coast" columns start staggered and level out as the row scrolls up. The padding keeps the room they move in. */
 #seen{padding-bottom:40px}
+
+/* Questions open and close smoothly instead of snapping (browsers without support just snap as before). */
+.acc{interpolate-size:allow-keywords}
+.acc details::details-content{block-size:0;overflow:hidden;transition:block-size .35s var(--ease),content-visibility .35s allow-discrete}
+.acc details[open]::details-content{block-size:auto}
