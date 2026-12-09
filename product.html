@@ -167,6 +167,14 @@
 @media (max-width:1100px){.why4{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.revs{grid-template-columns:1fr}}
 .paylater{font-size:13px;color:var(--mute);margin:-4px 0 14px}
+
+/* spacing + alignment pass, Sandy 9 Dec 13:08Z: "work on the spacing and alignment bugs" */
+.pdp{padding-bottom:0}.pdp+.sec{padding-top:clamp(40px,4vw,56px)}
+@media (max-width:1100px){.gal .thumbs{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:640px){.gal .thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.revs li{display:flex;flex-direction:column}.revs li small{margin-top:auto}
+.fits .in{gap:clamp(28px,4vw,72px)}
+.acc dl{align-items:baseline}
 </style>
 </head>
 <body>

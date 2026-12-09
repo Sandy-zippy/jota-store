@@ -72,6 +72,9 @@
 }
 @media (max-width:700px){.cgrid{grid-template-columns:1fr}.sum{position:static}}
 @media (max-width:640px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px var(--gap)}}
+
+/* spacing + alignment pass, Sandy 9 Dec 13:08Z: "work on the spacing and alignment bugs" */
+@media (max-width:640px){.sum .pay{flex-wrap:nowrap;gap:4px}.sum .pay span{padding:4px 7px;letter-spacing:0}}
 </style>
 </head>
 <body>

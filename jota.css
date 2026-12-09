@@ -360,3 +360,6 @@ main h2:not(.rv),.pgrid>:not(.rv){animation:jup .7s var(--ease) both}
 .pc .qa:hover{background:var(--kelp);color:var(--seashell)}
 @media (hover:none){.pc .qa{position:static;opacity:1;transform:none;width:100%;margin-top:8px;box-shadow:none;border:1px solid var(--line);background:#fff}}
 
+
+/* spacing + alignment pass, Sandy 9 Dec 13:08Z: "work on the spacing and alignment bugs" */
+@media (max-width:640px){.foot .top{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .pay{flex-wrap:nowrap;gap:4px}.foot .pay span{padding:4px 7px;letter-spacing:0}}
