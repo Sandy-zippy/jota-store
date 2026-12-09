@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="zs-gate" content="web"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sunglasses | Jota Eyewear</title>
-<meta name="description" content="Shop Jota sunglasses by shape: aviator, square, bold, round and geometric. From $49, free shipping over $150.">
+<meta name="description" content="Shop Jota sunglasses by shape: aviator, square, bold, round and geometric. Free shipping over $150.">
 <link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/brand/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
 
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
@@ -132,7 +132,7 @@ const base=c==='best'?{t:'Best sellers',l:'The eight frames we would hand a frie
  :c==='offers'?{t:'Second pair 50% off',l:'Pick any two frames and the second one is half price. It comes off in the cart, no code needed.',ids:FR.map(f=>f.id)}
  :shape?{t:SHAPES[shape].name+' sunglasses',l:SHAPES[shape].line+' '+SHAPES[shape].ids.length+' frames, each named for a place on the coast.',ids:FR.map(f=>f.id)}
  :F.col.size===1?{t:COLOURS[[...F.col][0]][0]+' frames',l:'Every frame in this colour, across all five shapes.',ids:FR.map(f=>f.id)}
- :{t:'All sunglasses',l:FR.length+' classic frames in five shapes, all $49.',ids:FR.map(f=>f.id)};
+ :{t:'All sunglasses',l:FR.length+' classic frames in five shapes, each named for the BC coast.',ids:FR.map(f=>f.id)};
 document.title=base.t+' | Jota Eyewear';
 {const B={aviator:['p/l09','Man on a ferry deck wearing the Lions Gate aviator'],square:['p/l022','Woman at a cafe table wearing the Yaletown square frame'],bold:['p/l021','Woman browsing records wearing the Main bold frame'],round:['p/l08','Man sitting on the beach wearing the English Bay round frame'],geometric:['p/l024','Man skateboarding on the seawall wearing the Sunset geometric frame']}[shape]||['p/l023','Man reading by the marina wearing the Coal Harbour frame'];$('#cban').src='img/'+B[0]+'.webp';$('#cban').alt=B[1]}
 $('#crumb').textContent=base.t;$('#ch1').textContent=base.t;$('#cl').textContent=base.l;

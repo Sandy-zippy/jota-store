@@ -1,5 +1,5 @@
 // Jota store shell: frame data, header + mega menu, mobile menu, search, cart drawer, footer.
-// Frame numbers come from Dal's photo shoot; $49 is Dal's "starting at $49" until his price list arrives.
+// Frame numbers come from Dal's photo shoot; prices are placeholders (Dal's cards say $45) until his price list arrives. Never lead copy with the price (Sandy 5 + 9 Dec: cheap).
 const SHAPES={
   aviator:{name:'Aviator',c:'#FFFFFF',tile:'013',face:'01',line:'Teardrop lenses on fine metal frames.',ids:['01','02','06','07','09','010','011','012','013','014','018']},
   square:{name:'Square',c:'#FFFFFF',tile:'03',face:'03',line:'Straight lines and clean edges.',ids:['03','015','020','022','023']},
@@ -85,7 +85,7 @@ function card(f,o={}){
   return `<li class="pc"><div class="imw"><a class="im" href="product.html?id=${f.id}" aria-label="${f.name}, ${SHAPES[f.shape].name} sunglasses, ${money(f.price)}"><img class="a" src="img/${f.face}.webp" srcset="${mimg(f.face)} 480w, img/${f.face}.webp 880w" sizes="(max-width:640px) 50vw, (max-width:1100px) 33vw, 25vw" alt="Person wearing the ${f.name}" loading="lazy" width="880" height="1100">${MORE[f.id]?`<img class="b p" src="img/${MORE[f.id][0]}.webp" srcset="${mimg(MORE[f.id][0])} 480w, img/${MORE[f.id][0]}.webp 880w" sizes="(max-width:640px) 50vw, (max-width:1100px) 33vw, 25vw" alt="" loading="lazy" width="880" height="1100">`:`<img class="b" src="img/f/${f.id}.webp" alt="" loading="lazy" width="900" height="533">`}</a><button class="fav" type="button" data-fav="${f.id}" aria-label="Save ${f.name}" aria-pressed="false">${I.heart}</button><button class="qa" type="button" data-add="${f.id}" aria-label="Add the ${f.name} to your bag">Quick add</button></div><p class="fl">${flag||'&nbsp;'}</p><div class="meta"><h3><a href="product.html?id=${f.id}">${f.name}</a></h3><span class="price">${money(f.price)}</span></div><p class="shape"><i class="sw" style="--sw:${swc(f.cw)}" aria-hidden="true"></i>${f.cw}</p></li>`;
 }
 // Offers shown in five places before the scroll, like Kits (audit 8 Dec): bar, promo strip, hero, trust strip, pop-up.
-const OFFERS=[['Second pair 50% off','shop.html'],['Every frame $49','shop.html'],['Free shipping over $150','help.html#shipping']];
+const OFFERS=[['Second pair 50% off','shop.html'],['Free shipping over $150','help.html#shipping']];
 function shell(active,over){
   const navL=[['shop.html','Sunglasses','mega'],['shop.html?c=new','New'],['shop.html?c=best','Best sellers'],['shop.html?c=offers','Offers']];
   const navR=[];  // fit guide and story live in the mega menu, phone menu and footer: the right side keeps search, account, saved, cart (Kits)
@@ -101,7 +101,7 @@ function shell(active,over){
 </div>
 <div class="mega" id="mega"><div class="in wrap"><div class="mshapes"><h4>Shop by shape</h4><div>${shapesMega}</div></div>${megaCols}</div></div>
 </header>
-<div class="pstrip"><div class="in wrap">${[['$49','Every frame, one price','shop.html'],['50% off','Your second pair','shop.html?c=offers'],['30 days','To swap your frame','help.html#returns']].map(([b,t,h])=>`<a href="${h}"><b>${b}</b> ${t}</a>`).join('')}</div></div>`;
+<div class="pstrip"><div class="in wrap">${[['26','Frames in five shapes','shop.html'],['50% off','Your second pair','shop.html?c=offers'],['30 days','To swap your frame','help.html#returns']].map(([b,t,h])=>`<a href="${h}"><b>${b}</b> ${t}</a>`).join('')}</div></div>`;
 }
 function panels(){
   return `<div class="scrim" data-close></div>
