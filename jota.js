@@ -110,12 +110,12 @@ function panels(){
 function footer(){
   const col=(h,l)=>`<div><h4>${h}</h4><ul>${l.map(([u,t])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`;
   return `<footer class="foot"><div class="wrap"><div class="top">
-<div><p class="ftl">Classic sunglasses in five shapes, named for the BC coast.</p><form class="fj" onsubmit="this.innerHTML='<p>Thanks. Your 10% code is on its way.</p>';return false"><label for="fe">10% off your first pair</label><div><input id="fe" type="email" required placeholder="Email address"><button class="btn light" type="submit">Join</button></div></form></div>
+<div><p class="ftl">Classic sunglasses in five shapes, named for the BC coast.</p><form class="fj" onsubmit="this.innerHTML='<p>Thanks. Your 10% code is on its way.</p>';return false"><label for="fe">10% off your first pair</label><div><input id="fe" type="email" required placeholder="Email address"><button class="btn" type="submit">Join</button></div></form></div>
 ${col('Shop',[['shop.html','All sunglasses'],['shop.html?c=new','New'],['shop.html?c=best','Best sellers'],['gift.html','Gift card']])}
 ${col('Shapes',Object.entries(SHAPES).map(([k,s])=>[`shop.html?shape=${k}`,s.name]))}
 ${col('Help',[['help.html#shipping','Shipping'],['help.html#returns','Exchanges'],['help.html#payments','Payments'],['help.html#contact','Contact us']])}
 ${col('Jota',[['story.html','Our story'],['fit.html','Find your shape']])}
-</div><img class="big" src="img/brand/jota-logo-seashell.svg" alt="Jota" width="1200" height="160"><div class="base"><span>&copy; 2026 Jota Eyewear Inc.</span><div class="pay" aria-label="We accept"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>SHOP PAY</span><span>PAYPAL</span></div></div></div></footer>`;
+</div><img class="big" src="img/brand/jota-logo-kelp.svg" alt="Jota" width="1200" height="160"><div class="base"><span>&copy; 2026 Jota Eyewear Inc.</span><div class="pay" aria-label="We accept"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>SHOP PAY</span><span>PAYPAL</span></div></div></div></footer>`;
 }
 // Cart
 const Cart={mem:[],get(){try{return JSON.parse(localStorage.getItem('jota-cart'))||Cart.mem}catch(e){return Cart.mem}},

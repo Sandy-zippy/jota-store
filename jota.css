@@ -105,7 +105,7 @@ h1,h2,h3,h4,p{margin:0}
 .mega .feat p{position:absolute;left:14px;bottom:14px;background:var(--cream);padding:9px 14px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 
 /* Mobile menu + search + cart drawers */
-.scrim{position:fixed;inset:0;background:rgba(25,61,64,.45);z-index:90;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.scrim{position:fixed;inset:0;background:rgba(248,248,243,.78);z-index:90;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .panel{position:fixed;top:0;bottom:0;z-index:91;background:var(--cream);width:min(440px,100%);display:flex;flex-direction:column;visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
 .panel.right{right:0;transform:translateX(100%)}
 .panel.left{left:0;transform:translateX(-100%)}
@@ -198,29 +198,30 @@ body.p-search .search{transform:none;visibility:visible;transition:transform .45
 .pc .dots i{width:12px;height:12px;border-radius:50%;border:1px solid var(--line);background:var(--sw)}
 
 /* Footer */
-.foot{background:var(--kelp);color:rgba(248,248,243,.8);padding:76px 0 0;font-size:14px}
+/* Footer on white, Kelp only as type (Sandy 8 Dec 23:52Z: "when did green become the major colour of the brand") */
+.foot{background:#fff;color:var(--ink-2);border-top:1px solid var(--line);padding:76px 0 0;font-size:14px}
 .foot .top{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:40px;padding-bottom:56px}
-.foot .fj label{display:block;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--seashell);margin-bottom:10px}
+.foot .fj label{display:block;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--kelp);margin-bottom:10px}
 .foot .fj div{display:flex;gap:8px}
-.foot .fj input{flex:1;min-width:0;height:50px;border-radius:25px;border:1px solid rgba(248,248,243,.4);background:transparent;color:var(--seashell);padding:0 20px;font:inherit}
-.foot .fj input::placeholder{color:rgba(248,248,243,.6)}
+.foot .fj input{flex:1;min-width:0;height:50px;border-radius:25px;border:1px solid var(--line);background:#fff;color:var(--kelp);padding:0 20px;font:inherit}
+.foot .fj input::placeholder{color:var(--mute)}
 .foot .big{display:block;width:100%;height:auto;opacity:.95;margin:8px 0 34px}
 .foot .mk{height:40px;width:auto;margin-bottom:22px}
-.foot .ftl{font-size:15px;line-height:1.6;color:rgba(248,248,243,.8);max-width:32ch;margin-bottom:18px}
-.foot h4{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:18px}
+.foot .ftl{font-size:15px;line-height:1.6;color:var(--ink-2);max-width:32ch;margin-bottom:18px}
+.foot h4{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--kelp);margin-bottom:18px}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.foot a:hover{color:var(--cream);text-decoration:underline;text-underline-offset:4px}
-.foot .base{border-top:1px solid rgba(255,255,255,.14);padding:22px 0 30px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;font-size:12px;letter-spacing:.06em}
+.foot a:hover{color:var(--kelp);text-decoration:underline;text-underline-offset:4px}
+.foot .base{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;font-size:12px;letter-spacing:.06em}
 .foot .soc{display:flex;gap:4px}
 .foot .soc a{width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
-.foot .soc a:hover{background:rgba(255,255,255,.08)}
+.foot .soc a:hover{background:var(--seashell)}
 .foot .soc svg{width:17px;height:17px;fill:currentColor}
 .foot .pay{display:flex;gap:6px;flex-wrap:wrap}
 .foot .pay span{white-space:nowrap}
-.foot .pay span{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--cream)}
+.foot .pay span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--kelp)}
 
 /* Kits audit 8 Dec: offer bar, promo strip, saved frames, join pop-up */
-.obar{background:var(--kelp);color:var(--seashell);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.obar{background:var(--seashell);color:var(--kelp);border-bottom:1px solid var(--line);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 .obar .in{height:38px;position:relative;display:grid;place-items:center}
 .obar .o{grid-area:1/1;opacity:0;transition:opacity .6s}
 .obar .o.on{opacity:1}
@@ -236,8 +237,8 @@ body.p-search .search{transform:none;visibility:visible;transition:transform .45
 .pc .fav[aria-pressed=true] svg{fill:var(--kelp)}
 .tag{display:inline-flex;align-items:center;gap:8px}
 .pc .flag.tag{top:10px;left:10px;background:#fff;padding:5px 11px;border:1px solid var(--kelp);border-radius:999px;color:var(--kelp);font-size:12px}
-.otab{position:fixed;left:0;bottom:120px;z-index:60;writing-mode:vertical-rl;transform:rotate(180deg);background:var(--kelp);color:var(--seashell);border:0;border-radius:0 10px 10px 0;padding:16px 10px;font:500 11px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
-.pop{position:fixed;inset:0;z-index:120;display:none;place-items:center;background:rgba(25,61,64,.45);padding:16px}
+.otab{position:fixed;left:0;bottom:120px;z-index:60;writing-mode:vertical-rl;transform:rotate(180deg);background:#fff;color:var(--kelp);border:1px solid var(--line);border-radius:0 10px 10px 0;padding:16px 10px;font:500 11px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.pop{position:fixed;inset:0;z-index:120;display:none;place-items:center;background:rgba(248,248,243,.82);padding:16px}
 body.p-signup .pop{display:grid}
 .pop .box{background:var(--seashell);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;max-width:760px;width:100%}
 .pop .box>img{width:100%;height:100%;object-fit:cover;min-height:380px}
@@ -335,14 +336,14 @@ main h2:not(.rv),.pgrid>:not(.rv){animation:jup .7s var(--ease) both}
 .mega .mcol ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .mega .mcol a{font-size:14px;color:var(--ink-2)}
 .mega .mcol a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-/* promo strip: Kelp band under the header, every item a link */
-.pstrip{background:var(--kelp);border-bottom:0}
-.pstrip a{color:var(--seashell);font-size:13px;letter-spacing:.02em}
+/* promo strip under the header, every item a link; Seashell, not a green band (Sandy 8 Dec 23:52Z) */
+.pstrip{background:var(--seashell);border-bottom:1px solid var(--line)}
+.pstrip a{color:var(--kelp);font-size:13px;letter-spacing:.02em}
 .pstrip a:hover{text-decoration:underline;text-underline-offset:3px}
-.pstrip b{color:var(--seashell);font-weight:500}
-.pstrip a+a{border-left:1px solid rgba(248,248,243,.22)}
+.pstrip b{color:var(--kelp);font-weight:500}
+.pstrip a+a{border-left:1px solid var(--line)}
 /* footer wordmark quieter */
-.foot .big{opacity:.16;max-width:880px;margin:8px auto 30px}
+.foot .big{opacity:.08;max-width:880px;margin:8px auto 30px}
 .search .res img{aspect-ratio:4/5;object-position:50% 30%}
 @media (max-width:1300px){.sbox{width:44px;padding:0;justify-content:center;border:0;background:none}.sbox span{display:none}}
 @media (max-width:1100px){
