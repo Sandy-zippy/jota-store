@@ -31,3 +31,21 @@
   const h=document.getElementById('hdr');if(h)new ResizeObserver(top).observe(h);
   top();size();
 })();
+// Piece 2: "Shop by shape". Each frame tilts and lifts as its tile crosses the screen: level and largest at the middle,
+// leaning the other way on the way out. Uses the rotate/scale properties so the hover zoom (transform) still works.
+(()=>{
+  const list=document.getElementById('shapelist');if(!list||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  let on=false,raf=0;
+  const draw=()=>{raf=0;const vh=innerHeight;list.querySelectorAll('img').forEach((im,i)=>{
+    const r=im.parentNode.getBoundingClientRect();
+    const c=Math.min(1,Math.max(0,(vh-r.top+i*vh*.035)/(vh+r.height)));  // 0 as the tile enters at the bottom, 1 as it leaves the top; each tile a beat behind the last
+    const d=c*2-1;                                                          // -1 .. 1, zero at mid-screen
+    im.style.rotate=(-d*13*(i%2?-1:1)).toFixed(2)+'deg';
+    im.style.scale=(1.08-.3*d*d).toFixed(3);
+    im.style.translate='0 '+(d*d*14).toFixed(1)+'%';
+  })};
+  const tick=()=>{if(on&&!raf)raf=requestAnimationFrame(draw)};
+  new IntersectionObserver(es=>{on=es[0].isIntersecting;tick()},{rootMargin:'100px 0px'}).observe(list);
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
+  draw();
+})();
