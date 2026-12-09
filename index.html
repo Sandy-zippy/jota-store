@@ -12,7 +12,7 @@
    Locked guide: Seashell base, Kelp text and bands, Seafoam and Aqua only as tags and dots. No text on photos. Rows symmetric, no rails. */
 .sec{padding:var(--sy) 0}
 .white{background:var(--cream);border-top:1px solid var(--line)}
-.sky{background:var(--sky)}.sky .prom .ico{background:#fff}
+.sky{background:var(--sky)}  /* kept: Sandy 9 Dec 00:49Z wants the Sky band */.sky .prom .ico{background:#fff}
 .hero .ph{display:grid;grid-template-columns:1fr 1fr;gap:3px;position:relative;overflow:hidden;height:clamp(340px,calc(100svh - 460px),620px)}  /* short enough that the buttons sit on the first screen (audit #20) */
 .hero .ph img{width:100%;height:100%;min-height:0;object-fit:cover}
 /* banner motion (Sandy 8 Dec 22:40Z "why is the banner not doing something"): each panel slowly zooms and crossfades through people shots, panels out of step */
@@ -179,7 +179,7 @@
 
 /* spacing + alignment pass, Sandy 9 Dec 13:08Z: "work on the spacing and alignment bugs" */
 .white+.sec:not(.sky),.sec:not(.sky):not(.white)+.sec:not(.white):not(.sky){padding-top:0}
-@media (min-width:641px) and (max-width:1100px){.shapes b{white-space:normal}.shapes b small{display:block;margin:2px 0 0;text-align:left}}
+@media (min-width:641px) and (max-width:1100px){.shapes b{white-space:normal;text-align:left}.shapes b small{display:inline;margin-left:6px}}
 .guides{row-gap:32px}
 .fitg{align-items:center}
 .faqg figure{position:relative;min-height:0}.faqg figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -187,14 +187,22 @@
 .mom a{grid-template-rows:auto auto 1fr auto}.mom span{align-self:end}
 /* Sandy 9 Dec 13:57Z: "the banner needs copy which stands out with cta": big offer + CTA beside the two photos, inside the banner */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:stretch}
-.hero .ph{height:clamp(440px,calc(100svh - 150px),700px)}
-.hero .t{display:flex;align-items:center;padding:clamp(32px,4vw,64px) clamp(24px,3.4vw,64px) clamp(32px,4vw,64px) var(--pad)}
+.hero .ph{display:block;height:clamp(440px,calc(100svh - 150px),700px)}
+.hero .ph picture{display:block;height:100%}
+.hero .ph img{object-position:50% 30%}
+.hero .t{display:flex;align-items:center;padding:clamp(32px,4vw,64px) clamp(24px,3.4vw,64px) clamp(32px,4vw,64px) max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad)))}  /* copy on the same edge as the nav and sections */
 .hero h1{margin:18px 0 0;font-size:clamp(56px,6.2vw,104px);font-weight:400;line-height:.98}
 .hero .lede{margin:18px 0 28px;max-width:34ch;font-size:clamp(16px,1.3vw,19px)}
 .hero .ctas{flex-direction:column;align-items:stretch;max-width:340px}
 .hero .btn{min-height:56px;font-weight:600}
-@media (max-width:1100px){.hero{grid-template-columns:1fr}.hero .t{order:2;padding:28px var(--pad) 36px}.hero .ph{order:1;height:auto;aspect-ratio:5/4}.hero .ctas{max-width:none}}
-@media (max-width:640px){.hero h1{font-size:52px}.hero .ph{aspect-ratio:1/1}}
+/* tablet (Sandy 14:16Z, each view its own design): wide lake shot on top, headline left, offer + buttons right */
+@media (max-width:1100px){.hero{grid-template-columns:1fr}.hero .ph{order:1;height:auto;aspect-ratio:16/9}.hero .t{order:2;padding:32px var(--pad) 40px}
+  .hero .t>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:36px;width:100%}
+  .hero .tag,.hero h1{grid-column:1}.hero .tag{justify-self:start}.hero h1{grid-row:2;font-size:64px;margin-top:12px}
+  .hero h1{grid-row:2/4;align-self:start}.hero .lede,.hero .ctas{grid-column:2}.hero .lede{grid-row:2;margin:14px 0 18px}.hero .ctas{grid-row:3;max-width:none}.hero .ctas .btn{padding-left:16px;padding-right:16px;letter-spacing:.08em;white-space:normal;text-align:center}}
+/* phone: tall crop on the two faces, copy stacked, full-width buy button */
+@media (max-width:640px){.hero .ph{aspect-ratio:15/16}.hero .t{padding:22px var(--pad) 30px}
+  .hero .t>div{display:block}.hero h1{font-size:50px}.hero .lede{margin:12px 0 20px}.hero .ctas{flex-direction:column;margin-top:0}}
 </style>
 </head>
 <body>
@@ -206,8 +214,7 @@
       <p class="lede">26 sunglasses in five shapes, each named for a place on the BC coast.</p>
       <div class="ctas"><a class="btn" href="shop.html">Shop sunglasses</a><a class="btn ghost" href="shop.html?c=offers">Get 50% off the second pair</a></div>
     </div></div>
-  <div class="ph"><img src="img/p/l016.webp" data-who="woman" data-face="0.3,0.1,0.75,0.5" width="880" height="1100" fetchpriority="high" alt="Woman with a lemonade above the lake in Jota sunglasses"><img src="img/p/l023.webp" data-who="man" data-face="0.3,0.1,0.75,0.5" width="880" height="1100" fetchpriority="high" alt="Man laughing on a city street in Jota sunglasses">
-  </div>
+  <div class="ph"><picture><source media="(min-width:1101px)" srcset="img/hero/duo-d1000.webp 1000w, img/hero/duo-d1600.webp 1600w" sizes="63vw"><source media="(min-width:641px)" srcset="img/hero/duo-t1024.webp 1024w, img/hero/duo-t1536.webp 1536w" sizes="100vw"><img src="img/hero/duo-m600.webp" srcset="img/hero/duo-m600.webp 600w, img/hero/duo-m900.webp 900w" sizes="100vw" data-who="woman+man" data-face="0.3,0.1,0.75,0.5" width="900" height="956" fetchpriority="high" alt="A woman and a man laughing together on a lakeside patio in Jota sunglasses"></picture></div>
 </section>
 
 <div class="buy"><div class="wrap"><b>Jota sunglasses</b><span>26 frames in five shapes, all $49</span><a class="btn" href="shop.html">Shop all</a></div></div>
@@ -239,9 +246,9 @@
 <section class="sec" style="padding-top:0" id="moments"><div class="wrap">
   <div class="sh rv"><h2 class="d2">Made for the coast</h2><p>Where our frames spend the day.</p></div>
   <div class="mom rv">
-    <a href="product.html?id=09"><div class="ph"><img src="img/p/l09.webp" alt="Man at the rail of a ferry deck wearing the Lions Gate" loading="lazy"></div><h3>On the ferry deck</h3><p>The Lions Gate in bright silver, for the crossing.</p><span>Shop Lions Gate</span></a>
-    <a href="product.html?id=022"><div class="ph"><img src="img/p/l022.webp" alt="Woman on a cafe patio wearing the Yaletown" loading="lazy" style="object-position:50% 20%"></div><h3>Patio at five</h3><p>The Yaletown, slim and black, from the desk to drinks.</p><span>Shop Yaletown</span></a>
-    <a href="product.html?id=017"><div class="ph"><img src="img/p/l017.webp" alt="Woman paddling a kayak at Deep Cove wearing the Deep Cove" loading="lazy"></div><h3>Paddle at Deep Cove</h3><p>The Deep Cove browline, out on its own water.</p><span>Shop Deep Cove</span></a>
+    <a href="product.html?id=09"><div class="ph"><img src="img/p/l09.webp" srcset="img/p/m/l09.webp 480w, img/p/l09.webp 880w" sizes="(max-width:1100px) 100vw, 50vw" alt="Man at the rail of a ferry deck wearing the Lions Gate" loading="lazy"></div><h3>On the ferry deck</h3><p>The Lions Gate in bright silver, for the crossing.</p><span>Shop Lions Gate</span></a>
+    <a href="product.html?id=022"><div class="ph"><img src="img/p/l022.webp" srcset="img/p/m/l022.webp 480w, img/p/l022.webp 880w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 30vw" alt="Woman on a cafe patio wearing the Yaletown" loading="lazy" style="object-position:50% 20%"></div><h3>Patio at five</h3><p>The Yaletown, slim and black, from the desk to drinks.</p><span>Shop Yaletown</span></a>
+    <a href="product.html?id=017"><div class="ph"><img src="img/p/l017.webp" srcset="img/p/m/l017.webp 480w, img/p/l017.webp 880w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 30vw" alt="Woman paddling a kayak at Deep Cove wearing the Deep Cove" loading="lazy"></div><h3>Paddle at Deep Cove</h3><p>The Deep Cove browline, out on its own water.</p><span>Shop Deep Cove</span></a>
   </div>
 </div></section>
 
@@ -272,10 +279,10 @@
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="sh rv"><h2 class="d2">Pick, size and care</h2><p>Short guides to pick, size and look after your pair.</p></div>
   <ul class="guides rv">
-    <li><a href="fit.html"><div class="ph"><img src="img/p/l021.webp" alt="" loading="lazy"></div><h3>Pick your shape</h3><p>Match your face shape to a frame in two questions.</p></a></li>
-    <li><a href="fit.html#steps"><div class="ph"><img src="img/p/l010.webp" alt="" loading="lazy"></div><h3>Get the right size</h3><p>Three quick checks so the frame is not too wide.</p></a></li>
-    <li><a href="product.html?id=04#care"><div class="ph"><img src="img/p/l014.webp" alt="" loading="lazy"></div><h3>Look after your pair</h3><p>Clean, fold and store them so they last.</p></a></li>
-    <li><a href="shop.html?c=offers"><div class="ph"><img src="img/p/l015.webp" alt="" loading="lazy"></div><h3>How 50% off works</h3><p>Add two frames. The second is half price in the cart.</p></a></li>
+    <li><a href="fit.html"><div class="ph"><img src="img/p/l021.webp" srcset="img/p/m/l021.webp 480w, img/p/l021.webp 880w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 30vw" alt="" loading="lazy"></div><h3>Pick your shape</h3><p>Match your face shape to a frame in two questions.</p></a></li>
+    <li><a href="fit.html#steps"><div class="ph"><img src="img/p/l010.webp" srcset="img/p/m/l010.webp 480w, img/p/l010.webp 880w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 30vw" alt="" loading="lazy"></div><h3>Get the right size</h3><p>Three quick checks so the frame is not too wide.</p></a></li>
+    <li><a href="product.html?id=04#care"><div class="ph"><img src="img/p/l014.webp" srcset="img/p/m/l014.webp 480w, img/p/l014.webp 880w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 30vw" alt="" loading="lazy"></div><h3>Look after your pair</h3><p>Clean, fold and store them so they last.</p></a></li>
+    <li><a href="shop.html?c=offers"><div class="ph"><img src="img/p/l015.webp" srcset="img/p/m/l015.webp 480w, img/p/l015.webp 880w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 30vw" alt="" loading="lazy"></div><h3>How 50% off works</h3><p>Add two frames. The second is half price in the cart.</p></a></li>
   </ul>
 </div></section>
 
@@ -311,7 +318,7 @@ $('#shapelist').innerHTML=Object.entries(SHAPES).map(([k,s])=>`<li><a href="shop
 const T={best:BEST,new:NEW};
 const drawT=k=>{$('#trend').innerHTML=T[k].map(id=>card(fr(id),{flag:''})).join('');$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));drawFav()};
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>drawT(b.dataset.t)));drawT('best');
-$('#seen').innerHTML=['01','012','02','013'].map(id=>{const f=fr(id);return `<li><a href="product.html?id=${id}"><img src="img/${IG[id]}.webp" alt="Person wearing the ${f.name}" loading="lazy"></a><p><b>${f.name}</b><a href="product.html?id=${id}">Shop</a></p></li>`}).join('');
+$('#seen').innerHTML=['01','012','02','013'].map(id=>{const f=fr(id);return `<li><a href="product.html?id=${id}"><img src="img/${IG[id]}.webp" srcset="${mimg(IG[id])} 480w, img/${IG[id]}.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Person wearing the ${f.name}" loading="lazy"></a><p><b>${f.name}</b><a href="product.html?id=${id}">Shop</a></p></li>`}).join('');
 const FIT={oval:[['015','08','011'],'<b>Oval faces suit almost every shape.</b> Start with these three.'],
  round:[['015','020','021'],'Angles balance soft curves. Try <b>square and bold</b> frames.'],
  square:[['08','019','09'],'Curves soften a strong jaw. Try <b>round and aviator</b> frames.'],
