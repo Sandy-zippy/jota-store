@@ -49,3 +49,23 @@
   addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
   draw();
 })();
+
+// Piece 3: "Made with you in mind". The frames act out each promise as its card scrolls up: two slide together to compare,
+// one settles over its name, two trade places, one drops onto a face. Settled by mid-screen; plain and still with reduced motion.
+(()=>{
+  const list=document.getElementById('prom');if(!list||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const pv=[...list.querySelectorAll('.pv')];let on=false,raf=0;
+  const set=(el,x,y,r,s)=>{el.style.translate=x.toFixed(1)+'% '+y.toFixed(1)+'%';el.style.rotate=r.toFixed(2)+'deg';el.style.scale=s.toFixed(3)};
+  const draw=()=>{raf=0;const vh=innerHeight;pv.forEach(v=>{
+    const r=v.getBoundingClientRect(),im=v.querySelectorAll('img');
+    let p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.5+r.height)));p=1-(1-p)*(1-p);const q=1-p;   // 0 as the card enters, 1 once it is settled near mid-screen
+    if(v.classList.contains('pv-cmp')){set(im[0],-70*q,0,-10*q,1);set(im[1],70*q,0,10*q,1)}
+    else if(v.classList.contains('pv-nm')){set(im[0],0,-30*q,-16*q,.8+.2*p);const s=v.querySelector('span');s.style.opacity=Math.max(0,p*2-1).toFixed(2);s.style.translate='-50% '+(60*q).toFixed(0)+'%'}
+    else if(v.classList.contains('pv-ex')){const a=Math.PI*p,x=Math.sin(a)*46,y=Math.cos(a)*62;set(im[0],x,y,0,1);set(im[1],-x,-y,0,1)}
+    else{set(im[0],0,-150*q,14*q,1)}
+  })};
+  const tick=()=>{if(on&&!raf)raf=requestAnimationFrame(draw)};
+  new IntersectionObserver(es=>{on=es[0].isIntersecting;tick()},{rootMargin:'100px 0px'}).observe(list);
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
+  draw();
+})();

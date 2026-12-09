@@ -23,3 +23,13 @@ main .lens{padding:0 0 var(--sy)}
   .lens-pin{position:static;height:auto}
   .lens-stage{flex:none;aspect-ratio:16/9}
 }
+
+/* Piece 3: "Made with you in mind". Each promise is acted out by real frames as the row scrolls in. */
+.prom .pv{position:relative;width:100%;aspect-ratio:4/3;background:var(--photo);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:6px}
+.prom .pv img{position:absolute;left:22%;top:50%;width:56%;height:auto;margin:-16.6% 0 0;mix-blend-mode:multiply;will-change:transform}
+.prom .pv-cmp img{width:46%;left:3%;margin-top:-13.6%}.prom .pv-cmp img+img{left:51%}
+.prom .pv-nm img{top:42%}
+.prom .pv-nm span{position:absolute;left:50%;bottom:11%;translate:-50% 0;padding:5px 14px;border:1px solid var(--line);border-radius:99px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--kelp);background:var(--photo);white-space:nowrap}
+.prom .pv-ex img{width:46%;left:27%;margin-top:-13.6%;translate:0 -62%}.prom .pv-ex img+img{translate:0 62%}
+.prom .pv-fit svg{position:absolute;inset:0;width:100%;height:100%;margin:0;fill:none;stroke:var(--line);stroke-width:.8}
+.prom .pv-fit img{width:44%;left:28%;top:47%;margin-top:-13%}
