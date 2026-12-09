@@ -69,3 +69,18 @@
   addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
   draw();
 })();
+// Piece 4: the photos in "A day on the coast" and the guides row drift inside their frames as they cross the screen,
+// like looking through a window. Slightly oversized so no edge ever shows.
+(()=>{
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const ims=[...document.querySelectorAll('.mom .ph img,.guides .ph img')];if(!ims.length)return;
+  const live=new Set();let raf=0;
+  const draw=()=>{raf=0;const vh=innerHeight;live.forEach(im=>{
+    const r=im.parentNode.getBoundingClientRect(),d=Math.min(1,Math.max(-1,(r.top+r.height/2-vh/2)/(vh/2+r.height/2)));  // -1 leaving the top, 1 entering at the bottom
+    im.style.scale='1.16';im.style.translate='0 '+(-d*6.5).toFixed(2)+'%';
+  })};
+  const tick=()=>{if(live.size&&!raf)raf=requestAnimationFrame(draw)};
+  const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?live.add(e.target):live.delete(e.target));tick()},{rootMargin:'80px 0px'});
+  ims.forEach(im=>io.observe(im));
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
+})();
